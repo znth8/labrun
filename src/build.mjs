@@ -2,10 +2,12 @@ import { execFileSync } from "node:child_process";
 
 const files = [
   "src/job-contract.mjs",
+  "src/source-verification.mjs",
   "src/coven-gate.mjs",
   "src/cost-policy.mjs",
   "src/build-gate.mjs",
   "tests/job-contract.test.mjs",
+  "tests/source-verification.test.mjs",
   "tests/coven-gate.test.mjs",
   "tests/cost-policy.test.mjs"
 ];
