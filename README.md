@@ -1,48 +1,63 @@
 # LABRUN
 
-LABRUN is a small, public GitHub-hosted execution worker for LAB-related build and research workloads that are explicitly approved for execution.
+LABRUN is an independent public worker project for producing LABRUN-owned artifacts from public, synthetic, or explicitly declassified inputs.
 
-## Priority
+LABRUN is **not** a general-purpose compute service, private-repository worker, outsourced development service, or remote job host.
 
-1. Build the minimal worker engine in this public repository.
-2. Add COVEN authorization as a fail-closed gate before accepting jobs from private consumer repositories.
-3. Prove one permitted consumer integration.
-4. Only then extract and publish the reviewed public/synthetic portion of LAB as a separate project layer.
+## Mission and task ownership
 
-## Execution model
+LABRUN may build, test, and package only work that belongs to the LABRUN project and is explicitly authorized by the Owner.
 
-The intended compute is a GitHub-hosted runner executing a workflow owned by this public repository. A reusable workflow called by a private repository is not the intended compute path because it runs on the caller's runner.
+The intended governance path is Owner → FACTORY → COVEN/Compliance Lock → LABRUN. A repository consumer is not an Owner and cannot directly assign work to LABRUN.
 
-The first implementation is limited to LABRUN's own public worker and public/synthetic fixtures. Remote private-repository jobs remain disabled until the approved COVEN grant interface, authenticated intake, repository association, and safe result-return path are implemented and reviewed.
+FACTORY/COVEN integration is not connected or runtime-verified in this repository. Until the approved contracts, authenticated authorization, and negative tests exist, LABRUN must not accept remote jobs or private-repository source checkouts.
 
-## Data boundary
+## Prohibited use
 
-- This repository must contain only public, synthetic, or explicitly declassified material.
-- Never copy private source, experiments, notes, datasets, run outputs, credentials, tokens, private keys, or repository history into LABRUN.
-- Never copy vault data, policy grants, credentials, master-password material, signing private keys, or audit contents into LABRUN.
-- Do not print private source, payloads, environment values, tokens, or raw build output into public Actions logs.
-- Do not upload private outputs as public artifacts, caches, releases, issues, or commits.
-- A future approved private job may need its source checked out transiently on an ephemeral worker. That is not the same as publishing it, but the bytes will exist in the worker workspace while the job runs. Such execution is disabled until the approved authorization design is ready.
+LABRUN MUST NOT:
+- Accept another repository's request to continue, repair, debug, develop, build, or test that repository's project.
+- Check out private repository source or process private datasets on LABRUN's GitHub-hosted runners.
+- Act as a free or shared compute service for other repositories.
+- Accept direct workflow_dispatch, repository_dispatch, webhook, issue, or API requests as a substitute for Owner authorization through FACTORY/COVEN.
+- Publish private outputs, caches, logs, datasets, or source in this public repository.
+- Copy secrets, vault data, grants, credentials, signing keys, or private audit material into LABRUN.
 
-## COVEN gate
+A future integration must not reinterpret authorization as permission to move another repository's workload to LABRUN. It may only support requests for already completed, approved artifacts.
 
-COVEN is the authorization authority. LABRUN must deny by default and must not trust a caller-supplied allowed flag, principal, repository name, or permission claim.
+## Permitted LABRUN work
 
-The COVEN integration is not connected yet. Until the approved authenticated grant interface is available and verified, private consumer jobs remain disabled. COVEN's private implementation and secrets stay in its own repository.
+- Develop LABRUN's own worker code and public interfaces.
+- Build and test LABRUN's own source and synthetic fixtures.
+- Create public/synthetic reusable artifacts that belong to the LABRUN project.
+- Prepare a versioned release after Owner authorization and applicable quality, provenance, license, and security checks.
+- Provide read-only distribution of an already completed artifact when separately authorized.
 
-Only the public integration contract may be maintained here; no internal COVEN source or vault data is copied.
+## GitHub Actions compute boundary
 
-## Source lineage
+GitHub-hosted compute in LABRUN must be used for LABRUN's own repository work. The fact that LABRUN is public or that standard hosted runners may receive different billing treatment does not make it a general compute service.
 
-The public Runner repository is the source for generic job-envelope, idempotency, and zero-cost guard concepts. LABRUN will reuse only the minimum generic parts needed; it will not duplicate the full Docker/self-hosted Runner daemon.
+Another repository must run its own project build and tests in its own repository context. It may consume a completed artifact; it may not ask LABRUN to run the workload or create a new build for it.
 
-The private LAB workspace is a future reference for a separately reviewed public/synthetic LAB layer. No LAB source or data has been copied into this repository.
+## Artifact and log handling
 
-## Status
+KIT is the intended central archive for approved artifacts and redacted execution evidence. LABRUN must not hold Google Drive credentials or connect directly to Drive.
+
+When KIT intake is implemented and verified, LABRUN may transfer approved public artifacts, manifests, SHA-256 digests, provenance, test reports, and sanitized logs through a narrow authenticated path.
+
+Until that transfer is verified:
+- Do not claim KIT archival is operational.
+- Do not store logs or private outputs in commits, releases, caches, or public artifacts.
+- GitHub Actions platform logs remain subject to GitHub's own retention settings.
+- Never log secrets, private data, or raw confidential payloads.
+
+## Current status
 
 - Repository visibility: public.
-- Worker activation: not yet implemented.
-- COVEN authorization: not connected; deny by default.
-- Private-repository intake: disabled.
-- LAB public layer: not started.
-- Tests and remote integration: not run.
+- Repository content: public/synthetic/declassified only.
+- Remote private-repository job intake: prohibited and disabled.
+- COVEN network authorization: not connected or runtime-verified.
+- FACTORY task intake: not connected or runtime-verified.
+- KIT artifact/log intake: not connected or runtime-verified.
+- Worker activation and production integration: not verified.
+
+Documentation describes the target boundary; it does not prove that a worker, integration, or release pipeline is active.
