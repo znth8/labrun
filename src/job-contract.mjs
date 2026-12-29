@@ -30,7 +30,7 @@ export function assertNoSensitiveMaterial(value) {
   return true;
 }
 
-export function normalizeJob(input) {
+export function normalizeJob(input, verifiedSource) {
   if (!input || typeof input !== "object" || Array.isArray(input)) {
     throw new Error("JOB_ENVELOPE_INVALID");
   }
@@ -40,7 +40,6 @@ export function normalizeJob(input) {
   const {
     requestId,
     sourceRepository,
-    sourceVisibility,
     sourceCommit,
     dataClass,
     task,
@@ -55,11 +54,16 @@ export function normalizeJob(input) {
   if (typeof sourceRepository !== "string" || !REPOSITORY.test(sourceRepository)) {
     throw new Error("JOB_SOURCE_REPOSITORY_INVALID");
   }
-  if (sourceVisibility !== "public") {
-    throw new Error("PRIVATE_SOURCE_REQUIRES_COVEN_GATE");
-  }
   if (!COMMIT.test(sourceCommit ?? "")) {
     throw new Error("JOB_SOURCE_COMMIT_MUST_BE_IMMUTABLE_SHA");
+  }
+  if (
+    verifiedSource?.visibility !== "public" ||
+    typeof verifiedSource?.repositoryId !== "number" ||
+    verifiedSource.fullName?.toLowerCase() !== sourceRepository.toLowerCase() ||
+    verifiedSource.commitSha?.toLowerCase() !== sourceCommit.toLowerCase()
+  ) {
+    throw new Error("SOURCE_NOT_VERIFIED_PUBLIC_AT_IMMUTABLE_COMMIT");
   }
   if (!["public", "synthetic"].includes(dataClass)) {
     throw new Error("JOB_DATA_CLASS_FORBIDDEN");
@@ -79,7 +83,6 @@ export function normalizeJob(input) {
     protocol: "LABRUN-JOB/1",
     requestId,
     sourceRepository,
-    sourceVisibility,
     sourceCommit: sourceCommit.toLowerCase(),
     dataClass,
     task,
