@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "scope": "LABRUN minimal public worker foundation",
+  "requirements": [
+    {
+      "id": "PUBLIC_SCOPE",
+      "description": "Public-only repository scope and data boundary are documented.",
+      "status": "DONE"
+    },
+    {
+      "id": "JOB_ENVELOPE",
+      "description": "Minimal immutable job envelope is adapted from the public Runner protocol.",
+      "status": "DONE"
+    },
+    {
+      "id": "SECRET_REJECTION",
+      "description": "Job input rejects secret-like fields and credential-like values.",
+      "status": "DONE"
+    },
+    {
+      "id": "COVEN_FAIL_CLOSED",
+      "description": "Remote job authorization denies by default until COVEN exposes a trusted API.",
+      "status": "DONE"
+    },
+    {
+      "id": "ZERO_COST_POLICY",
+      "description": "Only the public hosted zero-cost path is accepted; paid fallback is rejected.",
+      "status": "DONE"
+    },
+    {
+      "id": "BUILD_TEST_ORDER",
+      "description": "Workflow defines BUILD_100 before tests and has no automatic or reusable-workflow trigger.",
+      "status": "DONE"
+    },
+    {
+      "id": "SOURCE_PROVENANCE",
+      "description": "Public Runner lineage is recorded; private LAB and COVEN material is excluded.",
+      "status": "DONE"
+    }
+  ],
+  "externalGates": [
+    {
+      "id": "COVEN_REMOTE_AUTH",
+      "status": "BLOCKED",
+      "reason": "COVEN currently has no authenticated remote authorization API or signed one-time grants."
+    },
+    {
+      "id": "PRIVATE_REPOSITORY_EXECUTION",
+      "status": "BLOCKED",
+      "reason": "Requires a COVEN grant, scoped GitHub App access, transient-workspace controls, and private result return."
+    },
+    {
+      "id": "LAB_PUBLIC_LAYER",
+      "status": "NOT STARTED",
+      "reason": "Starts only after the worker and COVEN authorization path are proven."
+    }
+  ]
+}
