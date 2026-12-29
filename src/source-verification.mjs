@@ -29,7 +29,7 @@ export async function verifyPublicSource({
       typeof apiToken !== "string" ||
       apiToken.length < 1 ||
       apiToken.length > 8192 ||
-      /\\s/.test(apiToken)
+      /\s/.test(apiToken)
     ) {
       throw new Error("PUBLIC_SOURCE_AUTH_INVALID");
     }
