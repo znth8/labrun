@@ -1,0 +1,49 @@
+name: LABRUN Public Research Smoke
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: labrun-public-research-smoke
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout public source only
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run bounded public research
+        run: python -m zenith_engine.engine --task examples/research-execute.json
+      - name: Validate evidence output
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          result = json.loads(Path("artifacts/runs/labrun-public-research-demo.json").read_text())
+          payload = result["result"]
+          assert payload["network_used"] is True
+          assert len(payload["evidence_sha256"]) == 64
+          assert payload["evidence_count"] == len(payload["evidence"])
+          for item in payload["evidence"]:
+              assert item["provider"] in {"Crossref", "Wikipedia"}
+              assert item["url"].startswith("https://")
+              assert item["matched_query"]
+          print(json.dumps({
+              "status": result["status"],
+              "evidence_count": payload["evidence_count"],
+              "providers": payload["provider_record_counts"],
+              "errors": len(payload["errors"]),
+              "sha256": payload["evidence_sha256"]
+          }, sort_keys=True))
+          PY
