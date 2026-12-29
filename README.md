@@ -61,3 +61,8 @@ Until that transfer is verified:
 - Worker activation and production integration: not verified.
 
 Documentation describes the target boundary; it does not prove that a worker, integration, or release pipeline is active.
+
+
+## Growth-first task routing
+
+See [Growth-First, Compliance-Adaptive Operating Amendment](docs/GROWTH_FIRST_COMPLIANCE_ADAPTATION.md). Every request receives intake and an adaptation attempt; routine compliant work proceeds without repeated approval prompts. Existing security, ownership, cost and Owner-reserved boundaries remain in force.
