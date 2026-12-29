@@ -78,8 +78,9 @@ External work remains frozen even after CI passes. A separate Owner decision is 
 ## 6. Current status
 
 - Public worker foundation: implemented on the draft PR branch.
-- Exact code/contract head: `9d9792cad04d8eb0f437ce4c96750213b5069cff`.
-- Exact-head Actions run [#52448634288](https://github.com/znth8/labrun/actions/runs/52448634288): BUILD_100 passed; **31/31 unit tests** passed; public worker end-to-end self-check passed. The manual public-job job was skipped as expected on a pull request.
+- Latest tested candidate commit: `f18c3bad3f6403d1ae0fec7534db3af1afb3393f`.
+- Exact-head Actions run [#52490353016](https://github.com/znth8/labrun/actions/runs/52490353016): BUILD_100, unit tests, and the LABRUN-owned public worker self-check all passed. The self-check uploaded a two-file sanitized result artifact to the same LABRUN Actions run with 7-day retention.
+- The public workflow now runs only on LABRUN push/pull-request events. Direct workflow_dispatch and external job intake are disabled.
 - Artifact manifest v1 builder, strict validation, payload byte-size and SHA-256 digest verification are implemented and tested against a shared synthetic fixture with KIT.
 - COVEN authorization: fail-closed; not connected to LABRUN.
 - Artifact promotion to private destination: not implemented.
@@ -92,7 +93,7 @@ External work remains frozen even after CI passes. A separate Owner decision is 
 
 ## Artifact manifest v1 contract
 
-The LABRUN side now defines a deterministic v1 manifest builder/validator and SHA-256 payload verifier. The synthetic fixture is designed to match the private-side KIT contract. This is a contract compatibility checkpoint plus same-run public result evidence: the LABRUN workflow creates a minimal public result payload and manifest, verifies the digest, and attaches them to its own Actions run with short retention. It does not contact another repository, transfer to KIT, access Drive or authorize private intake. The KIT-owned pull/verification workflow and cross-repository transfer remain NOT IMPLEMENTED pending SECURE review and Owner approval.
+The LABRUN side now defines a deterministic v1 manifest builder/validator and SHA-256 payload verifier. A real same-run result artifact from commit `f18c3bad3f6403d1ae0fec7534db3af1afb3393f` was generated and attached to LABRUN Actions run `52490353016`. KIT has a matching synthetic acceptance verifier pinned to this exact public commit, but that KIT verifier has not yet been run. No transfer to KIT, Drive access or private intake has occurred. The KIT-owned pull/verification workflow and cross-repository transfer remain NOT IMPLEMENTED pending SECURE review and Owner approval.
 
 
 ## Public metadata verification token boundary
