@@ -68,6 +68,10 @@ Documentation describes the target boundary; it does not prove that a worker, in
 See [Growth-First, Compliance-Adaptive Operating Amendment](docs/GROWTH_FIRST_COMPLIANCE_ADAPTATION.md). Every request receives intake and an adaptation attempt; routine compliant work proceeds without repeated approval prompts. Existing security, ownership, cost and Owner-reserved boundaries remain in force.
 
 
+## Sanitized public result artifacts
+
+After a successful public LABRUN build/test job, the worker writes a minimal public result payload and strict v1 manifest. It verifies the payload byte length and SHA-256 before upload. The workflow attaches both files to its own GitHub Actions run for 7 days. This is an execution-evidence artifact, not a cross-repository package release. KIT intake, Drive storage, and private-side promotion remain disabled until the KIT-owned verification gate and authenticated transfer are completed.
+
 ## Public worker implementation candidate
 
 The implementation candidate is tracked in [Draft PR #6](https://github.com/znth8/labrun/pull/6). Its prior rebased code head passed BUILD_100, 33/33 unit tests and the public worker end-to-end self-check. The branch has now been reconciled with the latest FACTORY-first, selective-COVEN wording on `main`; exact-head checks are being rerun on the reconciled candidate.
