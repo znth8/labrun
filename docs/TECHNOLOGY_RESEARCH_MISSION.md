@@ -1,6 +1,6 @@
 # LABRUN RESEARCH MISSION
 
-**LABRUN is Zenith's technology researcher.**
+**LABRUN is a public technology research engine.**
 
 ## Mission
 
@@ -30,8 +30,8 @@ LABRUN may research new tools and methods, review its own dependencies and tests
 
 ## Artifacts
 
-KIT is the warehouse. Every durable result intended for KIT must include artifact ID, version, source, license/provenance, manifest, SHA-256 digest, and test result. Reuse identical artifacts; record real upgrades as new versions. Clean temporary copies only after KIT verifies receipt.
+Every durable candidate must include artifact ID, version, source, license/provenance, manifest, SHA-256 digest, and test result. Reuse identical artifacts; record real upgrades as new versions. Clean temporary copies only after the receiving archive verifies receipt.
 
 ## Current boundary
 
-Local research and offline experiments are implemented. Live provider access requires network availability and is exposed through a manual smoke workflow. KIT upload, KIT-side deduplication, independent archive read-back, and cleanup are not connected or runtime-verified. Preserve the only verified local copy until KIT confirms receipt.
+Local research and offline experiments are implemented. Live provider access requires network availability and is exposed through a manual smoke workflow. Authenticated archive upload, archive-side deduplication, independent read-back, and cleanup are not connected or runtime-verified. Preserve the only verified local copy until the receiving archive confirms receipt.
