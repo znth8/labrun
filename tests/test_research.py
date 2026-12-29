@@ -1,6 +1,8 @@
 import tempfile
 import json
 import zipfile
+import hashlib
+import urllib.request
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -83,6 +85,9 @@ class ResearchTests(unittest.TestCase):
             self.assertEqual(len(result["archive_sha256"]), 64)
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             self.assertEqual(manifest["redistribution_status"], "review_required")
+            stored_manifest_digest = manifest.pop("manifest_sha256")
+            canonical_manifest = (json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+            self.assertEqual(hashlib.sha256(canonical_manifest).hexdigest(), stored_manifest_digest)
             self.assertEqual(len(manifest["provenance_urls"]), 2)
             with zipfile.ZipFile(archive) as bundle:
                 self.assertEqual(set(bundle.namelist()), {"research-result.json", "MANIFEST.json"})
@@ -105,6 +110,16 @@ class ResearchTests(unittest.TestCase):
             tasks.package_artifact({**base, "version": "0.1.0"}, root)
             with self.assertRaises(FileExistsError):
                 tasks.package_artifact({**base, "version": "0.1.0"}, root)
+
+    def test_provider_redirect_must_remain_on_exact_https_host(self):
+        handler = tasks._SameHostRedirect("api.crossref.org")
+        request = urllib.request.Request("https://api.crossref.org/works")
+        redirected = handler.redirect_request(request, None, 302, "Found", {}, "https://api.crossref.org/other")
+        self.assertIsNotNone(redirected)
+        with self.assertRaises(ValueError):
+            handler.redirect_request(request, None, 302, "Found", {}, "https://attacker.example/collect")
+        with self.assertRaises(ValueError):
+            handler.redirect_request(request, None, 302, "Found", {}, "http://api.crossref.org/other")
 
     def test_experiment_rejects_unknown_algorithm(self):
         with self.assertRaises(ValueError):
