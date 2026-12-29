@@ -69,3 +69,12 @@ Before worker activation or any artifact distribution integration:
 - Verify KIT intake separately and record exact commit and test evidence.
 
 Policy text alone is not technical enforcement. Mark implementation and runtime status only after tests and end-to-end verification.
+
+
+## 7A. Mandatory KIT handoff and post-verification purge
+
+The detailed lifecycle is defined in [KIT Handoff and Post-Verification Purge](docs/KIT_HANDOFF_AND_PURGE.md) and is mandatory. Any LABRUN-owned artifact package eligible for archival must be handed to private `znthapex/kit`, independently verified by read-back and SHA-256/inventory comparison, and then removed from the current LABRUN working tree. LABRUN must not retain duplicate handed-off payloads or temporary staging outputs after verified acceptance. Keep only LABRUN source, tests, public configuration, documentation, synthetic fixtures, and a minimal non-sensitive archival receipt.
+
+**Fail-safe:** never delete the only verified copy. If KIT intake, read-back, or digest verification fails, do not purge; mark the handoff BLOCKED/PARTIAL and retry safely. Ordinary Git deletion does not erase prior commit history. A prior secret/private-data commit is an exposure incident requiring credential rotation and Owner-approved history remediation.
+
+This is a required policy, not proof of an active implementation. KIT handoff automation, purge automation, and negative tests remain NOT IMPLEMENTED / NOT TESTED until runtime evidence exists.
