@@ -11,6 +11,7 @@ import re
 import time
 import urllib.parse
 import urllib.request
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -192,6 +193,93 @@ def experiment(inputs, root):
     }
 
 
+
+def package_artifact(inputs, root):
+    """Package one completed LABRUN research JSON for independent KIT intake."""
+    source_value = inputs.get("source")
+    artifact_id = inputs.get("artifact_id")
+    version = inputs.get("version")
+    license_note = inputs.get("license_note")
+    if not isinstance(source_value, str) or not source_value.startswith("artifacts/runs/") or not source_value.endswith(".json"):
+        raise ValueError("source must reference one JSON file under artifacts/runs/")
+    if not isinstance(artifact_id, str) or not re.fullmatch(r"[a-z0-9][a-z0-9._-]{2,79}", artifact_id):
+        raise ValueError("artifact_id must be a stable lowercase identifier")
+    if not isinstance(version, str) or not re.fullmatch(r"0|[1-9][0-9]*\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)", version):
+        raise ValueError("version must use semantic version format X.Y.Z")
+    if not isinstance(license_note, str) or not license_note.strip() or len(license_note) > 300:
+        raise ValueError("license_note must be a short non-empty review note")
+    root = root.resolve()
+    source = root / source_value
+    if source.is_symlink() or not source.resolve().is_file() or root not in source.resolve().parents:
+        raise ValueError("source must be a regular file inside the workspace")
+    if source.stat().st_size > 2_000_000:
+        raise ValueError("source exceeds 2 MB package limit")
+    record = json.loads(source.read_text(encoding="utf-8"))
+    if not isinstance(record, dict) or record.get("status") != "completed":
+        raise ValueError("only completed task outputs may be packaged")
+    payload = record.get("result", {})
+    if not isinstance(payload, dict):
+        raise ValueError("source task result is malformed")
+    evidence = payload.get("evidence", [])
+    if not isinstance(evidence, list) or len(evidence) > 100:
+        raise ValueError("evidence list is invalid or exceeds package limit")
+    provenance = []
+    for item in evidence:
+        if not isinstance(item, dict):
+            continue
+        url = item.get("url")
+        if isinstance(url, str) and url.startswith("https://") and url not in provenance:
+            provenance.append(url)
+    source_bytes = source.read_bytes()
+    source_digest = hashlib.sha256(source_bytes).hexdigest()
+    manifest = {
+        "schema_version": 1,
+        "artifact_id": artifact_id,
+        "version": version,
+        "artifact_type": "labrun-public-research",
+        "source_task_id": record.get("task_id"),
+        "source_task_type": record.get("task_type"),
+        "source_path": source_value,
+        "source_sha256": source_digest,
+        "created_at": datetime.now(timezone.utc).isoformat(),
+        "provenance_urls": provenance[:100],
+        "evidence_count": len(evidence),
+        "provider_record_counts": payload.get("provider_record_counts", {}),
+        "evidence_sha256": payload.get("evidence_sha256"),
+        "license_review_note": license_note.strip(),
+        "redistribution_status": "review_required",
+        "test_status": "validated_by_local_engine_ci",
+        "limitations": [
+            "Research metadata is not peer review or independent fact verification.",
+            "Source-specific licenses and attribution must be checked before redistribution.",
+            "KIT must independently verify package contents and digests."
+        ]
+    }
+    manifest_bytes = (json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\\n").encode("utf-8")
+    manifest_digest = hashlib.sha256(manifest_bytes).hexdigest()
+    manifest["manifest_sha256"] = manifest_digest
+    final_manifest = (json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\\n").encode("utf-8")
+    package_dir = root / "artifacts" / "packages"
+    package_dir.mkdir(parents=True, exist_ok=True)
+    stem = f"{artifact_id}-{version}"
+    archive = package_dir / f"{stem}.zip"
+    manifest_path = package_dir / f"{stem}.manifest.json"
+    if archive.exists() or manifest_path.exists():
+        raise FileExistsError("artifact package already exists; use a new version")
+    with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_DEFLATED) as bundle:
+        bundle.writestr("research-result.json", source_bytes)
+        bundle.writestr("MANIFEST.json", final_manifest)
+    manifest_path.write_bytes(final_manifest)
+    archive_digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    return {
+        "artifact_id": artifact_id, "version": version,
+        "archive": str(archive.relative_to(root)),
+        "manifest": str(manifest_path.relative_to(root)),
+        "source_sha256": source_digest, "manifest_sha256": hashlib.sha256(final_manifest).hexdigest(),
+        "archive_sha256": archive_digest, "provenance_count": len(provenance),
+        "status": "candidate_for_kit_intake", "kit_transfer": "not_performed"
+    }
+
 def self_check(inputs, root):
     return {
         "repository": root.name, "workspace_exists": root.is_dir(),
@@ -204,5 +292,6 @@ HANDLERS = {
     "research_plan": research_plan,
     "research_execute": research_execute,
     "experiment": experiment,
+    "package_artifact": package_artifact,
     "self_check": self_check
 }
