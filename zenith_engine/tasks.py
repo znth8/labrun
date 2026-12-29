@@ -204,7 +204,7 @@ def package_artifact(inputs, root):
         raise ValueError("source must reference one JSON file under artifacts/runs/")
     if not isinstance(artifact_id, str) or not re.fullmatch(r"[a-z0-9][a-z0-9._-]{2,79}", artifact_id):
         raise ValueError("artifact_id must be a stable lowercase identifier")
-    if not isinstance(version, str) or not re.fullmatch(r"0|[1-9][0-9]*\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)", version):
+    if not isinstance(version, str) or not re.fullmatch(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$", version):
         raise ValueError("version must use semantic version format X.Y.Z")
     if not isinstance(license_note, str) or not license_note.strip() or len(license_note) > 300:
         raise ValueError("license_note must be a short non-empty review note")
@@ -255,10 +255,10 @@ def package_artifact(inputs, root):
             "KIT must independently verify package contents and digests."
         ]
     }
-    manifest_bytes = (json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\\n").encode("utf-8")
+    manifest_bytes = (json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
     manifest_digest = hashlib.sha256(manifest_bytes).hexdigest()
     manifest["manifest_sha256"] = manifest_digest
-    final_manifest = (json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\\n").encode("utf-8")
+    final_manifest = (json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
     package_dir = root / "artifacts" / "packages"
     package_dir.mkdir(parents=True, exist_ok=True)
     stem = f"{artifact_id}-{version}"
