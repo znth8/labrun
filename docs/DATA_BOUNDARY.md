@@ -16,9 +16,9 @@
 
 ## Public execution
 
-The current worker accepts only an explicitly allowlisted public repository and verifies its public visibility and exact commit through GitHub's public API. It checks out that public commit into a temporary workspace and removes the workspace after execution.
+The current worker accepts only the public LABRUN repository itself and verifies its public visibility, immutable repository identity and exact commit through GitHub's public API. It checks out that source into a temporary workspace and removes the workspace after execution.
 
-Build/test code runs in a resource-bounded Docker container with network disabled, read-only source, no credentials, no host Docker socket, and bounded runtime. Only a minimal result summary is returned.
+Build/test code runs in a resource-bounded Docker container with network disabled, read-only source, no credentials, no host Docker socket, and bounded runtime. A minimal public result payload and manifest are generated only after success, then uploaded to the same LABRUN Actions run with 7-day retention.
 
 ## Future private execution
 
@@ -39,8 +39,8 @@ A successful LABRUN public build/test run now writes a minimal public result pay
 - Public LABRUN code/contract head: `9d9792cad04d8eb0f437ce4c96750213b5069cff`.
 - Exact-head Actions run [#52448634288](https://github.com/znth8/labrun/actions/runs/52448634288): BUILD_100 passed, 31/31 tests passed, public worker end-to-end self-check passed.
 - The v1 manifest binds the public LABRUN repository identity, immutable source commit, successful build/test task, public/synthetic classification, safe filename/type/size, SHA-256 digest and workflow provenance.
-- The builder/verifier creates and validates metadata only. It does not publish, upload, transfer, persist or write any artifact to another repository.
-- The shared fixture is synthetic. KIT's manual-only verifier has not been dispatched; no cross-repository intake has been demonstrated.
+- The builder/verifier creates a minimal public result payload and validates the manifest, byte size and SHA-256. The payload and manifest are uploaded only to the same LABRUN Actions run for 7 days. This does not publish a release, transfer to KIT or write to another repository.
+- The same-run result artifact from exact-head run [#52490353016](https://github.com/znth8/labrun/actions/runs/52490353016) was downloaded and inspected: exactly two files, a 278-byte public JSON result and its manifest; SHA-256 `8c7e1f19bf881d70534df2904fb1bea4a6fd7c5d34c32676c88b87929d2c86ef` verified in the producer workflow. KIT's pinned synthetic acceptance remains separate; no cross-repository payload transfer or KIT archive has been performed.
 
 
 ## Host metadata token exception
