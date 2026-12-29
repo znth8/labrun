@@ -107,7 +107,7 @@
     {
       "id": "PUBLIC_WORKER_SELF_CHECK",
       "status": "DONE",
-      "reason": "GitHub Actions run 52439375028 passed: BUILD_100, 23/23 unit tests, and Docker-backed public worker self-check."
+      "reason": "Exact-head Actions run 52490353016 passed BUILD_100, unit tests and the LABRUN-owned public worker self-check; a sanitized two-file result artifact was uploaded to the same run with 7-day retention."
     },
     {
       "id": "PRIVATE_ARTIFACT_INGEST",
