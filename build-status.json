@@ -81,6 +81,11 @@
       "id": "PUBLIC_METADATA_TOKEN_ISOLATION",
       "description": "Public metadata API checks use only the short-lived contents:read workflow token in the host wrapper; it is removed before child processes and never passed to the Docker task container.",
       "status": "DONE"
+    },
+    {
+      "id": "SAFE_RESULT_ARTIFACT",
+      "description": "Successful public LABRUN jobs emit a minimal sanitized JSON result and strict v1 manifest with verified SHA-256; the workflow uploads both to its own Actions run with short retention.",
+      "status": "DONE"
     }
   ],
   "externalGates": [
@@ -107,7 +112,7 @@
     {
       "id": "PRIVATE_ARTIFACT_INGEST",
       "status": "BLOCKED",
-      "reason": "Private-side ingestion and cross-repository transfer are not implemented; require independent review and exact digest verification."
+      "reason": "LABRUN now uploads a sanitized public result artifact to its own workflow run; cross-repository/KIT transfer remains unimplemented and separately gated."
     }
   ]
 }
