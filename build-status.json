@@ -83,6 +83,11 @@
       "id": "LAB_PUBLIC_LAYER",
       "status": "NOT STARTED",
       "reason": "Starts only after the worker is validated; only reviewed public/synthetic components may be extracted."
+    },
+    {
+      "id": "PUBLIC_WORKER_SELF_CHECK",
+      "status": "NOT TESTED",
+      "reason": "The Docker-backed public worker end-to-end self-check is queued on the pull request."
     }
   ]
 }
