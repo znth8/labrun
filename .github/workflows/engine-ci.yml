@@ -58,7 +58,7 @@ jobs:
               "evidence_sha256": payload["evidence_sha256"]
           }, sort_keys=True))
           PY
-      - name: Package validated research for KIT intake
+      - name: Package validated research candidate
         run: python -m zenith_engine.engine --task examples/package-research.json
       - name: Validate package manifest and archive
         run: |
