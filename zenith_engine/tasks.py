@@ -208,7 +208,7 @@ def experiment(inputs, root):
 
 
 def package_artifact(inputs, root):
-    """Package one completed LABRUN research JSON for independent KIT intake."""
+    """Package one completed LABRUN research JSON for independent archive review."""
     source_value = inputs.get("source")
     artifact_id = inputs.get("artifact_id")
     version = inputs.get("version")
@@ -285,7 +285,7 @@ def package_artifact(inputs, root):
         "limitations": [
             "Research metadata is not peer review or independent fact verification.",
             "Source-specific licenses and attribution must be checked before redistribution.",
-            "KIT must independently verify package contents and digests."
+            "The receiving archive must independently verify package contents and digests."
         ]
     }
     manifest_bytes = (json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
