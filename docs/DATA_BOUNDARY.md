@@ -25,3 +25,10 @@ Build/test code runs in a resource-bounded Docker container with network disable
 No private repository is currently eligible. A future COVEN-approved workflow may need transient private source bytes inside an isolated ephemeral worker. Those bytes must never enter this public repository, public Actions logs, caches, public artifacts, releases, issues, or commits. Results must be returned only to the authorized private repository.
 
 When in doubt, deny the job. Never attempt to redact after publishing.
+
+
+## Artifact manifest v1
+
+Any future output eligible for promotion must be public or synthetic and carry a strict manifest binding the exact public LABRUN repository identity, immutable source commit, successful build/test task, safe basename, allowlisted media type, bounded byte size, SHA-256 and workflow provenance. The payload digest must be verified by the private destination before intake.
+
+This contract implementation creates and validates metadata only. It does not upload, transfer, publish or persist an artifact. Private source, private outputs, secrets and private destination credentials remain prohibited in this public repository.

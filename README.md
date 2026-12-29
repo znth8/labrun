@@ -29,6 +29,12 @@ The approved authenticated COVEN grant interface is not connected yet. Therefore
 
 - [Internal Paired Environment Boundary](docs/INTERNAL_PAIRING_BOUNDARY.md) — LABRUN compute ownership, one-way sanitized artifact promotion, and deferred external workload hold.
 
+## Artifact manifest
+
+- `src/artifact-manifest.mjs` defines the deterministic v1 contract for public/synthetic outputs.
+- The manifest binds the public LABRUN source commit, successful build/test task, payload filename/type/size/SHA-256 and workflow provenance.
+- Manifest validation and byte verification do not upload, publish or transfer artifacts. No private destination credential or cross-repository connection is present.
+
 ## Data boundary
 
 - This repository contains only generic code and public documentation.

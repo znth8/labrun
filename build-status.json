@@ -66,6 +66,16 @@
       "id": "SOURCE_PROVENANCE",
       "description": "Only generic public Runner concepts are reused; no private project source or data is included.",
       "status": "DONE"
+    },
+    {
+      "id": "ARTIFACT_MANIFEST_V1",
+      "description": "Strict v1 manifest for sanitized public/synthetic build and test outputs is implemented and tested.",
+      "status": "DONE"
+    },
+    {
+      "id": "ARTIFACT_DIGEST_VERIFICATION",
+      "description": "Payload byte length and SHA-256 digest are generated and verified before an artifact is considered valid.",
+      "status": "DONE"
     }
   ],
   "externalGates": [
@@ -88,6 +98,11 @@
       "id": "PUBLIC_WORKER_SELF_CHECK",
       "status": "DONE",
       "reason": "GitHub Actions run 52439375028 passed: BUILD_100, 23/23 unit tests, and Docker-backed public worker self-check."
+    },
+    {
+      "id": "PRIVATE_ARTIFACT_INGEST",
+      "status": "BLOCKED",
+      "reason": "Private-side ingestion and cross-repository transfer are not implemented; require independent review and exact digest verification."
     }
   ]
 }

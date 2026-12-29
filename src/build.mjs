@@ -7,6 +7,7 @@ const files = [
   "src/cost-policy.mjs",
   "src/task-runner.mjs",
   "src/worker-run.mjs",
+  "src/artifact-manifest.mjs",
   "src/coven-gate.mjs",
   "src/build-gate.mjs",
   "tests/job-contract.test.mjs",
@@ -14,6 +15,7 @@ const files = [
   "tests/project-policy.test.mjs",
   "tests/task-runner.test.mjs",
   "tests/worker-run.test.mjs",
+  "tests/artifact-manifest.test.mjs",
   "tests/coven-gate.test.mjs",
   "tests/cost-policy.test.mjs"
 ];

@@ -86,3 +86,8 @@ External work remains frozen even after CI passes. A separate Owner decision is 
 - External workloads and private-source execution: disabled.
 
 **Status:** Public-side isolation policy documented. No cross-repository access, private data transfer, external intake automation or production integration is active.
+
+
+## Artifact manifest v1 contract
+
+The LABRUN side now defines a deterministic v1 manifest builder/validator and SHA-256 payload verifier. The synthetic fixture is designed to match the private-side KIT contract. This is a contract compatibility checkpoint only: it does not write an artifact, upload bytes, contact another repository or authorize private intake. The KIT-owned pull/verification workflow and cross-repository transfer remain NOT IMPLEMENTED pending SECURE review and Owner approval.
