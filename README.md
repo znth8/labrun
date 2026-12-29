@@ -47,7 +47,10 @@ Generic job-envelope, idempotency, and zero-cost guard concepts are adapted from
 
 ## Status
 
-- Public worker source: implemented in this PR; validation pending.
+- Public worker and artifact-manifest source: implemented and exact-head validated on `9d9792cad04d8eb0f437ce4c96750213b5069cff`.
+- Exact-head Actions run [#52448634288](https://github.com/znth8/labrun/actions/runs/52448634288): BUILD_100 passed, 31/31 unit tests passed, and public worker end-to-end self-check passed.
+- Artifact manifest v1 builder, public/synthetic classification and SHA-256/byte-length verification: tested against the shared synthetic fixture.
 - Private-repository intake: disabled.
 - COVEN authorization: not connected; deny by default.
+- Cross-repository artifact promotion/intake: not implemented; KIT manual synthetic verifier is a separate draft workflow and has not been dispatched.
 - LAB public layer: not started.

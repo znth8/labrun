@@ -78,7 +78,9 @@ External work remains frozen even after CI passes. A separate Owner decision is 
 ## 6. Current status
 
 - Public worker foundation: implemented on the draft PR branch.
-- BUILD_100, 23 unit tests and public worker end-to-end self-check: previously passed on code commit `4745c80b4f6a1d3012b576e7170a8e50a2d331e3`; a later PR-head update changed status documentation only.
+- Exact code/contract head: `9d9792cad04d8eb0f437ce4c96750213b5069cff`.
+- Exact-head Actions run [#52448634288](https://github.com/znth8/labrun/actions/runs/52448634288): BUILD_100 passed; **31/31 unit tests** passed; public worker end-to-end self-check passed. The manual public-job job was skipped as expected on a pull request.
+- Artifact manifest v1 builder, strict validation, payload byte-size and SHA-256 digest verification are implemented and tested against a shared synthetic fixture with KIT.
 - COVEN authorization: fail-closed; not connected to LABRUN.
 - Artifact promotion to private destination: not implemented.
 - Automatic private external queue: not implemented.

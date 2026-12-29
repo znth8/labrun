@@ -32,3 +32,12 @@ When in doubt, deny the job. Never attempt to redact after publishing.
 Any future output eligible for promotion must be public or synthetic and carry a strict manifest binding the exact public LABRUN repository identity, immutable source commit, successful build/test task, safe basename, allowlisted media type, bounded byte size, SHA-256 and workflow provenance. The payload digest must be verified by the private destination before intake.
 
 This contract implementation creates and validates metadata only. It does not upload, transfer, publish or persist an artifact. Private source, private outputs, secrets and private destination credentials remain prohibited in this public repository.
+
+
+## Latest artifact-manifest validation
+
+- Public LABRUN code/contract head: `9d9792cad04d8eb0f437ce4c96750213b5069cff`.
+- Exact-head Actions run [#52448634288](https://github.com/znth8/labrun/actions/runs/52448634288): BUILD_100 passed, 31/31 tests passed, public worker end-to-end self-check passed.
+- The v1 manifest binds the public LABRUN repository identity, immutable source commit, successful build/test task, public/synthetic classification, safe filename/type/size, SHA-256 digest and workflow provenance.
+- The builder/verifier creates and validates metadata only. It does not publish, upload, transfer, persist or write any artifact to another repository.
+- The shared fixture is synthetic. KIT's manual-only verifier has not been dispatched; no cross-repository intake has been demonstrated.
