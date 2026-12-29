@@ -31,7 +31,7 @@ When in doubt, deny the job. Never attempt to redact after publishing.
 
 Any future output eligible for promotion must be public or synthetic and carry a strict manifest binding the exact public LABRUN repository identity, immutable source commit, successful build/test task, safe basename, allowlisted media type, bounded byte size, SHA-256 and workflow provenance. The payload digest must be verified by the private destination before intake.
 
-This contract implementation creates and validates metadata only. It does not upload, transfer, publish or persist an artifact. Private source, private outputs, secrets and private destination credentials remain prohibited in this public repository.
+A successful LABRUN public build/test run now writes a minimal public result payload and v1 manifest to the current workflow's temporary workspace. The payload is checked against the manifest's byte size and SHA-256, then uploaded only as a short-retention artifact of the same LABRUN Actions run. This is not a repository release, cross-repository transfer, KIT intake, Drive archive or private artifact publication. Private source, private outputs, secrets and private destination credentials remain prohibited in this public repository.
 
 
 ## Latest artifact-manifest validation
