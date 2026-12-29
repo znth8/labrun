@@ -1,6 +1,6 @@
 # Source Provenance
 
-LABRUN's initial generic job and resource contracts are adapted from the following public source files in the user's separate public repository:
+LABRUN's initial generic job and resource contracts are adapted from the following public source files in the separate public Runner repository:
 
 | LABRUN component | Public source | Source blob |
 |---|---|---|
@@ -10,4 +10,4 @@ LABRUN's initial generic job and resource contracts are adapted from the followi
 
 The copied concepts are narrowed for LABRUN. The full Runner daemon, Docker host, queue, provider adapters, credentials, and deployment package are not duplicated.
 
-No source code, file, history, artifact, or dataset has been copied from private nznth/lab or private znthapex/coven.
+No source code, files, repository history, artifacts, datasets, or vault contents from the private LAB workspace or COVEN project have been copied into this repository. The COVEN document describes only a proposed public integration contract.
