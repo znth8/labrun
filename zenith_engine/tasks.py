@@ -223,7 +223,15 @@ def package_artifact(inputs, root):
         raise ValueError("license_note must be a short non-empty review note")
     root = root.resolve()
     source = root / source_value
-    if source.is_symlink() or not source.resolve().is_file() or root not in source.resolve().parents:
+    for part in (source, *source.parents):
+        if part == root.parent:
+            break
+        if part.is_symlink():
+            raise ValueError("symlink paths are not accepted in artifact packages")
+        if part == root:
+            break
+    resolved_source = source.resolve()
+    if not resolved_source.is_file() or root not in resolved_source.parents:
         raise ValueError("source must be a regular file inside the workspace")
     if source.stat().st_size > 2_000_000:
         raise ValueError("source exceeds 2 MB package limit")
@@ -237,12 +245,23 @@ def package_artifact(inputs, root):
     if not isinstance(evidence, list) or len(evidence) > 100:
         raise ValueError("evidence list is invalid or exceeds package limit")
     provenance = []
+    license_records = []
     for item in evidence:
         if not isinstance(item, dict):
             continue
         url = item.get("url")
         if isinstance(url, str) and url.startswith("https://") and url not in provenance:
             provenance.append(url)
+        if isinstance(url, str):
+            license_urls = item.get("license_urls", [])
+            if not isinstance(license_urls, list):
+                license_urls = []
+            license_records.append({
+                "provider": item.get("provider"),
+                "source_url": url,
+                "license": item.get("license"),
+                "license_urls": [value for value in license_urls if isinstance(value, str) and value.startswith("https://")][:5]
+            })
     source_bytes = source.read_bytes()
     source_digest = hashlib.sha256(source_bytes).hexdigest()
     manifest = {
@@ -256,6 +275,7 @@ def package_artifact(inputs, root):
         "source_sha256": source_digest,
         "created_at": datetime.now(timezone.utc).isoformat(),
         "provenance_urls": provenance[:100],
+        "source_license_records": license_records[:100],
         "evidence_count": len(evidence),
         "provider_record_counts": payload.get("provider_record_counts", {}),
         "evidence_sha256": payload.get("evidence_sha256"),
