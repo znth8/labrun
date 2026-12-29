@@ -1,19 +1,23 @@
 # LABRUN TO KIT
 
-**KIT is the warehouse. LABRUN prepares completed artifacts for KIT.**
+**KIT is the warehouse. LABRUN prepares completed artifacts for KIT intake.**
 
-## What may be sent
+## Candidate package now available
 
-Only LABRUN results that are safe for the destination: public or synthetic code, research notes, reusable components, packages, manifests, and sanitized test evidence. Never send secrets, private source, private data, or confidential logs.
+The `package_artifact` task creates:
+- A versioned ZIP containing the completed research result and `MANIFEST.json`.
+- A separate JSON manifest for indexing.
+- Source and archive SHA-256 digests.
+- Evidence provenance URLs, provider counts, source task identity, and a license-review note.
+- An explicit `redistribution_status: review_required` flag.
 
-## Required package
+Example:
+```bash
+python -m zenith_engine.engine --task examples/research-execute.json
+python -m zenith_engine.engine --task examples/package-research.json
+```
 
-- Stable artifact ID and semantic version.
-- Source/provenance, source URLs, and license/attribution notes.
-- Research or experiment result and limitations.
-- File manifest, sizes, and SHA-256 digests.
-- Unit/CI test result and source commit.
-- Duplicate-check key based on artifact ID, version, and digest.
+The package is a candidate for KIT intake, not proof of receipt or archive acceptance.
 
 ## Required transfer protocol
 
@@ -26,7 +30,7 @@ Only LABRUN results that are safe for the destination: public or synthetic code,
 
 ## Current implementation status
 
-LABRUN currently writes local task-result JSON with SHA-256 digests. A complete package manifest and KIT API/client handshake are not implemented. No credentials or archive tokens are stored here. Do not simulate a successful KIT receipt and do not delete the only verified copy.
+Local candidate packaging and manifest verification are implemented and exercised in CI. The workflow retains the candidate package as a GitHub Actions artifact for seven days. Authenticated KIT upload, KIT-side atomic duplicate checking, independent archive read-back, and cleanup are not implemented or runtime-verified. No credentials or archive tokens are stored here. Do not simulate a successful KIT receipt and do not delete the only verified copy.
 
 ## If anything fails
 
