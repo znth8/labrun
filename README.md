@@ -4,21 +4,13 @@
 
 It studies public technology, including the approved LAB Public source, tests useful ideas, and improves its own research and build capabilities.
 
-## Roles
-
-- **FACTORY** — assigns authorized tasks.
-- **LABRUN** — researches technology and improves itself.
-- **KIT** — the warehouse for artifacts.
-
-LABRUN is not a warehouse, public compute service, or worker for other repositories.
-
 ## Capabilities
 
 - Bounded public-source metadata research using Crossref and Wikipedia.
 - Query planning, evidence deduplication, source provenance, provider error records, and SHA-256 evidence manifests.
 - Deterministic offline experiments using built-in algorithms and public/synthetic inputs.
 - Local task execution, self-checks, tests, and reviewable self-improvements.
-- Reproducible JSON outputs under `artifacts/runs/`.
+- Reproducible JSON results and candidate ZIP packages with integrity manifests for KIT intake.
 
 ## Quick start
 
@@ -39,13 +31,18 @@ Deterministic offline experiment:
 python -m zenith_engine.engine --task examples/experiment.json
 ```
 
+Package the completed research result for KIT intake:
+```bash
+python -m zenith_engine.engine --task examples/package-research.json
+```
+
 Tests:
 ```bash
 python -m compileall -q zenith_engine tests
 python -m unittest discover -s tests -v
 ```
 
-See [Research Engine](docs/RESEARCH_ENGINE.md) and [Live Smoke Test](docs/RESEARCH_SMOKE.md).
+See [Research Engine](docs/RESEARCH_ENGINE.md), [Live Smoke Test](docs/RESEARCH_SMOKE.md), and [KIT Handoff](docs/KIT_HANDOFF_AND_PURGE.md).
 
 ## Research limits
 
@@ -56,7 +53,7 @@ See [Research Engine](docs/RESEARCH_ENGINE.md) and [Live Smoke Test](docs/RESEAR
 
 ## Artifact and KIT boundary
 
-Each task output has a stable task ID and SHA-256 digest. KIT remains the warehouse of record. LABRUN must preserve its verified local copy until KIT independently verifies receipt and content. Automated KIT upload, deduplication, read-back, and cleanup are not yet connected; no credentials are stored in this repository.
+Each task output has a stable task ID and SHA-256 digest. Completed research can be packaged into a ZIP with a provenance list, source digest, version, manifest, and review-required redistribution status. KIT remains the warehouse of record. LABRUN must preserve its verified local copy until KIT independently verifies receipt and content. Automated authenticated KIT upload, KIT-side deduplication, and independent archive read-back are not connected; no credentials are stored in this repository.
 
 ## Rules
 
@@ -71,6 +68,4 @@ Each task output has a stable task ID and SHA-256 digest. KIT remains the wareho
 
 ## Status
 
-The local engine supports planning, bounded public metadata research, deterministic offline experiments, and self-check. Unit/CI tests validate the engine and provider handling with mocked responses. Live network research is available through a manual GitHub Actions workflow and still requires its own successful runtime smoke test. KIT transfer and independent archive verification remain NOT IMPLEMENTED / NOT TESTED.
-
-See [Research Mission](docs/TECHNOLOGY_RESEARCH_MISSION.md), [Usage Policy](LABRUN_USAGE_POLICY.md), [Artifact Rules](docs/ARTIFACT_DEDUP_AND_SELF_MAINTENANCE.md), and [KIT Transfer](docs/KIT_HANDOFF_AND_PURGE.md).
+Planning, bounded public-source research, deterministic offline experiments, candidate package generation, and CI validation are implemented. Live public research, package manifest validation, and GitHub Actions artifact upload have passed on the tested branch. Authenticated KIT transfer, atomic duplicate checking, archive read-back, and verified cleanup remain NOT IMPLEMENTED / NOT TESTED.
