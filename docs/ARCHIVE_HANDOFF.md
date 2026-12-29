@@ -24,7 +24,7 @@ The package is a candidate for archive intake, not proof of receipt or archive a
 1. Check whether the same artifact ID, version, and digest already exist in archive.
 2. Reuse an identical record; send a new version only for a real upgrade.
 3. Transfer through an authenticated, least-privilege method.
-4. archive independently checks the files and digests.
+4. The archive independently checks the files and digests.
 5. Read the archived package back and compare it with the submitted manifest.
 6. Only after successful verification, remove temporary copies from LABRUN.
 
