@@ -7,7 +7,7 @@
 
 LABRUN executes only tasks belonging to the LABRUN project and explicitly authorized by the Owner.
 
-The target governance path is Owner → FACTORY → COVEN/Compliance Lock → LABRUN. The integration is currently not connected or verified. Do not treat this target path as active until implementation and end-to-end evidence exist.
+The target governance path is Owner or delegated OPS/STEWARD intake → FACTORY → the correct repository owner. FACTORY is the primary operational reviewer and task-envelope owner. COVEN is consulted selectively for ambiguous policy interpretation, elevated risk, security/sensitive-data cases, cross-boundary access, or a scoped grant required by policy. Routine GREEN work within standing delegation does not require a fresh manual COVEN review. Any mandatory identity or grant remains fail-closed. The integration is currently not connected or verified; do not treat this target path as active until implementation and end-to-end evidence exist.
 
 ## 2. Prohibited external workloads
 
@@ -46,7 +46,7 @@ The source repository, workflow execution context, billing, and artifact ownersh
 
 ## 6. COVEN and compliance adaptation
 
-COVEN is the intended authorization authority. It should identify compliant execution methods and preserve legitimate objectives where possible; it must not arbitrarily reject a request.
+FACTORY is the primary operational reviewer and adapts routine requests under standing policy. COVEN is the independent policy/authorization authority for cases that need it: ambiguous interpretation, elevated risk, security/sensitive data, cross-boundary access, or a grant specifically required by policy. It should identify compliant execution methods and preserve legitimate objectives where possible; it must not arbitrarily reject a request.
 
 Compliance adaptation does not override mandatory restrictions, grant access by default, or authorize private-source processing on LABRUN. Missing or unverifiable authorization means the remote execution path remains unavailable.
 
