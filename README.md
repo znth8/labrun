@@ -10,7 +10,7 @@ It studies public technology, including the approved LAB Public source, tests us
 - Query planning, evidence deduplication, source provenance, provider error records, and SHA-256 evidence manifests.
 - Deterministic offline experiments using built-in algorithms and public/synthetic inputs.
 - Local task execution, self-checks, tests, and reviewable self-improvements.
-- Reproducible JSON results and candidate ZIP packages with integrity manifests for KIT intake.
+- Reproducible JSON results and candidate ZIP packages with integrity manifests for external archive review.
 
 ## Quick start
 
@@ -31,7 +31,7 @@ Deterministic offline experiment:
 python -m zenith_engine.engine --task examples/experiment.json
 ```
 
-Package the completed research result for KIT intake:
+Package the completed research result for external archive review:
 ```bash
 python -m zenith_engine.engine --task examples/package-research.json
 ```
@@ -42,7 +42,7 @@ python -m compileall -q zenith_engine tests
 python -m unittest discover -s tests -v
 ```
 
-See [Research Engine](docs/RESEARCH_ENGINE.md), [Live Smoke Test](docs/RESEARCH_SMOKE.md), and [KIT Handoff](docs/KIT_HANDOFF_AND_PURGE.md).
+See [Research Engine](docs/RESEARCH_ENGINE.md), [Live Smoke Test](docs/RESEARCH_SMOKE.md), and [Archive Handoff](docs/ARCHIVE_HANDOFF.md).
 
 ## Research limits
 
@@ -51,13 +51,13 @@ See [Research Engine](docs/RESEARCH_ENGINE.md), [Live Smoke Test](docs/RESEARCH_
 - No arbitrary URL crawling, private repositories/data, secrets, credentials, shell execution, remote dispatch, external AI, paid APIs, or shared compute.
 - Research results are discovery evidence, not proof, peer review, or independent fact verification. Verify source licenses and attribution before redistribution.
 
-## Artifact and KIT boundary
+## Artifact archive boundary
 
-Each task output has a stable task ID and SHA-256 digest. Completed research can be packaged into a ZIP with a provenance list, source digest, version, manifest, and review-required redistribution status. KIT remains the warehouse of record. LABRUN must preserve its verified local copy until KIT independently verifies receipt and content. Automated authenticated KIT upload, KIT-side deduplication, and independent archive read-back are not connected; no credentials are stored in this repository.
+Each task output has a stable task ID and SHA-256 digest. Completed research can be packaged into a ZIP with a provenance list, source digest, version, manifest, and review-required redistribution status. An external archive may accept candidates after independent review. Preserve the verified local copy until the archive independently verifies receipt and content. Automated authenticated transfer, deduplication, and archive read-back are not connected; no credentials are stored here.
 
 ## Rules
 
-- Accept work only from the Owner or an authorized FACTORY task.
+- Accept work only from the an authorized local operator.
 - Use public or synthetic inputs only.
 - Do not process private repository code or another repository's workload.
 - Do not accept arbitrary public requests as work authorization.
@@ -68,4 +68,4 @@ Each task output has a stable task ID and SHA-256 digest. Completed research can
 
 ## Status
 
-Planning, bounded public-source research, deterministic offline experiments, candidate package generation, and CI validation are implemented. Live public research, package manifest validation, and GitHub Actions artifact upload have passed on the tested branch. Authenticated KIT transfer, atomic duplicate checking, archive read-back, and verified cleanup remain NOT IMPLEMENTED / NOT TESTED.
+Planning, bounded public-source research, deterministic offline experiments, candidate package generation, and CI validation are implemented. Live public research, package manifest validation, and GitHub Actions artifact upload have passed on the tested branch. Authenticated archive transfer, atomic duplicate checking, archive read-back, and verified cleanup remain NOT IMPLEMENTED / NOT TESTED.
