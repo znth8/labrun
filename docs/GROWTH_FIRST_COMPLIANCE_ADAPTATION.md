@@ -56,3 +56,57 @@ This amendment changes the intended policy and routing contract. It does not its
 ## LABRUN responsibilities
 
 LABRUN accepts only authorized tasks that belong to the LABRUN project and comply with its public, synthetic or explicitly declassified input boundary. It performs its own project work in its own compute context. It is not a shared build/repair worker for other repositories. Valid LABRUN-owned objectives must be adapted to compliant methods rather than rejected for an unsuitable initial method.
+
+
+## Automatic safety adaptation, safe artifacts and restricted incident history
+
+### 1. Default action: sanitize, adapt, continue
+
+When a request or its inputs contain credentials/secrets, cost exposure, or dangerous/unsafe operations, do not simply discard the entire legitimate objective. Automatically transform the working plan to the nearest permitted method and continue all separable safe work.
+
+- **Secrets and sensitive values:** redact from task envelopes, prompts passed downstream, generated files, logs, test fixtures, artifact metadata and archive packages. Replace with clearly marked placeholders such as `[REDACTED_SECRET]` or synthetic test values. Do not copy raw secret values into the audit trail or KIT. Preserve original source history unless an authorized repository owner separately changes it; sanitizing a derived copy is not permission to destructively rewrite history or revoke/rotate credentials.
+- **Credentials already exposed:** prevent further propagation, mark the exposure in restricted incident history, and notify the responsible security/credential owner through the approved channel. Credential revocation/rotation and permission changes remain subject to the applicable privileged-action controls; do not pretend redaction has rotated a credential.
+- **Cost exposure:** adapt to the zero-cost baseline (IDR 0 / USD 0), existing free quota, local/offline execution, smaller bounded workloads, or a deferred non-paid alternative. Never enable billing, paid APIs, subscriptions, paid compute, paid fallback, hidden metered overage or quota bypass. If no zero-cost path exists, hold only the cost-dependent portion and still produce a safe plan/specification or partial artifact where useful.
+- **Dangerous or disallowed operations:** remove unsafe instructions, code paths, payloads, or operational steps from the executable plan and derived artifact. Replace them with defensive, preventive, simulated, synthetic, sandboxed, or otherwise compliant alternatives that preserve the legitimate objective. Do not reproduce actionable harmful details in the safe artifact or ordinary logs.
+- **No safe equivalent:** isolate and hold only the irreducibly unsafe or unauthorized portion. Continue independent safe portions and produce a safe status/report artifact explaining the limitation and alternatives.
+
+### 2. Safe artifact is required
+
+For every adapted request, FACTORY must attempt to produce a useful safe deliverable rather than ending with a rejection. Depending on the task, this may be sanitized code/documentation, a safe implementation, synthetic test fixture, defensive checklist, migration plan, analysis, or a partial artifact plus explicit blocked-scope note.
+
+Every artifact must carry, as applicable:
+- Unique task and artifact IDs; version and owning repository.
+- Original objective in a non-sensitive summary, adapted method and reason.
+- Source commit/reference and provenance without secret values.
+- Data classification and sanitization status.
+- Relevant tests/checks and their actual results.
+- SHA-256 digest where supported, acceptance status, and limitations.
+- No embedded credentials, dangerous operational payloads, or unauthorized data.
+
+A safe artifact must not be falsely labelled complete if only a partial or substitute deliverable was produced. State precisely what is complete and what remains held.
+
+### 3. Restricted history for dangerous/high-risk cases
+
+Create a dedicated, access-controlled safety incident history for cases involving dangerous requests, unsafe payloads, attempted policy bypass, secret exposure, or other material security events. Record only the minimum metadata needed for audit and prevention:
+
+- Incident ID, related task ID, timestamp, requesting repository and authenticated principal/reference.
+- Broad risk category and severity; a short non-actionable description of the issue.
+- Detection source/rule ID and policy version.
+- Adaptation/remediation applied, safe alternative selected, and affected scope.
+- Safe artifact ID/digest and test/verification outcome.
+- Whether the unsafe portion was isolated, deferred, or escalated; responsible reviewer and final disposition.
+- Access, retention and review metadata.
+
+Never store raw passwords, tokens, private keys, secret values, exploit payloads, harmful step-by-step instructions, or unnecessary personal data in this history. Keep any unavoidable forensic evidence in a separately approved restricted security system with its own access and retention controls; do not put it in general repository logs or ordinary KIT archives. Do not silently delete incident history or alter audit evidence to hide an event.
+
+### 4. Responsibility
+
+- **OPS / STEWARD:** ensure the request is accepted, scoped, and routed; record the decision reference without copying sensitive content.
+- **FACTORY:** primary intake and adaptation owner; generate the safe artifact and ensure unsafe/costly portions are not dispatched.
+- **COVEN:** maintain policy rules and review exceptional or ambiguous cases; routine known-safe adaptations need not wait for manual review.
+- **Runner / LABRUN:** execute only adapted, authorized tasks within their own project and compute boundaries; reject unsafe inputs at the execution boundary and return safe evidence.
+- **KIT:** archive only sanitized, approved artifacts and minimum safe audit metadata. Keep restricted dangerous-case history in a separately permissioned audit area; KIT must not become a repository for raw secrets or harmful payloads.
+
+### 5. Enforcement and truthful status
+
+These are mandatory design requirements. Until automated redaction, zero-cost enforcement, safe-artifact generation, restricted history access controls and negative tests are implemented and verified, report them as policy-defined/planned rather than active runtime protections. Fail closed for the unsafe portion, not for unrelated safe work.
