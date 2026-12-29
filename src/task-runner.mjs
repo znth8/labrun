@@ -83,8 +83,8 @@ export function buildDockerArgs({ sourceDir, outputDir, spec, uid, gid }) {
     "--env", "npm_config_audit=false",
     "--env", "npm_config_fund=false",
     "--env", "npm_config_update_notifier=false",
+    "--entrypoint", spec.command,
     spec.image,
-    spec.command,
     ...spec.args
   ];
 }
