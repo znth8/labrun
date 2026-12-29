@@ -1,22 +1,70 @@
-name: Local engine CI
+name: LABRUN Local Engine CI
+
 on:
   push:
     branches: [main, zenith-engine-bootstrap]
   pull_request:
   workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: labrun-engine-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout public source only
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - name: Compile engine
         run: python -m compileall -q zenith_engine tests
-      - name: Run tests
+      - name: Run unit and mocked-provider tests
         run: python -m unittest discover -s tests -v
-      - name: Run example task
+      - name: Run offline plan example
         run: python -m zenith_engine.engine --task examples/research-plan.json
+      - name: Run bounded public-source research
+        run: python -m zenith_engine.engine --task examples/research-execute.json
+      - name: Validate research evidence and digest
+        run: |
+          python - <<'PY'
+          import json, re
+          from pathlib import Path
+          result = json.loads(Path("artifacts/runs/labrun-public-research-demo.json").read_text())
+          payload = result["result"]
+          assert payload["network_used"] is True
+          assert len(payload["evidence_sha256"]) == 64
+          assert re.fullmatch(r"[0-9a-f]{64}", payload["evidence_sha256"])
+          assert payload["evidence_count"] == len(payload["evidence"])
+          for item in payload["evidence"]:
+              assert item["provider"] in {"Crossref", "Wikipedia"}
+              assert item["url"].startswith("https://")
+              assert item["matched_query"]
+          print(json.dumps({
+              "status": result["status"],
+              "evidence_count": payload["evidence_count"],
+              "providers": payload["provider_record_counts"],
+              "provider_errors": len(payload["errors"]),
+              "evidence_sha256": payload["evidence_sha256"]
+          }, sort_keys=True))
+          PY
+      - name: Run deterministic experiment example
+        run: python -m zenith_engine.engine --task examples/experiment.json
+      - name: Upload sanitized public research evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: labrun-public-research-${{ github.sha }}
+          path: |
+            artifacts/runs/labrun-public-research-demo.json
+            artifacts/runs/labrun-text-profile-demo.json
+          if-no-files-found: error
+          retention-days: 7
