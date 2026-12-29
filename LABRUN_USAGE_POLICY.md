@@ -1,0 +1,71 @@
+# LABRUN USAGE & COMPUTE COMPLIANCE POLICY
+
+**Status:** Mandatory  
+**Scope:** LABRUN source, workflows, workers, artifacts, and integrations.
+
+## 1. Project ownership
+
+LABRUN executes only tasks belonging to the LABRUN project and explicitly authorized by the Owner.
+
+The target governance path is Owner → FACTORY → COVEN/Compliance Lock → LABRUN. The integration is currently not connected or verified. Do not treat this target path as active until implementation and end-to-end evidence exist.
+
+## 2. Prohibited external workloads
+
+LABRUN must not accept requests from another repository to continue, repair, debug, develop, build, test, package, or deploy that repository's project.
+
+LABRUN must not:
+- Check out private repository source to execute the consumer's workload.
+- Offer public GitHub-hosted runners as compute-as-a-service.
+- Accept direct remote job intake, repository dispatch, webhook, API, or workflow calls as an alternative to Owner authorization.
+- Use the public status of LABRUN or standard-runner billing treatment as a reason to execute unrelated work.
+- Transfer private source, datasets, output, credentials, logs, caches, or vault content into this public repository.
+
+## 3. Allowed execution
+
+Allowed tasks are limited to LABRUN's own source, local contracts, worker code, public/synthetic fixtures, deterministic validation, and Owner-authorized LABRUN artifacts.
+
+Every executable task must have a task ID, defined scope, resource/time limits, expected artifact, validation criteria, and evidence of authorization. Until the FACTORY/COVEN gate is implemented and verified, no externally dispatched task may run.
+
+## 4. Consumer boundary
+
+Other repositories may consume completed artifacts after provenance, version, digest, license, release state, and authorization checks.
+
+Artifact consumption must be read-only and must not:
+- Create a new LABRUN task.
+- Trigger a rebuild or retest.
+- Send consumer source code for processing.
+- Expand LABRUN permissions or resource scope.
+
+If an artifact does not exist, the consumer must build its own project locally or the Owner may separately authorize a new LABRUN-owned product task.
+
+## 5. GitHub compute
+
+GitHub Actions compute in LABRUN is reserved for LABRUN's own software project activities. A reusable workflow or remote dispatch path must not be used to run another repository's workload.
+
+The source repository, workflow execution context, billing, and artifact ownership must remain clear. Public repository status is not an exemption from GitHub's applicable terms, product limits, or acceptable-use restrictions.
+
+## 6. COVEN and compliance adaptation
+
+COVEN is the intended authorization authority. It should identify compliant execution methods and preserve legitimate objectives where possible; it must not arbitrarily reject a request.
+
+Compliance adaptation does not override mandatory restrictions, grant access by default, or authorize private-source processing on LABRUN. Missing or unverifiable authorization means the remote execution path remains unavailable.
+
+## 7. KIT, artifacts, and logs
+
+KIT is the intended archive for approved artifacts and redacted execution evidence. LABRUN must not store Google Drive credentials.
+
+After a secure, verified KIT integration exists, send approved artifact packages, manifests, source commit, workflow/run identity, SHA-256 digest, test results, and sanitized logs to KIT.
+
+Until then, do not claim central archival or automatic transfer is operational. GitHub Actions logs remain governed by GitHub retention settings. Never log secrets or private payloads.
+
+## 8. Required verification
+
+Before worker activation or any artifact distribution integration:
+- Verify only LABRUN-owned repository work can execute.
+- Add negative tests proving remote private-repository jobs are rejected.
+- Verify no private source is checked out or copied into this public repository.
+- Verify least-privilege workflow permissions and no secret leakage.
+- Verify provenance, artifact digest, license, and release state.
+- Verify KIT intake separately and record exact commit and test evidence.
+
+Policy text alone is not technical enforcement. Mark implementation and runtime status only after tests and end-to-end verification.
