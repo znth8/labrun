@@ -24,7 +24,7 @@
     },
     {
       "id": "COVEN_FAIL_CLOSED",
-      "description": "Remote job authorization denies by default until COVEN exposes a trusted API.",
+      "description": "Remote job authorization denies by default until the approved COVEN grant interface is connected.",
       "status": "DONE"
     },
     {
@@ -39,7 +39,7 @@
     },
     {
       "id": "SOURCE_PROVENANCE",
-      "description": "Public Runner lineage is recorded; private LAB and COVEN material is excluded.",
+      "description": "Public Runner lineage is recorded; no private project source or data is included.",
       "status": "DONE"
     }
   ],
@@ -47,17 +47,17 @@
     {
       "id": "COVEN_REMOTE_AUTH",
       "status": "BLOCKED",
-      "reason": "COVEN currently has no authenticated remote authorization API or signed one-time grants."
+      "reason": "The approved COVEN-to-LABRUN grant interface is not connected."
     },
     {
       "id": "PRIVATE_REPOSITORY_EXECUTION",
       "status": "BLOCKED",
-      "reason": "Requires a COVEN grant, scoped GitHub App access, transient-workspace controls, and private result return."
+      "reason": "Requires an authorized grant, scoped GitHub App access, transient-workspace controls, and private result return."
     },
     {
       "id": "LAB_PUBLIC_LAYER",
       "status": "NOT STARTED",
-      "reason": "Starts only after the worker and COVEN authorization path are proven."
+      "reason": "Starts only after the worker and authorization path are proven."
     }
   ]
 }
