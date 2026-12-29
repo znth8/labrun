@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "task_id": "labrun-sample-plan",
+  "task_type": "research_plan",
+  "inputs": {
+    "topic": "reproducible local research workflows",
+    "scope": "public",
+    "questions": [
+      "Which workflow stages improve reproducibility?",
+      "How should evidence provenance be recorded?"
+    ]
+  }
+}
