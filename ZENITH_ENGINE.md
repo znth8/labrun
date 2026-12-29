@@ -15,4 +15,4 @@ python -m unittest discover -s tests -v
 Task envelopes are versioned JSON. Outputs are written once under `artifacts/runs/`; duplicate task IDs fail closed. Symlinks and paths outside the workspace are rejected.
 
 ## Boundaries
-This is a local task engine, not a public compute service. No shell execution, network access, remote intake, cross-repository dispatch, credentials, shared workers, or paid services. The research-plan adapter records a plan only; actual source research and KIT handoff are not yet implemented by this engine. No private ecosystem map is included.
+This is a local task engine, not a public compute service. No shell execution, network access, remote intake, cross-repository dispatch, credentials, shared workers, or paid services. The research-plan adapter records a plan only; actual source research and KIT handoff are not yet implemented by this engine. This document covers only local execution, not private architecture maps or internal routing data.
