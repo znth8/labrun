@@ -57,6 +57,25 @@ jobs:
               "evidence_sha256": payload["evidence_sha256"]
           }, sort_keys=True))
           PY
+      - name: Package validated research for KIT intake
+        run: python -m zenith_engine.engine --task examples/package-research.json
+      - name: Validate package manifest and archive
+        run: |
+          python - <<'PY'
+          import hashlib, json, zipfile
+          from pathlib import Path
+          manifest_path = Path("artifacts/packages/labrun-reproducible-workflows-0.1.0.manifest.json")
+          archive_path = Path("artifacts/packages/labrun-reproducible-workflows-0.1.0.zip")
+          manifest = json.loads(manifest_path.read_text())
+          assert manifest["redistribution_status"] == "review_required"
+          assert manifest["evidence_count"] > 0
+          assert len(manifest["source_sha256"]) == 64
+          with zipfile.ZipFile(archive_path) as bundle:
+              assert set(bundle.namelist()) == {"research-result.json", "MANIFEST.json"}
+              embedded = json.loads(bundle.read("MANIFEST.json"))
+              assert embedded["artifact_id"] == manifest["artifact_id"]
+          print(json.dumps({"artifact_id": manifest["artifact_id"], "version": manifest["version"], "provenance_count": len(manifest["provenance_urls"]), "archive_sha256": hashlib.sha256(archive_path.read_bytes()).hexdigest()}, sort_keys=True))
+          PY
       - name: Run deterministic experiment example
         run: python -m zenith_engine.engine --task examples/experiment.json
       - name: Upload sanitized public research evidence
@@ -66,5 +85,7 @@ jobs:
           path: |
             artifacts/runs/labrun-public-research-demo.json
             artifacts/runs/labrun-text-profile-demo.json
+            artifacts/packages/labrun-reproducible-workflows-0.1.0.zip
+            artifacts/packages/labrun-reproducible-workflows-0.1.0.manifest.json
           if-no-files-found: error
           retention-days: 7
