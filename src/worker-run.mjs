@@ -8,6 +8,7 @@ import { verifyPublicSource } from "./source-verification.mjs";
 import { evaluateComputePolicy } from "./cost-policy.mjs";
 import { isApprovedPublicSource } from "./project-policy.mjs";
 import { buildDockerArgs, resolveTaskSpec } from "./task-runner.mjs";
+import { writePublicArtifact } from "./public-artifact.mjs";
 
 function run(command, args, options = {}) {
   try {
@@ -150,6 +151,13 @@ async function main() {
     networkAccess: "none"
   }, { apiToken });
 
+  const artifact = await writePublicArtifact({
+    result,
+    outputDir: process.env.LABRUN_OUTPUT_DIR ?? join(process.cwd(), "labrun-artifacts"),
+    workflowRunId: Number(process.env.GITHUB_RUN_ID ?? "1"),
+    workflowRunAttempt: Number(process.env.GITHUB_RUN_ATTEMPT ?? "1")
+  });
+
   const summary = [
     "# LABRUN job result",
     "",
@@ -160,6 +168,8 @@ async function main() {
     "- Runner: " + result.runner,
     "- Sandbox: " + result.sandbox,
     "- Duration: " + result.durationMs + " ms",
+    "- Artifact: " + artifact.artifactId,
+    "- SHA-256: " + artifact.sha256,
     ""
   ].join("\n");
 
