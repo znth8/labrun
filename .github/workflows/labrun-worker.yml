@@ -1,6 +1,14 @@
 name: LABRUN Worker
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "package.json"
+      - "build-status.json"
+      - "src/**"
+      - "tests/**"
+      - ".github/workflows/labrun-worker.yml"
   pull_request:
     paths:
       - "package.json"
@@ -8,25 +16,6 @@ on:
       - "src/**"
       - "tests/**"
       - ".github/workflows/labrun-worker.yml"
-  workflow_dispatch:
-    inputs:
-      source_repository:
-        description: "Approved public source repository"
-        required: true
-        default: "znth8/labrun"
-        type: string
-      source_commit:
-        description: "Exact 40-character public commit SHA; defaults to this LABRUN commit"
-        required: false
-        type: string
-      task:
-        description: "Allowed public task"
-        required: true
-        default: "build"
-        type: choice
-        options:
-          - build
-          - test
 
 permissions:
   contents: read
@@ -43,7 +32,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Checkout public LABRUN source
+      - name: Checkout LABRUN-owned source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
@@ -65,7 +54,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Checkout public LABRUN source
+      - name: Checkout LABRUN-owned source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
@@ -78,8 +67,8 @@ jobs:
         run: npm test
 
   public-worker-selfcheck:
-    name: Public worker end-to-end self-check
-    if: github.event_name == 'pull_request'
+    name: LABRUN-owned public worker self-check
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
     needs:
       - build-100
       - tests
@@ -88,7 +77,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Checkout public LABRUN source
+      - name: Checkout LABRUN-owned source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
@@ -97,53 +86,16 @@ jobs:
         with:
           node-version: "22"
           package-manager-cache: false
-      - name: Run public self-check through isolated worker
+      - name: Run public worker self-check in isolated Docker sandbox
         env:
           INPUT_SOURCE_REPOSITORY: znth8/labrun
-          INPUT_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha }}
+          INPUT_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
           INPUT_TASK: test
           INPUT_REQUEST_ID: ${{ github.run_id }}
-          LABRUN_OUTPUT_DIR: ${{ runner.temp }}/labrun-artifacts
           LABRUN_GITHUB_READ_TOKEN: ${{ github.token }}
-        run: node src/worker-run.mjs
-      - name: Upload completed sanitized LABRUN artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: labrun-result-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/labrun-artifacts/**
-          if-no-files-found: error
-          retention-days: 7
-
-  execute-public-job:
-    name: Execute approved public job
-    if: github.event_name == 'workflow_dispatch'
-    needs:
-      - build-100
-      - tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout public LABRUN source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Setup Node.js 22
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with:
-          node-version: "22"
-          package-manager-cache: false
-      - name: Execute public job on GitHub-hosted compute
-        env:
-          INPUT_SOURCE_REPOSITORY: ${{ inputs.source_repository }}
-          INPUT_SOURCE_COMMIT: ${{ inputs.source_commit || github.sha }}
-          INPUT_TASK: ${{ inputs.task }}
-          INPUT_REQUEST_ID: ${{ github.run_id }}
           LABRUN_OUTPUT_DIR: ${{ runner.temp }}/labrun-artifacts
-          LABRUN_GITHUB_READ_TOKEN: ${{ github.token }}
         run: node src/worker-run.mjs
-      - name: Upload completed sanitized LABRUN artifact
+      - name: Upload completed sanitized LABRUN result artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: labrun-result-${{ github.run_id }}-${{ github.run_attempt }}
