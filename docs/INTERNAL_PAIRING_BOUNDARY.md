@@ -92,7 +92,7 @@ External work remains frozen even after CI passes. A separate Owner decision is 
 
 ## Artifact manifest v1 contract
 
-The LABRUN side now defines a deterministic v1 manifest builder/validator and SHA-256 payload verifier. The synthetic fixture is designed to match the private-side KIT contract. This is a contract compatibility checkpoint only: it does not write an artifact, upload bytes, contact another repository or authorize private intake. The KIT-owned pull/verification workflow and cross-repository transfer remain NOT IMPLEMENTED pending SECURE review and Owner approval.
+The LABRUN side now defines a deterministic v1 manifest builder/validator and SHA-256 payload verifier. The synthetic fixture is designed to match the private-side KIT contract. This is a contract compatibility checkpoint plus same-run public result evidence: the LABRUN workflow creates a minimal public result payload and manifest, verifies the digest, and attaches them to its own Actions run with short retention. It does not contact another repository, transfer to KIT, access Drive or authorize private intake. The KIT-owned pull/verification workflow and cross-repository transfer remain NOT IMPLEMENTED pending SECURE review and Owner approval.
 
 
 ## Public metadata verification token boundary
