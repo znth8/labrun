@@ -62,14 +62,18 @@ Until that transfer is verified:
 
 Documentation describes the target boundary; it does not prove that a worker, integration, or release pipeline is active.
 
-
 ## Growth-first task routing
 
 See [Growth-First, Compliance-Adaptive Operating Amendment](docs/GROWTH_FIRST_COMPLIANCE_ADAPTATION.md). Every request receives intake and an adaptation attempt; routine compliant work proceeds without repeated approval prompts. Existing security, ownership, cost and Owner-reserved boundaries remain in force.
-
 
 ## KIT archive and cleanup rule
 
 Approved LABRUN-owned artifacts and sanitized evidence are destined for private `znthapex/kit`. After KIT confirms receipt and an independent read-back verifies the complete inventory and SHA-256 digests, the handed-off payload and temporary staging outputs must be removed from LABRUN. If verification fails, deletion is forbidden. LABRUN retains only its own public source, tests, documentation, public configuration, synthetic fixtures, and a minimal non-sensitive archive receipt. See [KIT Handoff and Post-Verification Purge](docs/KIT_HANDOFF_AND_PURGE.md).
 
 This lifecycle is currently a documented requirement, not an active integration. The current LABRUN tree contains no artifact payload directories to purge. KIT's currently inspected scheduled backup workflow targets `znth8/lab-public`, not `znth8/labrun`; LABRUN-to-KIT intake and purge automation remain unverified.
+
+## Artifact deduplication and autonomous maintenance
+
+LABRUN must not create duplicate artifact payloads: reuse an existing KIT record when artifact identity, version, and SHA-256 match. A real upgrade is a new traceable version; never overwrite the last known-good version. When no authorized task is queued, LABRUN may run bounded self-maintenance and prepare tested LABRUN-only upgrade candidates, but it must not self-escalate permissions, access private repositories, auto-deploy, or publish/merge protected changes without the required approval. See [Artifact Deduplication and Autonomous Maintenance](docs/ARTIFACT_DEDUP_AND_SELF_MAINTENANCE.md).
+
+These are policy requirements, not proof of active automation. Deduplication, idle maintenance, promotion, rollback, and KIT intake remain unverified.
