@@ -1,0 +1,53 @@
+name: LABRUN Worker
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: labrun-worker-main
+  cancel-in-progress: true
+
+jobs:
+  build-100:
+    name: BUILD_100
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout public LABRUN source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Verify implementation inventory
+        run: node src/build-gate.mjs
+      - name: Build worker source
+        run: npm run build
+
+  tests:
+    name: Unit tests
+    needs: build-100
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout public LABRUN source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Run unit tests
+        run: npm test
