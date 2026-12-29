@@ -66,3 +66,10 @@ Documentation describes the target boundary; it does not prove that a worker, in
 ## Growth-first task routing
 
 See [Growth-First, Compliance-Adaptive Operating Amendment](docs/GROWTH_FIRST_COMPLIANCE_ADAPTATION.md). Every request receives intake and an adaptation attempt; routine compliant work proceeds without repeated approval prompts. Existing security, ownership, cost and Owner-reserved boundaries remain in force.
+
+
+## KIT archive and cleanup rule
+
+Approved LABRUN-owned artifacts and sanitized evidence are destined for private `znthapex/kit`. After KIT confirms receipt and an independent read-back verifies the complete inventory and SHA-256 digests, the handed-off payload and temporary staging outputs must be removed from LABRUN. If verification fails, deletion is forbidden. LABRUN retains only its own public source, tests, documentation, public configuration, synthetic fixtures, and a minimal non-sensitive archive receipt. See [KIT Handoff and Post-Verification Purge](docs/KIT_HANDOFF_AND_PURGE.md).
+
+This lifecycle is currently a documented requirement, not an active integration. The current LABRUN tree contains no artifact payload directories to purge. KIT's currently inspected scheduled backup workflow targets `znth8/lab-public`, not `znth8/labrun`; LABRUN-to-KIT intake and purge automation remain unverified.
