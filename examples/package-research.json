@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "task_id": "labrun-package-research-demo",
+  "task_type": "package_artifact",
+  "inputs": {
+    "source": "artifacts/runs/labrun-public-research-demo.json",
+    "artifact_id": "labrun-reproducible-workflows",
+    "version": "0.1.0",
+    "license_note": "Source-specific licenses and attribution must be reviewed before redistribution."
+  }
+}
