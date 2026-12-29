@@ -76,6 +76,11 @@
       "id": "ARTIFACT_DIGEST_VERIFICATION",
       "description": "Payload byte length and SHA-256 digest are generated and verified before an artifact is considered valid.",
       "status": "DONE"
+    },
+    {
+      "id": "PUBLIC_METADATA_TOKEN_ISOLATION",
+      "description": "Public metadata API checks use only the short-lived contents:read workflow token in the host wrapper; it is removed before child processes and never passed to the Docker task container.",
+      "status": "DONE"
     }
   ],
   "externalGates": [

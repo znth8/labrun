@@ -32,7 +32,7 @@ function run(command, args, options = {}) {
   }
 }
 
-export async function runPublicJob(input, { fetchImpl = globalThis.fetch } = {}) {
+export async function runPublicJob(input, { fetchImpl = globalThis.fetch, apiToken } = {}) {
   if (!input || typeof input !== "object") throw new Error("JOB_INPUT_INVALID");
 
   const repository = input.sourceRepository;
@@ -45,6 +45,7 @@ export async function runPublicJob(input, { fetchImpl = globalThis.fetch } = {})
   const verifiedSource = await verifyPublicSource({
     repository,
     commitSha: input.sourceCommit,
+    apiToken,
     fetchImpl
   });
 
@@ -134,6 +135,10 @@ export async function runPublicJob(input, { fetchImpl = globalThis.fetch } = {})
 }
 
 async function main() {
+  const apiToken = process.env.LABRUN_GITHUB_READ_TOKEN;
+  // Keep the short-lived metadata token out of all child-process environments.
+  delete process.env.LABRUN_GITHUB_READ_TOKEN;
+
   const result = await runPublicJob({
     requestId: process.env.INPUT_REQUEST_ID ?? "labrun-manual-" + Date.now(),
     sourceRepository: process.env.INPUT_SOURCE_REPOSITORY,
@@ -143,7 +148,7 @@ async function main() {
     timeoutSeconds: 900,
     costPolicy: "zero",
     networkAccess: "none"
-  });
+  }, { apiToken });
 
   const summary = [
     "# LABRUN job result",

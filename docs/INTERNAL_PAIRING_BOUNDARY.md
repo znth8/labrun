@@ -93,3 +93,8 @@ External work remains frozen even after CI passes. A separate Owner decision is 
 ## Artifact manifest v1 contract
 
 The LABRUN side now defines a deterministic v1 manifest builder/validator and SHA-256 payload verifier. The synthetic fixture is designed to match the private-side KIT contract. This is a contract compatibility checkpoint only: it does not write an artifact, upload bytes, contact another repository or authorize private intake. The KIT-owned pull/verification workflow and cross-repository transfer remain NOT IMPLEMENTED pending SECURE review and Owner approval.
+
+
+## Public metadata verification token boundary
+
+The worker's host-side source metadata lookup may use the workflow's short-lived built-in `GITHUB_TOKEN` with the already-declared `contents: read` permission. It is used only for the public LABRUN repository and exact commit metadata endpoints. The wrapper removes `LABRUN_GITHUB_READ_TOKEN` from its process environment immediately after reading it; child git commands receive a fixed environment allowlist, and Docker task containers receive no token, secrets or credentials. No PAT, stored secret, cross-repository credential or private-repository permission is added.

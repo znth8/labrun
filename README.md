@@ -16,7 +16,7 @@ LABRUN is a dedicated public GitHub-hosted execution worker for approved LAB-rel
 - The current source allowlist contains only this public LABRUN repository as a self-acceptance target. The public LAB project may be added only after its source has been reviewed and separately published.
 - The source repository and exact immutable commit SHA are checked against GitHub's public API before checkout.
 - Only build and test tasks are accepted.
-- Source checkout is ephemeral. Task code runs in a resource-bounded Docker container with network disabled, source mounted read-only, no credentials, no Docker socket, and a bounded timeout.
+- Source checkout is ephemeral. Task code runs in a resource-bounded Docker container with network disabled, source mounted read-only, no task credentials, no Docker socket, and a bounded timeout. The host wrapper may use the job's short-lived read-only `GITHUB_TOKEN` only for the two public metadata lookups; it removes that value before child processes and does not pass it to the container.
 - The worker returns a minimal public result summary. It does not publish source files or raw task output.
 
 ## COVEN and private jobs
@@ -50,6 +50,7 @@ Generic job-envelope, idempotency, and zero-cost guard concepts are adapted from
 - Public worker and artifact-manifest source: implemented and exact-head validated on `9d9792cad04d8eb0f437ce4c96750213b5069cff`.
 - Exact-head Actions run [#52448634288](https://github.com/znth8/labrun/actions/runs/52448634288): BUILD_100 passed, 31/31 unit tests passed, and public worker end-to-end self-check passed.
 - Artifact manifest v1 builder, public/synthetic classification and SHA-256/byte-length verification: tested against the shared synthetic fixture.
+- GitHub public metadata verification uses the ephemeral job token with `contents: read`, avoiding unauthenticated API throttling; token is not forwarded to git/Docker task processes or untrusted source.
 - Private-repository intake: disabled.
 - COVEN authorization: not connected; deny by default.
 - Cross-repository artifact promotion/intake: not implemented; KIT manual synthetic verifier is a separate draft workflow and has not been dispatched.

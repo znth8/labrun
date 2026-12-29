@@ -2,12 +2,14 @@ const REPOSITORY = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 const COMMIT = /^[a-f0-9]{40}$/i;
 
 /**
- * Query GitHub's unauthenticated public repository and commit endpoints.
+ * Query GitHub public repository and commit metadata endpoints.
+ * An optional repository-scoped read-only token raises the API allowance.
  * This verifies metadata; it does not fetch or store repository source.
  */
 export async function verifyPublicSource({
   repository,
   commitSha,
+  apiToken,
   fetchImpl = globalThis.fetch
 } = {}) {
   if (typeof repository !== "string" || !REPOSITORY.test(repository)) {
@@ -22,6 +24,17 @@ export async function verifyPublicSource({
     accept: "application/vnd.github+json",
     "x-github-api-version": "2022-11-28"
   };
+  if (apiToken !== undefined && apiToken !== null) {
+    if (
+      typeof apiToken !== "string" ||
+      apiToken.length < 1 ||
+      apiToken.length > 8192 ||
+      /\\s/.test(apiToken)
+    ) {
+      throw new Error("PUBLIC_SOURCE_AUTH_INVALID");
+    }
+    headers.authorization = "Bearer " + apiToken;
+  }
   const repoResponse = await fetchImpl(
     "https://api.github.com/repos/" + repository,
     { method: "GET", headers }

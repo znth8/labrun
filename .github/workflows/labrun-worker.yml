@@ -103,6 +103,7 @@ jobs:
           INPUT_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha }}
           INPUT_TASK: test
           INPUT_REQUEST_ID: ${{ github.run_id }}
+          LABRUN_GITHUB_READ_TOKEN: ${{ github.token }}
         run: node src/worker-run.mjs
 
   execute-public-job:
@@ -131,4 +132,5 @@ jobs:
           INPUT_SOURCE_COMMIT: ${{ inputs.source_commit || github.sha }}
           INPUT_TASK: ${{ inputs.task }}
           INPUT_REQUEST_ID: ${{ github.run_id }}
+          LABRUN_GITHUB_READ_TOKEN: ${{ github.token }}
         run: node src/worker-run.mjs

@@ -41,3 +41,8 @@ This contract implementation creates and validates metadata only. It does not up
 - The v1 manifest binds the public LABRUN repository identity, immutable source commit, successful build/test task, public/synthetic classification, safe filename/type/size, SHA-256 digest and workflow provenance.
 - The builder/verifier creates and validates metadata only. It does not publish, upload, transfer, persist or write any artifact to another repository.
 - The shared fixture is synthetic. KIT's manual-only verifier has not been dispatched; no cross-repository intake has been demonstrated.
+
+
+## Host metadata token exception
+
+A LABRUN Actions job may expose its short-lived built-in `GITHUB_TOKEN` with `contents: read` only to the host-side public source metadata verifier. The wrapper removes it from its process environment before spawning task-related child processes. Its fixed child-process environment and Docker container do not receive this token. No application/provider secret or private-repository credential is available to task code.

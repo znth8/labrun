@@ -6,7 +6,7 @@ function response(ok, value) {
   return { ok, async json() { return value; } };
 }
 
-test("verifies public repository and exact commit without credentials", async () => {
+test("verifies public repository and exact commit without an API token", async () => {
   const commit = "0123456789abcdef0123456789abcdef01234567";
   const calls = [];
   const fetchImpl = async (url, options) => {
@@ -59,4 +59,46 @@ test("rejects unavailable repository or commit lookups", async () => {
     }),
     /PUBLIC_SOURCE_LOOKUP_FAILED/
   );
+});
+
+test("uses an optional read-only API token only for metadata requests", async () => {
+  const commit = "0123456789abcdef0123456789abcdef01234567";
+  const calls = [];
+  const fetchImpl = async (url, options) => {
+    calls.push({ url, options });
+    if (url.endsWith("/repos/znth8/labrun")) {
+      return response(true, {
+        id: 1515991158,
+        full_name: "znth8/labrun",
+        private: false,
+        visibility: "public"
+      });
+    }
+    return response(true, { sha: commit });
+  };
+
+  await verifyPublicSource({
+    repository: "znth8/labrun",
+    commitSha: commit,
+    apiToken: "ephemeral-read-only-token",
+    fetchImpl
+  });
+
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].options.headers.authorization, "Bearer ephemeral-read-only-token");
+  assert.equal(calls[1].options.headers.authorization, "Bearer ephemeral-read-only-token");
+});
+
+test("rejects malformed API tokens without making network calls", async () => {
+  let calls = 0;
+  await assert.rejects(
+    verifyPublicSource({
+      repository: "znth8/labrun",
+      commitSha: "0123456789abcdef0123456789abcdef01234567",
+      apiToken: "token with whitespace",
+      fetchImpl: async () => { calls += 1; return response(true, {}); }
+    }),
+    /PUBLIC_SOURCE_AUTH_INVALID/
+  );
+  assert.equal(calls, 0);
 });
