@@ -4,11 +4,9 @@
 
 COVEN is the single allow/deny authority for remote jobs. LABRUN is an execution worker, not a policy authority.
 
-## Current blocker
+## Current integration state
 
-The current COVEN implementation is a local single-user CLI and in-process service facade. Its policy library is deny-by-default, but the facade trusts the caller to authenticate the principal. It does not provide an authenticated network API, per-consumer service identity, signed execution grants, or durable replay protection.
-
-For this reason, LABRUN's COVEN adapter currently returns COVEN_AUTHORIZATION_UNAVAILABLE. This is intentional. No remote job can be approved by LABRUN today.
+The approved COVEN-to-LABRUN grant interface is not connected. Therefore LABRUN's adapter currently denies every remote job. This is intentional. This document defines the public integration contract; it does not reproduce or describe COVEN's private implementation.
 
 ## Required future grant
 
@@ -28,20 +26,20 @@ LABRUN must verify the signature, issuer, audience, repository ID, commit, task,
 
 - COVEN retains the signing private key.
 - LABRUN receives only a public verification key.
-- No COVEN vault file, master password, secret value, signing private key, or policy database is copied into LABRUN.
-- A caller-supplied allowed=true, principal, or permission flag is never authoritative.
+- No vault file, master password, secret value, signing private key, or policy database is copied into LABRUN.
+- A caller-supplied allowed flag, principal, or permission flag is never authoritative.
 
 ## Transport and public visibility
 
 The eventual intake should carry only an opaque request reference in public workflow metadata. Repository names, private refs, private source, source diffs, tokens, and job outputs must not be placed in public workflow inputs, logs, artifacts, cache keys, or commits.
 
-A trusted COVEN service must resolve the opaque reference and return the signed authorization result over an authenticated channel. This service endpoint does not exist yet.
+A trusted COVEN service must resolve the opaque reference and return the signed authorization result over an authenticated channel. That approved service interface is not connected yet.
 
 ## Enablement gate
 
 Do not enable private repository checkout or execution until all of the following are complete:
 
-1. COVEN authenticated API and grant lifecycle exist.
+1. The approved COVEN authenticated grant interface and grant lifecycle are available.
 2. A least-privilege GitHub App identity is approved for only the required consumer repositories.
 3. Private job source is confined to an ephemeral workspace and excluded from public logs, artifacts, and caches.
 4. Results are returned only to the authorized private repository.
