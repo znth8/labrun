@@ -86,8 +86,8 @@
     },
     {
       "id": "PUBLIC_WORKER_SELF_CHECK",
-      "status": "NOT TESTED",
-      "reason": "The Docker-backed public worker end-to-end self-check is queued on the pull request."
+      "status": "DONE",
+      "reason": "GitHub Actions run 52439375028 passed: BUILD_100, 23/23 unit tests, and Docker-backed public worker self-check."
     }
   ]
 }
