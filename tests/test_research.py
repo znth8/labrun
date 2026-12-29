@@ -68,7 +68,7 @@ class ResearchTests(unittest.TestCase):
                 "schema_version": 1, "task_id": "research-1",
                 "task_type": "research_execute", "status": "completed",
                 "result": {"evidence": [
-                    {"url": "https://doi.org/10.1234/example"},
+                    {"url": "https://doi.org/10.1234/example", "provider": "Crossref", "license_urls": ["https://creativecommons.org/licenses/by/4.0/"]},
                     {"url": "https://en.wikipedia.org/wiki/Example"}
                 ], "provider_record_counts": {"Crossref": 1, "Wikipedia": 1},
                 "evidence_sha256": "a" * 64}
@@ -89,6 +89,8 @@ class ResearchTests(unittest.TestCase):
             canonical_manifest = (json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
             self.assertEqual(hashlib.sha256(canonical_manifest).hexdigest(), stored_manifest_digest)
             self.assertEqual(len(manifest["provenance_urls"]), 2)
+            self.assertEqual(len(manifest["source_license_records"]), 2)
+            self.assertEqual(manifest["source_license_records"][0]["license_urls"], ["https://creativecommons.org/licenses/by/4.0/"])
             with zipfile.ZipFile(archive) as bundle:
                 self.assertEqual(set(bundle.namelist()), {"research-result.json", "MANIFEST.json"})
                 self.assertEqual(json.loads(bundle.read("MANIFEST.json"))["artifact_id"], "labrun-test-artifact")
