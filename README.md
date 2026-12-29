@@ -25,6 +25,10 @@ COVEN is intended to decide whether a private job is allowed. LABRUN itself must
 
 The approved authenticated COVEN grant interface is not connected yet. Therefore no private repository can currently submit a runnable job. Do not add private source, credentials, repository identifiers, logs, or outputs to public workflow inputs, artifacts, cache keys, commits, or issues.
 
+## Internal operating boundary
+
+- [Internal Paired Environment Boundary](docs/INTERNAL_PAIRING_BOUNDARY.md) — LABRUN compute ownership, one-way sanitized artifact promotion, and deferred external workload hold.
+
 ## Data boundary
 
 - This repository contains only generic code and public documentation.
