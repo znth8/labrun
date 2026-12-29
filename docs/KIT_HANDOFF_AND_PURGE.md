@@ -1,6 +1,6 @@
-# LABRUN TO KIT
+# Candidate archive handoff
 
-**KIT is the warehouse. LABRUN prepares completed artifacts for KIT intake.**
+**The archive is the warehouse. LABRUN prepares completed artifacts for archive intake.**
 
 ## Candidate package now available
 
@@ -17,20 +17,20 @@ python -m zenith_engine.engine --task examples/research-execute.json
 python -m zenith_engine.engine --task examples/package-research.json
 ```
 
-The package is a candidate for KIT intake, not proof of receipt or archive acceptance.
+The package is a candidate for archive intake, not proof of receipt or archive acceptance.
 
 ## Required transfer protocol
 
-1. Check whether the same artifact ID, version, and digest already exist in KIT.
+1. Check whether the same artifact ID, version, and digest already exist in archive.
 2. Reuse an identical record; send a new version only for a real upgrade.
 3. Transfer through an authenticated, least-privilege method.
-4. KIT independently checks the files and digests.
+4. archive independently checks the files and digests.
 5. Read the archived package back and compare it with the submitted manifest.
 6. Only after successful verification, remove temporary copies from LABRUN.
 
 ## Current implementation status
 
-Local candidate packaging and manifest verification are implemented and exercised in CI. The workflow retains the candidate package as a GitHub Actions artifact for seven days. Authenticated KIT upload, KIT-side atomic duplicate checking, independent archive read-back, and cleanup are not implemented or runtime-verified. No credentials or archive tokens are stored here. Do not simulate a successful KIT receipt and do not delete the only verified copy.
+Local candidate packaging and manifest verification are implemented and exercised in CI. The workflow retains the candidate package as a GitHub Actions artifact for seven days. Authenticated archive upload, archive-side atomic duplicate checking, independent archive read-back, and cleanup are not implemented or runtime-verified. No credentials or archive tokens are stored here. Do not simulate a successful archive receipt and do not delete the only verified copy.
 
 ## If anything fails
 
