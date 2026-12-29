@@ -42,6 +42,7 @@ jobs:
           result = json.loads(Path("artifacts/runs/labrun-public-research-demo.json").read_text())
           payload = result["result"]
           assert payload["network_used"] is True
+          assert payload["evidence_count"] > 0
           assert len(payload["evidence_sha256"]) == 64
           assert re.fullmatch(r"[0-9a-f]{64}", payload["evidence_sha256"])
           assert payload["evidence_count"] == len(payload["evidence"])
@@ -69,6 +70,7 @@ jobs:
           manifest = json.loads(manifest_path.read_text())
           assert manifest["redistribution_status"] == "review_required"
           assert manifest["evidence_count"] > 0
+          assert len(manifest["source_license_records"]) == manifest["evidence_count"]
           assert len(manifest["source_sha256"]) == 64
           with zipfile.ZipFile(archive_path) as bundle:
               assert set(bundle.namelist()) == {"research-result.json", "MANIFEST.json"}
