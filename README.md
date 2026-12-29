@@ -1,57 +1,75 @@
 # LABRUN
 
-LABRUN is a dedicated public GitHub-hosted execution worker for approved LAB-related build and test workloads.
+LABRUN is an independent public worker project for producing LABRUN-owned artifacts from public, synthetic, or explicitly declassified inputs.
 
-## Priority
+LABRUN is **not** a general-purpose compute service, private-repository worker, outsourced development service, or remote job host.
 
-1. Finish the minimal public worker in this repository.
-2. Prove it can execute an allowlisted public build/test job on GitHub-hosted compute.
-3. Add the authenticated COVEN allow/deny integration before any private-repository job can be accepted.
-4. Only then publish a separate LAB project layer containing reviewed public/synthetic material.
+## Mission and task ownership
 
-## Current public execution path
+LABRUN may build, test, and package only work that belongs to the LABRUN project and is explicitly authorized by the Owner.
 
-- The workflow is manual for public job execution and automatically validates LABRUN pull requests.
-- GitHub-hosted ubuntu-latest performs the worker job.
-- The current source allowlist contains only this public LABRUN repository as a self-acceptance target. The public LAB project may be added only after its source has been reviewed and separately published.
-- The source repository and exact immutable commit SHA are checked against GitHub's public API before checkout.
-- Only build and test tasks are accepted.
-- Source checkout is ephemeral. Task code runs in a resource-bounded Docker container with network disabled, source mounted read-only, no task credentials, no Docker socket, and a bounded timeout. The host wrapper may use the job's short-lived read-only `GITHUB_TOKEN` only for the two public metadata lookups; it removes that value before child processes and does not pass it to the container.
-- The worker returns a minimal public result summary. It does not publish source files or raw task output.
+The intended governance path is Owner → FACTORY → COVEN/Compliance Lock → LABRUN. A repository consumer is not an Owner and cannot directly assign work to LABRUN.
 
-## COVEN and private jobs
+FACTORY/COVEN integration is not connected or runtime-verified in this repository. Until the approved contracts, authenticated authorization, and negative tests exist, LABRUN must not accept remote jobs or private-repository source checkouts.
 
-COVEN is intended to decide whether a private job is allowed. LABRUN itself must deny private jobs by default and must never trust a caller-supplied allow flag.
+## Prohibited use
 
-The approved authenticated COVEN grant interface is not connected yet. Therefore no private repository can currently submit a runnable job. Do not add private source, credentials, repository identifiers, logs, or outputs to public workflow inputs, artifacts, cache keys, commits, or issues.
+LABRUN MUST NOT:
+- Accept another repository's request to continue, repair, debug, develop, build, or test that repository's project.
+- Check out private repository source or process private datasets on LABRUN's GitHub-hosted runners.
+- Act as a free or shared compute service for other repositories.
+- Accept direct workflow_dispatch, repository_dispatch, webhook, issue, or API requests as a substitute for Owner authorization through FACTORY/COVEN.
+- Publish private outputs, caches, logs, datasets, or source in this public repository.
+- Copy secrets, vault data, grants, credentials, signing keys, or private audit material into LABRUN.
 
-## Internal operating boundary
+A future integration must not reinterpret authorization as permission to move another repository's workload to LABRUN. It may only support requests for already completed, approved artifacts.
 
-- [Internal Paired Environment Boundary](docs/INTERNAL_PAIRING_BOUNDARY.md) — LABRUN compute ownership, one-way sanitized artifact promotion, and deferred external workload hold.
+## Permitted LABRUN work
 
-## Artifact manifest
+- Develop LABRUN's own worker code and public interfaces.
+- Build and test LABRUN's own source and synthetic fixtures.
+- Create public/synthetic reusable artifacts that belong to the LABRUN project.
+- Prepare a versioned release after Owner authorization and applicable quality, provenance, license, and security checks.
+- Provide read-only distribution of an already completed artifact when separately authorized.
 
-- `src/artifact-manifest.mjs` defines the deterministic v1 contract for public/synthetic outputs.
-- The manifest binds the public LABRUN source commit, successful build/test task, payload filename/type/size/SHA-256 and workflow provenance.
-- Manifest validation and byte verification do not upload, publish or transfer artifacts. No private destination credential or cross-repository connection is present.
+## GitHub Actions compute boundary
 
-## Data boundary
+GitHub-hosted compute in LABRUN must be used for LABRUN's own repository work. The fact that LABRUN is public or that standard hosted runners may receive different billing treatment does not make it a general compute service.
 
-- This repository contains only generic code and public documentation.
-- No files, source, datasets, experiments, run outputs, credentials, or history are copied from private repositories.
-- Future private execution, if separately approved, requires transient isolated processing and private-only result return. It must never publish private source or outputs.
+Another repository must run its own project build and tests in its own repository context. It may consume a completed artifact; it may not ask LABRUN to run the workload or create a new build for it.
 
-## Source lineage
+## Artifact and log handling
 
-Generic job-envelope, idempotency, and zero-cost guard concepts are adapted from the separate public Runner repository. The full Runner daemon and Docker/self-hosted host package are not duplicated.
+KIT is the intended central archive for approved artifacts and redacted execution evidence. LABRUN must not hold Google Drive credentials or connect directly to Drive.
 
-## Status
+When KIT intake is implemented and verified, LABRUN may transfer approved public artifacts, manifests, SHA-256 digests, provenance, test reports, and sanitized logs through a narrow authenticated path.
 
-- Public worker and artifact-manifest source: implemented and exact-head validated on `9d9792cad04d8eb0f437ce4c96750213b5069cff`.
-- Exact-head Actions run [#52448634288](https://github.com/znth8/labrun/actions/runs/52448634288): BUILD_100 passed, 31/31 unit tests passed, and public worker end-to-end self-check passed.
-- Artifact manifest v1 builder, public/synthetic classification and SHA-256/byte-length verification: tested against the shared synthetic fixture.
-- GitHub public metadata verification uses the ephemeral job token with `contents: read`, avoiding unauthenticated API throttling; token is not forwarded to git/Docker task processes or untrusted source.
-- Private-repository intake: disabled.
-- COVEN authorization: not connected; deny by default.
-- Cross-repository artifact promotion/intake: not implemented; KIT manual synthetic verifier is a separate draft workflow and has not been dispatched.
-- LAB public layer: not started.
+Until that transfer is verified:
+- Do not claim KIT archival is operational.
+- Do not store logs or private outputs in commits, releases, caches, or public artifacts.
+- GitHub Actions platform logs remain subject to GitHub's own retention settings.
+- Never log secrets, private data, or raw confidential payloads.
+
+## Current status
+
+- Repository visibility: public.
+- Repository content: public/synthetic/declassified only.
+- Remote private-repository job intake: prohibited and disabled.
+- COVEN network authorization: not connected or runtime-verified.
+- FACTORY task intake: not connected or runtime-verified.
+- KIT artifact/log intake: not connected or runtime-verified.
+- Worker activation and production integration: not verified.
+
+Documentation describes the target boundary; it does not prove that a worker, integration, or release pipeline is active.
+
+
+## Growth-first task routing
+
+See [Growth-First, Compliance-Adaptive Operating Amendment](docs/GROWTH_FIRST_COMPLIANCE_ADAPTATION.md). Every request receives intake and an adaptation attempt; routine compliant work proceeds without repeated approval prompts. Existing security, ownership, cost and Owner-reserved boundaries remain in force.
+
+
+## Public worker implementation candidate
+
+The implementation candidate is tracked separately in [PR #2](https://github.com/znth8/labrun/pull/2). Its exact-head checks on commit 6228587dbbbc906d02876922147057f85c38f6a9 reported BUILD_100 passed, 33/33 unit tests passed, and a public worker end-to-end self-check passed. These checks apply to that PR head only; the default branch does not yet contain the worker.
+
+The candidate accepts only LABRUN-owned public/synthetic inputs, verifies immutable source identity, runs bounded build/test tasks in a network-disabled Docker container with read-only source, and denies external/private jobs while authenticated COVEN authorization is unavailable. It must remain Draft/unmerged until its conflict is resolved, the isolated LABRUN-KIT readiness gates are met, and the required release decision is recorded.
