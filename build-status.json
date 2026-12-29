@@ -59,7 +59,7 @@
     },
     {
       "id": "BUILD_TEST_ORDER",
-      "description": "BUILD_100 and unit tests run before manually dispatched public jobs; PR validation is read-only.",
+      "description": "Push and pull-request validation run BUILD_100, unit tests, and a LABRUN-owned self-check before the result artifact is uploaded. No manual or external job dispatch is enabled.",
       "status": "DONE"
     },
     {
