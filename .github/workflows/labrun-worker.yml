@@ -103,8 +103,16 @@ jobs:
           INPUT_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha }}
           INPUT_TASK: test
           INPUT_REQUEST_ID: ${{ github.run_id }}
+          LABRUN_OUTPUT_DIR: ${{ runner.temp }}/labrun-artifacts
           LABRUN_GITHUB_READ_TOKEN: ${{ github.token }}
         run: node src/worker-run.mjs
+      - name: Upload completed sanitized LABRUN artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: labrun-result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/labrun-artifacts/**
+          if-no-files-found: error
+          retention-days: 7
 
   execute-public-job:
     name: Execute approved public job
@@ -132,5 +140,13 @@ jobs:
           INPUT_SOURCE_COMMIT: ${{ inputs.source_commit || github.sha }}
           INPUT_TASK: ${{ inputs.task }}
           INPUT_REQUEST_ID: ${{ github.run_id }}
+          LABRUN_OUTPUT_DIR: ${{ runner.temp }}/labrun-artifacts
           LABRUN_GITHUB_READ_TOKEN: ${{ github.token }}
         run: node src/worker-run.mjs
+      - name: Upload completed sanitized LABRUN artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: labrun-result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/labrun-artifacts/**
+          if-no-files-found: error
+          retention-days: 7
