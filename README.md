@@ -4,37 +4,33 @@
 
 It studies public technology, tests useful ideas, and improves its own research and build capabilities.
 
-## Roles
+## Local engine
 
-- **Task admission** — accepts only Owner-authorized work within the documented scope.
-- **LABRUN** — researches technology and improves itself.
-- **Artifact handling** — packages completed results and retains verified provenance.
+LABRUN now includes a bounded Python task engine. See [ZENITH_ENGINE.md](ZENITH_ENGINE.md).
 
-LABRUN is not a warehouse, public compute service, or worker for other repositories.
+Supported tasks:
+- `research_plan`: produce a structured plan from a public/synthetic topic; it does not fetch sources.
+- `self_check`: inspect local workspace posture.
 
-## What LABRUN does
-
-- Research public code, tools, standards, and documentation.
-- Record useful findings, sources, and licenses.
-- Run small, isolated, resource-limited experiments.
-- Improve and test LABRUN itself.
-- When no task is waiting, continue useful research and maintenance.
-- Package completed results with integrity manifests.
+Run:
+```bash
+python -m zenith_engine.engine --task examples/research-plan.json
+python -m unittest discover -s tests -v
+```
 
 ## Rules
 
-- Accept work only from the Owner or an explicitly authorized task-admission process.
 - Use public, synthetic, or explicitly approved inputs only.
 - Do not process private repository code or another repository's workload.
 - Do not accept arbitrary public requests as work authorization.
 - Do not expose secrets, private data, or confidential outputs.
-- Respect GitHub Actions limits. No continuous jobs, compute service, or limit evasion.
-- Do not create duplicate artifacts. Reuse an identical artifact record; store a real upgrade as a new version.
-- Keep temporary results until any approved recipient confirms receipt and verifies the package. Then clean up temporary copies.
-- Test changes before proposing an upgrade. Do not change protected settings or deploy to production without approval.
+- No continuous jobs, compute service, or limit evasion.
+- Do not create duplicate artifacts. Reuse identical records; store real upgrades as new versions.
+- No KIT transfer or cleanup automation is claimed operational until independently implemented and verified.
+- Do not change protected settings or deploy to production without approval.
 
-## Current status
+## Status
 
-The mission and rules are documented. Automated research, authorized task intake, self-upgrade, and external artifact transfer are not yet verified as operational.
+The local task engine and offline tests are implemented on the working branch. Automated source research, evidence acquisition, self-upgrade, artifact registry, and KIT transfer remain NOT IMPLEMENTED / NOT TESTED.
 
 See [Research Mission](docs/TECHNOLOGY_RESEARCH_MISSION.md), [Usage Policy](LABRUN_USAGE_POLICY.md), and [Artifact Rules](docs/ARTIFACT_DEDUP_AND_SELF_MAINTENANCE.md).
