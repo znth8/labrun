@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "scope": "LABRUN minimal public GitHub-hosted worker",
+  "requirements": [
+    {
+      "id": "PUBLIC_SCOPE",
+      "description": "Public-only repository scope and data boundary are documented.",
+      "status": "DONE"
+    },
+    {
+      "id": "RUNNER_PROTOCOL",
+      "description": "Minimal immutable job envelope and idempotency key are adapted from the public Runner protocol.",
+      "status": "DONE"
+    },
+    {
+      "id": "PUBLIC_SOURCE_VERIFICATION",
+      "description": "GitHub public API verifies exact repository visibility, stable repository identity, and immutable commit SHA.",
+      "status": "DONE"
+    },
+    {
+      "id": "PROJECT_ALLOWLIST",
+      "description": "Only an explicit public project repository ID and name are eligible for execution.",
+      "status": "DONE"
+    },
+    {
+      "id": "SECRET_INPUT_REJECTION",
+      "description": "Job input rejects secret-like fields and credential-like values.",
+      "status": "DONE"
+    },
+    {
+      "id": "COVEN_FAIL_CLOSED",
+      "description": "Private job authorization denies by default until the approved COVEN grant interface is connected.",
+      "status": "DONE"
+    },
+    {
+      "id": "ZERO_COST_ONLY",
+      "description": "Only public GitHub-hosted standard compute is allowed; paid fallback is disabled.",
+      "status": "DONE"
+    },
+    {
+      "id": "TASK_ALLOWLIST",
+      "description": "Worker can run only explicitly declared build or test scripts; deploy and arbitrary task names are denied.",
+      "status": "DONE"
+    },
+    {
+      "id": "SANDBOX_ISOLATION",
+      "description": "Public task code executes in a resource-bounded Docker container with no network, read-only source, no secrets, and no host Docker socket.",
+      "status": "DONE"
+    },
+    {
+      "id": "EPHEMERAL_CLEANUP",
+      "description": "Source checkout and workspace are temporary and removed after job completion.",
+      "status": "DONE"
+    },
+    {
+      "id": "RESULT_MINIMIZATION",
+      "description": "Public job summary contains only public repository metadata, task, result state, and duration.",
+      "status": "DONE"
+    },
+    {
+      "id": "BUILD_TEST_ORDER",
+      "description": "BUILD_100 and unit tests run before manually dispatched public jobs; PR validation is read-only.",
+      "status": "DONE"
+    },
+    {
+      "id": "SOURCE_PROVENANCE",
+      "description": "Only generic public Runner concepts are reused; no private project source or data is included.",
+      "status": "DONE"
+    },
+    {
+      "id": "ARTIFACT_MANIFEST_V1",
+      "description": "Strict v1 manifest for sanitized public/synthetic build and test outputs is implemented and tested.",
+      "status": "DONE"
+    },
+    {
+      "id": "ARTIFACT_DIGEST_VERIFICATION",
+      "description": "Payload byte length and SHA-256 digest are generated and verified before an artifact is considered valid.",
+      "status": "DONE"
+    },
+    {
+      "id": "PUBLIC_METADATA_TOKEN_ISOLATION",
+      "description": "Public metadata API checks use only the short-lived contents:read workflow token in the host wrapper; it is removed before child processes and never passed to the Docker task container.",
+      "status": "DONE"
+    }
+  ],
+  "externalGates": [
+    {
+      "id": "COVEN_REMOTE_AUTH",
+      "status": "BLOCKED",
+      "reason": "The approved COVEN-to-LABRUN signed grant interface is not connected."
+    },
+    {
+      "id": "PRIVATE_REPOSITORY_EXECUTION",
+      "status": "BLOCKED",
+      "reason": "Requires an authorized grant, least-privilege GitHub App access, transient-workspace controls, and private result return."
+    },
+    {
+      "id": "LAB_PUBLIC_LAYER",
+      "status": "NOT STARTED",
+      "reason": "Starts only after the worker is validated; only reviewed public/synthetic components may be extracted."
+    },
+    {
+      "id": "PUBLIC_WORKER_SELF_CHECK",
+      "status": "DONE",
+      "reason": "GitHub Actions run 52439375028 passed: BUILD_100, 23/23 unit tests, and Docker-backed public worker self-check."
+    },
+    {
+      "id": "PRIVATE_ARTIFACT_INGEST",
+      "status": "BLOCKED",
+      "reason": "Private-side ingestion and cross-repository transfer are not implemented; require independent review and exact digest verification."
+    }
+  ]
+}

@@ -66,3 +66,12 @@ Documentation describes the target boundary; it does not prove that a worker, in
 ## Growth-first task routing
 
 See [Growth-First, Compliance-Adaptive Operating Amendment](docs/GROWTH_FIRST_COMPLIANCE_ADAPTATION.md). Every request receives intake and an adaptation attempt; routine compliant work proceeds without repeated approval prompts. Existing security, ownership, cost and Owner-reserved boundaries remain in force.
+
+
+## Public worker implementation candidate
+
+The implementation candidate is tracked in [Draft PR #6](https://github.com/znth8/labrun/pull/6). Its prior rebased code head passed BUILD_100, 33/33 unit tests and the public worker end-to-end self-check. The branch has now been reconciled with the latest FACTORY-first, selective-COVEN wording on `main`; exact-head checks are being rerun on the reconciled candidate.
+
+The candidate accepts only LABRUN-owned public/synthetic inputs, verifies immutable source identity, runs bounded build/test tasks in a network-disabled Docker container with read-only source, and denies external/private jobs while authenticated COVEN authorization is unavailable. It does not provide compute to other repositories.
+
+The candidate remains Draft/unmerged until exact-head validation and the isolated LABRUN–KIT readiness/release gates are satisfied. It does not authorize private jobs, external consumers, KIT transfers, Drive access, or production activation.
