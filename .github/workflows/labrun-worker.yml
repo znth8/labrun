@@ -1,0 +1,106 @@
+name: LABRUN Worker
+
+on:
+  pull_request:
+    paths:
+      - "package.json"
+      - "build-status.json"
+      - "src/**"
+      - "tests/**"
+      - ".github/workflows/labrun-worker.yml"
+  workflow_dispatch:
+    inputs:
+      source_repository:
+        description: "Approved public source repository"
+        required: true
+        default: "znth8/labrun"
+        type: string
+      source_commit:
+        description: "Exact 40-character public commit SHA; defaults to this LABRUN commit"
+        required: false
+        type: string
+      task:
+        description: "Allowed public task"
+        required: true
+        default: "build"
+        type: choice
+        options:
+          - build
+          - test
+
+permissions:
+  contents: read
+
+concurrency:
+  group: labrun-worker-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-100:
+    name: BUILD_100
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout public LABRUN source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Verify implementation inventory
+        run: node src/build-gate.mjs
+      - name: Build worker source
+        run: npm run build
+
+  tests:
+    name: Unit tests
+    needs: build-100
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout public LABRUN source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Run unit tests
+        run: npm test
+
+  execute-public-job:
+    name: Execute approved public job
+    if: github.event_name == 'workflow_dispatch'
+    needs:
+      - build-100
+      - tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout public LABRUN source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Execute public job on GitHub-hosted compute
+        env:
+          INPUT_SOURCE_REPOSITORY: ${{ inputs.source_repository }}
+          INPUT_SOURCE_COMMIT: ${{ inputs.source_commit || github.sha }}
+          INPUT_TASK: ${{ inputs.task }}
+          INPUT_REQUEST_ID: ${{ github.run_id }}
+        run: node src/worker-run.mjs
