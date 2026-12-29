@@ -13,6 +13,11 @@
       "status": "DONE"
     },
     {
+      "id": "SOURCE_VERIFICATION",
+      "description": "Public repository visibility and immutable commit are verified independently through GitHub's public API.",
+      "status": "DONE"
+    },
+    {
       "id": "SECRET_REJECTION",
       "description": "Job input rejects secret-like fields and credential-like values.",
       "status": "DONE"
