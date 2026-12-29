@@ -47,10 +47,17 @@ test("rejects missing project scripts and unsupported runtimes", () => {
 });
 
 test("builds a network-disabled, read-only, resource-bounded container command", () => {
+  const nodeSpec = resolveTaskSpec(
+    fixture((root) => {
+      writeFileSync(join(root, "package.json"), JSON.stringify({ scripts: { test: "node --test" } }));
+      return root;
+    }),
+    "test"
+  );
   const args = buildDockerArgs({
     sourceDir: "/tmp/source",
     outputDir: "/tmp/output",
-    spec: { image: "node:22-bookworm-slim", command: "npm", args: ["run", "test"] },
+    spec: nodeSpec,
     uid: 1000,
     gid: 1000
   });
@@ -61,5 +68,24 @@ test("builds a network-disabled, read-only, resource-bounded container command",
   assert.ok(args.includes("--cpus=2"));
   assert.ok(args.includes("--env"));
   assert.ok(args.includes("PYTHONDONTWRITEBYTECODE=1"));
+  assert.ok(args.includes("--entrypoint"));
+  assert.ok(args.includes("npm"));
   assert.ok(args.includes("/tmp/source:/workspace:ro"));
+});
+
+test("uses Python itself as the container entrypoint", () => {
+  fixture((root) => {
+    writeFileSync(join(root, "pyproject.toml"), "[project]");
+    const spec=resolveTaskSpec(root,"build");
+    const args=buildDockerArgs({
+      sourceDir:"/tmp/source",
+      outputDir:"/tmp/output",
+      spec,
+      uid:1000,
+      gid:1000
+    });
+    const index=args.indexOf("--entrypoint");
+    assert.equal(args[index+1],"python3");
+    assert.equal(args[index+2],spec.image);
+  });
 });
