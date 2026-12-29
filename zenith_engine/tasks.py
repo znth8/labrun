@@ -51,12 +51,25 @@ def _queries(topic, questions):
     return result
 
 
+class _SameHostRedirect(urllib.request.HTTPRedirectHandler):
+    def __init__(self, allowed_host):
+        super().__init__()
+        self.allowed_host = allowed_host
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        parsed = urllib.parse.urlparse(newurl)
+        if parsed.scheme != "https" or parsed.hostname != self.allowed_host:
+            raise ValueError("provider redirect left the fixed HTTPS host allowlist")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def _get_json(url, host):
     parsed = urllib.parse.urlparse(url)
     if parsed.scheme != "https" or parsed.hostname != host or host not in ALLOWED_HOSTS:
         raise ValueError("provider URL is outside the fixed HTTPS allowlist")
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
-    with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+    opener = urllib.request.build_opener(_SameHostRedirect(host))
+    with opener.open(request, timeout=TIMEOUT_SECONDS) as response:
         data = response.read(MAX_RESPONSE_BYTES + 1)
     if len(data) > MAX_RESPONSE_BYTES:
         raise ValueError("provider response exceeds size limit")
