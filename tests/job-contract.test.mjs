@@ -5,7 +5,6 @@ import { normalizeJob, assertNoSensitiveMaterial } from "../src/job-contract.mjs
 const validJob = {
   requestId: "labrun-request-001",
   sourceRepository: "znth8/labrun",
-  sourceVisibility: "public",
   sourceCommit: "0123456789abcdef0123456789abcdef01234567",
   dataClass: "synthetic",
   task: "build",
@@ -14,30 +13,45 @@ const validJob = {
   networkAccess: "none"
 };
 
-test("normalizes an immutable public synthetic job", () => {
-  const job = normalizeJob(validJob);
+const verifiedSource = {
+  repositoryId: 1515991158,
+  fullName: "znth8/labrun",
+  visibility: "public",
+  commitSha: validJob.sourceCommit
+};
+
+test("normalizes an immutable public synthetic job after source verification", () => {
+  const job = normalizeJob(validJob, verifiedSource);
   assert.equal(job.protocol, "LABRUN-JOB/1");
   assert.equal(job.task, "build");
   assert.match(job.idempotencyKey, /^[a-f0-9]{64}$/);
 });
 
-test("denies private source until COVEN integration exists", () => {
+test("denies missing or mismatched public source verification", () => {
   assert.throws(
-    () => normalizeJob({ ...validJob, sourceVisibility: "private" }),
-    /PRIVATE_SOURCE_REQUIRES_COVEN_GATE/
+    () => normalizeJob(validJob),
+    /SOURCE_NOT_VERIFIED_PUBLIC/
+  );
+  assert.throws(
+    () => normalizeJob(validJob, { ...verifiedSource, visibility: "private" }),
+    /SOURCE_NOT_VERIFIED_PUBLIC/
+  );
+  assert.throws(
+    () => normalizeJob(validJob, { ...verifiedSource, commitSha: "main" }),
+    /SOURCE_NOT_VERIFIED_PUBLIC/
   );
 });
 
 test("denies mutable refs", () => {
   assert.throws(
-    () => normalizeJob({ ...validJob, sourceCommit: "main" }),
+    () => normalizeJob({ ...validJob, sourceCommit: "main" }, verifiedSource),
     /IMMUTABLE_SHA/
   );
 });
 
 test("denies unapproved tasks", () => {
   assert.throws(
-    () => normalizeJob({ ...validJob, task: "deploy" }),
+    () => normalizeJob({ ...validJob, task: "deploy" }, verifiedSource),
     /TASK_NOT_ALLOWLISTED/
   );
 });
