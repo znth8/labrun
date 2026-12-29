@@ -7,7 +7,7 @@ LABRUN provides five repository-local task types:
 - `research_plan`: offline query planning from a public/synthetic topic.
 - `research_execute`: bounded public metadata discovery from Crossref and English Wikipedia.
 - `experiment`: deterministic built-in text profiling on a supplied public/synthetic text sample.
-- `package_artifact`: package one completed research result as a ZIP plus an integrity/provenance manifest for KIT intake.
+- `package_artifact`: package one completed research result as a ZIP plus an integrity/provenance manifest for independent archive review.
 - `self_check`: inspect local workspace posture and enabled task types.
 
 ## Public-source research limits
@@ -58,4 +58,4 @@ The package handler accepts only a completed JSON result under `artifacts/runs/`
 
 ## Not yet connected
 
-Authenticated KIT upload, KIT-side atomic deduplication, independent archive read-back, and verified cleanup are not enabled. Do not delete local verified artifacts until KIT has independently confirmed receipt and digest. No credentials or private integration configuration belongs in this public repository.
+Authenticated external archive upload, archive-side atomic deduplication, independent archive read-back, and verified cleanup are not enabled. Do not delete local verified artifacts until the receiving archive has independently confirmed receipt and digest. No credentials or private integration configuration belongs in this public repository.
