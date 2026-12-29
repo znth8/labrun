@@ -1,4 +1,6 @@
 import tempfile
+import json
+import zipfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -53,6 +55,56 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(first["top_terms"][0], {"term":"alpha","count":2})
         self.assertEqual(len(first["input_sha256"]), 64)
         self.assertFalse(first["network_used"])
+
+
+    def test_package_artifact_creates_manifest_and_archive(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "artifacts/runs/research-1.json"
+            source.parent.mkdir(parents=True)
+            source.write_text(json.dumps({
+                "schema_version": 1, "task_id": "research-1",
+                "task_type": "research_execute", "status": "completed",
+                "result": {"evidence": [
+                    {"url": "https://doi.org/10.1234/example"},
+                    {"url": "https://en.wikipedia.org/wiki/Example"}
+                ], "provider_record_counts": {"Crossref": 1, "Wikipedia": 1},
+                "evidence_sha256": "a" * 64}
+            }), encoding="utf-8")
+            result = tasks.package_artifact({
+                "source": "artifacts/runs/research-1.json",
+                "artifact_id": "labrun-test-artifact",
+                "version": "0.1.0",
+                "license_note": "Review source licenses before redistribution"
+            }, root)
+            archive = root / result["archive"]
+            manifest_path = root / result["manifest"]
+            self.assertTrue(archive.is_file())
+            self.assertEqual(len(result["archive_sha256"]), 64)
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertEqual(manifest["redistribution_status"], "review_required")
+            self.assertEqual(len(manifest["provenance_urls"]), 2)
+            with zipfile.ZipFile(archive) as bundle:
+                self.assertEqual(set(bundle.namelist()), {"research-result.json", "MANIFEST.json"})
+                self.assertEqual(json.loads(bundle.read("MANIFEST.json"))["artifact_id"], "labrun-test-artifact")
+
+    def test_package_artifact_rejects_bad_version_and_duplicate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "artifacts/runs/research-1.json"
+            source.parent.mkdir(parents=True)
+            source.write_text(json.dumps({
+                "task_id": "research-1", "task_type": "research_execute",
+                "status": "completed", "result": {"evidence": []}
+            }), encoding="utf-8")
+            base = {"source": "artifacts/runs/research-1.json",
+                    "artifact_id": "labrun-test-artifact",
+                    "license_note": "Review before redistribution"}
+            with self.assertRaises(ValueError):
+                tasks.package_artifact({**base, "version": "latest"}, root)
+            tasks.package_artifact({**base, "version": "0.1.0"}, root)
+            with self.assertRaises(FileExistsError):
+                tasks.package_artifact({**base, "version": "0.1.0"}, root)
 
     def test_experiment_rejects_unknown_algorithm(self):
         with self.assertRaises(ValueError):
