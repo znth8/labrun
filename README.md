@@ -8,7 +8,7 @@ LABRUN is **not** a general-purpose compute service, private-repository worker, 
 
 LABRUN may build, test, and package only work that belongs to the LABRUN project and is explicitly authorized by the Owner.
 
-The intended governance path is Owner → FACTORY → COVEN/Compliance Lock → LABRUN. A repository consumer is not an Owner and cannot directly assign work to LABRUN.
+The intended governance path is Owner or delegated OPS/STEWARD intake → FACTORY → the correct repository owner. FACTORY is the primary operational reviewer and task-envelope owner. COVEN is consulted selectively for ambiguous policy interpretation, elevated risk, security/sensitive-data cases, cross-boundary access, or a scoped grant required by policy. Routine GREEN work within existing delegation does not need a fresh manual COVEN review. Any mandatory identity or grant remains fail-closed. A repository consumer is not an Owner and cannot directly assign work to LABRUN.
 
 FACTORY/COVEN integration is not connected or runtime-verified in this repository. Until the approved contracts, authenticated authorization, and negative tests exist, LABRUN must not accept remote jobs or private-repository source checkouts.
 
