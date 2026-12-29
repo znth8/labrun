@@ -74,8 +74,8 @@ After a successful public LABRUN build/test job, the worker writes a minimal pub
 
 ## Public worker implementation candidate
 
-The implementation candidate is tracked in [Draft PR #6](https://github.com/znth8/labrun/pull/6). Its prior rebased code head passed BUILD_100, 33/33 unit tests and the public worker end-to-end self-check. The branch has now been reconciled with the latest FACTORY-first, selective-COVEN wording on `main`; exact-head checks are being rerun on the reconciled candidate.
+The implementation candidate is tracked in [Draft PR #6](https://github.com/znth8/labrun/pull/6). Exact-head run [#52490353016](https://github.com/znth8/labrun/actions/runs/52490353016) passed BUILD_100, unit tests, and the LABRUN-owned public worker self-check. The self-check uploaded a 2-file result artifact (public JSON summary plus v1 SHA-256 manifest) to the same LABRUN Actions run with 7-day retention.
 
-The candidate accepts only LABRUN-owned public/synthetic inputs, verifies immutable source identity, runs bounded build/test tasks in a network-disabled Docker container with read-only source, and denies external/private jobs while authenticated COVEN authorization is unavailable. It does not provide compute to other repositories.
+The workflow is restricted to pushes and pull requests in LABRUN. Direct `workflow_dispatch`, repository dispatch, webhook and external job intake are not enabled. The self-check executes only the fixed public `znth8/labrun` source at an immutable commit in a network-disabled Docker sandbox. No other repository's source or compute is accepted.
 
-The candidate remains Draft/unmerged until exact-head validation and the isolated LABRUN–KIT readiness/release gates are satisfied. It does not authorize private jobs, external consumers, KIT transfers, Drive access, or production activation.
+The candidate remains Draft/unmerged while the LABRUN–KIT synthetic acceptance and independent security/release gates are completed. The result artifact has not been transferred to KIT or Google Drive. COVEN/FACTORY runtime integration and private-source execution remain disconnected and fail-closed.
