@@ -40,6 +40,22 @@ class ResearchProfileTests(unittest.TestCase):
         self.assertTrue(methods)
         self.assertEqual(len(methods), len(set(methods)))
 
+    def test_artifact_production_is_shared_not_domain_owned(self):
+        shared = self.profile["shared_capabilities"]
+        self.assertIn("artifact_creation_and_packaging", shared)
+        self.assertIn("sha256_integrity_manifest_generation", shared)
+        self.assertNotIn("artifact_creation_and_packaging", self.profile["primary_domains"])
+
+    def test_routing_keeps_compute_local_and_integrations_unclaimed(self):
+        rules = self.profile["routing_rules"]
+        self.assertEqual(
+            rules["primary_owner_selection"],
+            "research_task_method_and_deliverable_not_academic_subject_name",
+        )
+        self.assertTrue(rules["execution_boundary"].startswith("each_repository_executes_only_its_own"))
+        self.assertEqual(rules["factory_integration_status"], "not_connected_or_runtime_verified")
+        self.assertEqual(rules["kit_integration_status"], "not_connected_or_runtime_verified")
+
 
 if __name__ == "__main__":
     unittest.main()
