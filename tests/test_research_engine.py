@@ -57,6 +57,25 @@ class LABRUNResearchTests(unittest.TestCase):
         with self.assertRaisesRegex(ResearchValidationError, "duplicate"):
             validate_record(data)
 
+    def test_embedded_credentials_in_source_url_are_rejected(self):
+        data = record()
+        data["sources"][0]["url"] = "https://user:secret@example.org/paper"
+        with self.assertRaisesRegex(ResearchValidationError, "public_https"):
+            validate_record(data)
+
+    def test_oversized_text_field_is_rejected(self):
+        from labrun_research.engine import MAX_FIELD_CHARS
+        data = record()
+        data["title"] = "x" * (MAX_FIELD_CHARS + 1)
+        with self.assertRaisesRegex(ResearchValidationError, "title_too_long"):
+            validate_record(data)
+
+    def test_non_string_source_metadata_is_rejected(self):
+        data = record()
+        data["sources"][0]["publisher"] = {"name": "not a string"}
+        with self.assertRaisesRegex(ResearchValidationError, "publisher_must_be_string"):
+            validate_record(data)
+
     def test_invalid_review_method_is_rejected(self):
         data = record()
         data["method"] = "guessing"
