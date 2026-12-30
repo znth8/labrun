@@ -15,6 +15,18 @@ It studies public technology, tests useful ideas, and improves its own research 
 
 LABRUN is not a warehouse, public compute service, or worker for other repositories.
 
+## Quick start — local evidence-review package
+
+The current branch includes an offline, standard-library review packager. Supply the sources you actually reviewed and link each finding to source IDs:
+
+```bash
+python -m labrun_research validate examples/research-review.example.json
+python -m labrun_research build examples/research-review.example.json --output ./research-output/review-001
+python -m unittest discover -s tests -v
+```
+
+The package contains a normalized research record, a cited Markdown report, and a SHA-256 manifest. The engine validates HTTPS source references and evidence links; it does not fetch papers or invent findings.
+
 ## What LABRUN does
 
 - Research public code, tools, standards, and documentation.
@@ -38,6 +50,6 @@ LABRUN is not a warehouse, public compute service, or worker for other repositor
 
 ## Current status
 
-The mission and rules are documented. Automated research, authorized task intake, self-upgrade, and external artifact transfer are not yet verified as operational.
+The mission and rules are documented. The offline evidence-review package engine and its CI tests are implemented on the research-expansion branch. Automated external discovery, Factory routing, self-upgrade, and KIT transfer are not yet verified as operational.
 
 See [Research Mission](docs/TECHNOLOGY_RESEARCH_MISSION.md), [Usage Policy](LABRUN_USAGE_POLICY.md), and [Artifact Rules](docs/ARTIFACT_DEDUP_AND_SELF_MAINTENANCE.md).
