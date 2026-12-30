@@ -103,7 +103,7 @@ def validate_record(record: dict[str, Any]) -> dict[str, Any]:
             or parsed.password is not None
             or any(character.isspace() or ord(character) < 33 for character in url)
         ):
-            raise ResearchValidationError(f"source_{source_id}_url_must_be_public_https")
+            raise ResearchValidationError(f"source_{source_id}_url_must_be_https_public")
         source_type = _nonempty(source.get("type"), f"source_{source_id}_type")
         if source_type not in SOURCE_TYPES:
             raise ResearchValidationError(f"source_{source_id}_type_unsupported")
