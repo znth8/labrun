@@ -1,7 +1,7 @@
 # LABRUN
 
 
-> Part of the six-repository public research ecosystem. Research topics across disciplines are welcome; this repository contributes through its current strengths: Technology research, public-source investigation, controlled experiments, and research automation. See [Research Charter](RESEARCH_CHARTER.md) for intake, quality, and safety principles.
+Part of the public research ecosystem. Focus: cross-disciplinary discovery, scientific and technology literature, evidence synthesis, and emerging research. Read [Research Specialization](RESEARCH_SPECIALIZATION.md) for details.
 
 **LABRUN is a technology researcher.**
 
