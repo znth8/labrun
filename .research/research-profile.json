@@ -10,37 +10,15 @@
     "research_methods_and_reproducibility",
     "standards_and_technical_landscape",
     "research_gap_analysis",
-    "interdisciplinary_scouting",
-    "mathematics_literature",
-    "physics_literature",
-    "chemistry_literature",
-    "biology_literature",
-    "life_sciences_literature",
-    "public_health_literature",
-    "medicine_literature_review",
-    "earth_sciences_literature",
-    "environmental_sciences_literature",
-    "climate_science_literature",
-    "space_sciences_and_astronomy_literature",
-    "agriculture_and_food_science_literature",
-    "psychology_literature",
-    "economics_and_finance_literature",
-    "education_research_literature",
-    "law_and_policy_literature",
-    "history_and_culture_literature",
-    "language_and_linguistics_literature",
-    "arts_and_humanities_literature",
-    "political_science_literature",
-    "sociology_literature",
-    "engineering_literature",
-    "computer_science_literature"
+    "interdisciplinary_scouting"
   ],
   "supporting_methods": [
-    "natural_sciences_literature",
-    "life_and_health_sciences_literature",
-    "earth_and_environmental_sciences_literature",
-    "social_sciences_and_humanities_literature",
-    "engineering_and_computing_literature"
+    "database_search_strategy",
+    "citation_deduplication_and_provenance",
+    "evidence_quality_appraisal",
+    "search_method_reporting",
+    "research_gap_synthesis",
+    "methodological_reproducibility_audit"
   ],
   "preferred_artifacts": [
     "Evidence maps and literature-review packages",
@@ -97,5 +75,47 @@
     "never_silently_drop": true
   },
   "ecosystem_archive": "KIT",
-  "status": "routing_profile_candidate_not_yet_connected_to_factory"
+  "status": "routing_profile_candidate_not_yet_connected_to_factory",
+  "subject_areas": [
+    "mathematics",
+    "physics",
+    "chemistry",
+    "biology",
+    "life_sciences",
+    "public_health",
+    "medicine",
+    "earth_sciences",
+    "environmental_sciences",
+    "climate_science",
+    "space_sciences_and_astronomy",
+    "agriculture_and_food_science",
+    "psychology",
+    "economics_and_finance",
+    "education",
+    "law_and_policy",
+    "history_and_culture",
+    "language_and_linguistics",
+    "arts_and_humanities",
+    "political_science",
+    "sociology",
+    "engineering",
+    "computer_science"
+  ],
+  "ownership_contract": {
+    "owns": [
+      "public-source discovery and literature search",
+      "narrative, scoping and systematic evidence review",
+      "standards and technology landscape mapping",
+      "source provenance and evidence quality appraisal",
+      "methodology and reproducibility reviews",
+      "research-gap and hypothesis-register synthesis"
+    ],
+    "does_not_own": [
+      "execution of empirical experiments or surveys",
+      "statistical analysis of collected study data",
+      "simulation and computational modelling as a study deliverable",
+      "prototype implementation and product validation"
+    ],
+    "collaboration_rule": "LABRUN leads discovery and evidence synthesis across disciplines. LAB Public leads empirical studies, experiments, statistical analysis, simulation, modelling and prototypes. The same subject area may appear in both repos; the task method, not the academic discipline, determines the lead."
+  }
 }
