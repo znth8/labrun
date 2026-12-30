@@ -5,6 +5,9 @@ on:
       - "labrun_research/**"
       - "tests/**"
       - "examples/**"
+      - ".research/research-profile.json"
+      - "RESEARCH_SPECIALIZATION.md"
+      - "RESEARCH_CHARTER.md"
       - ".github/workflows/research-engine-ci.yml"
   push:
     branches: [main]
@@ -12,6 +15,9 @@ on:
       - "labrun_research/**"
       - "tests/**"
       - "examples/**"
+      - ".research/research-profile.json"
+      - "RESEARCH_SPECIALIZATION.md"
+      - "RESEARCH_CHARTER.md"
       - ".github/workflows/research-engine-ci.yml"
 permissions:
   contents: read
