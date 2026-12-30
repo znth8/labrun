@@ -16,22 +16,49 @@ METHODS = {
 SOURCE_TYPES = {"paper", "article", "book", "standard", "dataset", "documentation", "report", "web"}
 CONFIDENCE = {"low", "medium", "high"}
 SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$")
+MAX_RECORD_BYTES = 10 * 1024 * 1024
+MAX_DOMAINS = 100
+MAX_SOURCES = 1000
+MAX_FINDINGS = 5000
+MAX_TEXT_ITEMS = 1000
+MAX_FIELD_CHARS = 20_000
+MAX_URL_CHARS = 2_048
 
 
 class ResearchValidationError(ValueError):
     """A research record is incomplete, inconsistent, or not traceable."""
 
 
-def _nonempty(value: Any, field: str) -> str:
+def _nonempty(value: Any, field: str, *, max_length: int = MAX_FIELD_CHARS) -> str:
     if not isinstance(value, str) or not value.strip():
         raise ResearchValidationError(field + "_required")
-    return value.strip()
+    result = value.strip()
+    if len(result) > max_length:
+        raise ResearchValidationError(field + "_too_long")
+    return result
+
+
+def _optional_text(value: Any, field: str, default: str = "", *, max_length: int = MAX_FIELD_CHARS) -> str:
+    if value is None:
+        value = default
+    if not isinstance(value, str):
+        raise ResearchValidationError(field + "_must_be_string")
+    result = value.strip()
+    if len(result) > max_length:
+        raise ResearchValidationError(field + "_too_long")
+    return result
 
 
 def validate_record(record: dict[str, Any]) -> dict[str, Any]:
     """Validate an evidence-review record; return a normalized JSON-safe copy."""
     if not isinstance(record, dict):
         raise ResearchValidationError("record_must_be_object")
+    try:
+        encoded_size = len(json.dumps(record, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8"))
+    except (TypeError, ValueError) as exc:
+        raise ResearchValidationError("record_must_be_json_compatible") from exc
+    if encoded_size > MAX_RECORD_BYTES:
+        raise ResearchValidationError("record_size_limit")
     if record.get("schema_version") != "1.0":
         raise ResearchValidationError("unsupported_schema_version")
     research_id = _nonempty(record.get("research_id"), "research_id")
@@ -44,14 +71,14 @@ def validate_record(record: dict[str, Any]) -> dict[str, Any]:
         raise ResearchValidationError("method_unsupported")
 
     domains = record.get("domains")
-    if not isinstance(domains, list) or not domains or any(
-        not isinstance(item, str) or not item.strip() for item in domains
+    if not isinstance(domains, list) or not domains or len(domains) > MAX_DOMAINS or any(
+        not isinstance(item, str) or not item.strip() or len(item) > MAX_FIELD_CHARS for item in domains
     ):
         raise ResearchValidationError("domains_must_be_nonempty_string_list")
 
     sources = record.get("sources")
-    if not isinstance(sources, list):
-        raise ResearchValidationError("sources_must_be_list")
+    if not isinstance(sources, list) or len(sources) > MAX_SOURCES:
+        raise ResearchValidationError("sources_must_be_list_within_limit")
     source_ids: set[str] = set()
     normalized_sources = []
     for index, source in enumerate(sources):
@@ -62,10 +89,21 @@ def validate_record(record: dict[str, Any]) -> dict[str, Any]:
             raise ResearchValidationError("source_id_invalid_or_duplicate")
         source_ids.add(source_id)
         source_title = _nonempty(source.get("title"), f"source_{source_id}_title")
-        url = _nonempty(source.get("url"), f"source_{source_id}_url")
-        parsed = urlparse(url)
-        if parsed.scheme != "https" or not parsed.netloc:
-            raise ResearchValidationError(f"source_{source_id}_url_must_be_https")
+        url = _nonempty(source.get("url"), f"source_{source_id}_url", max_length=MAX_URL_CHARS)
+        try:
+            parsed = urlparse(url)
+            hostname = parsed.hostname
+            parsed.port  # Force validation of malformed or out-of-range ports.
+        except ValueError as exc:
+            raise ResearchValidationError(f"source_{source_id}_url_invalid") from exc
+        if (
+            parsed.scheme != "https"
+            or not hostname
+            or parsed.username is not None
+            or parsed.password is not None
+            or any(character.isspace() or ord(character) < 33 for character in url)
+        ):
+            raise ResearchValidationError(f"source_{source_id}_url_must_be_public_https")
         source_type = _nonempty(source.get("type"), f"source_{source_id}_type")
         if source_type not in SOURCE_TYPES:
             raise ResearchValidationError(f"source_{source_id}_type_unsupported")
@@ -82,16 +120,16 @@ def validate_record(record: dict[str, Any]) -> dict[str, Any]:
             "title": source_title,
             "url": url,
             "type": source_type,
-            "publisher": str(source.get("publisher", "unspecified")).strip() or "unspecified",
+            "publisher": _optional_text(source.get("publisher"), f"source_{source_id}_publisher", "unspecified") or "unspecified",
             "publication_year": year,
             "accessed_at": accessed,
-            "license": str(source.get("license", "unspecified")).strip() or "unspecified",
-            "summary": str(source.get("summary", "")).strip(),
+            "license": _optional_text(source.get("license"), f"source_{source_id}_license", "unspecified") or "unspecified",
+            "summary": _optional_text(source.get("summary"), f"source_{source_id}_summary"),
         })
 
     findings = record.get("findings", [])
-    if not isinstance(findings, list):
-        raise ResearchValidationError("findings_must_be_list")
+    if not isinstance(findings, list) or len(findings) > MAX_FINDINGS:
+        raise ResearchValidationError("findings_must_be_list_within_limit")
     finding_ids: set[str] = set()
     normalized_findings = []
     for index, finding in enumerate(findings):
@@ -113,15 +151,17 @@ def validate_record(record: dict[str, Any]) -> dict[str, Any]:
             "statement": statement,
             "source_ids": sorted(set(refs)),
             "confidence": confidence,
-            "limitations": str(finding.get("limitations", "")).strip(),
+            "limitations": _optional_text(finding.get("limitations"), f"finding_{finding_id}_limitations"),
         })
 
     gaps = record.get("research_gaps", [])
     limitations = record.get("limitations", [])
     method_notes = record.get("method_notes", [])
     for field, value in (("research_gaps", gaps), ("limitations", limitations), ("method_notes", method_notes)):
-        if not isinstance(value, list) or any(not isinstance(v, str) or not v.strip() for v in value):
-            raise ResearchValidationError(field + "_must_be_string_list")
+        if not isinstance(value, list) or len(value) > MAX_TEXT_ITEMS or any(
+            not isinstance(v, str) or not v.strip() or len(v) > MAX_FIELD_CHARS for v in value
+        ):
+            raise ResearchValidationError(field + "_must_be_bounded_string_list")
 
     return {
         "schema_version": "1.0",
