@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
-from .engine import build_package, validate_record
+from .engine import MAX_RECORD_BYTES, build_package, validate_record
 
 
 def main() -> int:
@@ -18,7 +18,10 @@ def main() -> int:
     build.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     try:
-        data = json.loads(args.record.read_text(encoding="utf-8"))
+        payload = args.record.read_bytes()
+        if len(payload) > MAX_RECORD_BYTES:
+            raise ValueError("record_size_limit")
+        data = json.loads(payload.decode("utf-8"))
         if args.command == "validate":
             normalized = validate_record(data)
             print(json.dumps({"valid": True, "research_id": normalized["research_id"]}, indent=2))
