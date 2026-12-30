@@ -1,31 +1,29 @@
 # Research Mission and Intake Standard
 
 ## Ecosystem role
-This repository is one specialist in a six-repository public research ecosystem. Its expertise is described in [Research Specialization](RESEARCH_SPECIALIZATION.md). The ecosystem covers many disciplines by routing each task to the repository best equipped to lead it and involving other specialists where needed.
+LABRUN is the cross-disciplinary discovery and evidence-synthesis specialist in the six-repository public research ecosystem. Its assigned strengths are described in [Research Specialization](RESEARCH_SPECIALIZATION.md).
 
 ## Intake principle
-Every legitimate research request must receive a recorded next step. Do not silently discard or reject a task because it falls outside this repository's specialty. Route it to the suitable specialist, split it into research stages, or return it to the coordinating task system for assignment. This repository should not pretend to be the specialist when it lacks the required method or capability.
+Every legitimate research request must receive a recorded next step. Factory should route work to the suitable specialist. LABRUN should not be required to execute every topic itself, nor should the ecosystem discard tasks because they are outside LABRUN's specialty. Route or split work and return a useful handoff.
 
-For tasks that are not immediately executable, record a clear state such as `ROUTE_REQUIRED`, `SPLIT_REQUIRED`, `NEEDS_CLARIFICATION`, `RESOURCE_QUEUED`, `OWNER_APPROVAL_REQUIRED`, or `SAFE_REPLAN_REQUIRED`, together with the next action. A blocked stage remains tracked and should include a safe alternative or a concrete condition for resuming.
+Use clear task states such as `ROUTE_REQUIRED`, `SPLIT_REQUIRED`, `NEEDS_CLARIFICATION`, `RESOURCE_QUEUED`, `OWNER_APPROVAL_REQUIRED`, or `SAFE_REPLAN_REQUIRED`. A blocked stage remains tracked and includes a next action or safe alternative.
 
 ## Research integrity
-- Use lawful sources, approved inputs, and appropriately licensed dependencies.
-- Keep public, synthetic, and explicitly authorized data separate from private or confidential material.
-- Record research questions, method, sources, collection dates, assumptions, uncertainty, limitations, and reproducible steps.
-- Do not fabricate evidence, citations, test results, or claims of peer review.
-- Do not bypass safety, privacy, security, licensing, platform, or Owner-approval requirements.
-- Do not perform destructive operations, expand permissions, incur costs, or deploy to production without the required approval.
+- Use lawful public sources and respect source licenses and terms.
+- Record citations, access dates, search methods, assumptions, uncertainty, and limitations.
+- Separate primary evidence, secondary interpretation, and model-generated hypotheses.
+- Never fabricate citations, findings, peer review, or consensus.
+- Do not use private or confidential inputs without explicit authorization and an approved channel.
+- Do not bypass safety, privacy, platform, legal, or Owner-approval requirements.
 
 ## Artifact quality
-Intermediate notes and fragments are useful but must be labelled as drafts. A completed artifact should be versioned and include a stable ID, task reference where appropriate, source commit, provenance, license/usage notes, file inventory, SHA-256 digest, verification results, and limitations. Include tests or independent validation wherever applicable.
-
-Typical outputs include research briefs, literature reviews, datasets, notebooks, experiment bundles, software tools, libraries, simulations, prototypes, benchmark suites, technical reports, and complete packaged applications.
+Completed reviews and briefs should carry a stable ID, task reference, research question, methodology, source list, collection dates, findings, uncertainty, limitations, provenance, version, and SHA-256 manifest where packaged.
 
 ## KIT handoff
-Completed and approved artifacts are intended for KIT as the ecosystem archive. Each receiving package should be independently verified before the source workflow removes temporary copies. Automatic KIT transfer is not claimed to be operational until the integration has been implemented and end-to-end tested.
+Completed approved artifacts are intended for KIT as the ecosystem archive. Automatic transfer is not claimed until the integration is end-to-end tested.
 
 ## Public presentation
-Keep repository descriptions and README summaries short, clear, and suitable for general visitors. Publish only material intended for public release. Do not expose secrets, private identifiers, internal routing details, private datasets, or confidential operating procedures.
+Keep public descriptions simple and relevant to LABRUN's research specialty. Do not publish private task details, secrets, private identifiers, or confidential operating procedures.
 
 ## Status
-This document defines the intended research intake and quality standard. The actual Factory routing and KIT transfer integrations must be verified separately before being described as operational.
+This document defines the intended research intake and quality standard. Factory routing and KIT transfer must be verified separately before being described as operational.
