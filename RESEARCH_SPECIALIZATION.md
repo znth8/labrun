@@ -36,7 +36,7 @@ For subject areas without a dedicated technical repository—mathematics, physic
 A task outside LABRUN's methods is routed or split, not silently discarded. Factory is the intended coordinator for task intake, decomposition, routing, and status tracking.
 
 ## Quality bar
-Research should state the question, scope, search method, sources and dates, inclusion/exclusion criteria where applicable, synthesis, uncertainty, limitations, and reproducible steps. Do not present a literature map as proof, consensus, causality, or peer review. Label drafts and incomplete searches accurately.
+Research should state the question, scope, search method, sources and dates, inclusion/exclusion criteria where applicable, synthesis, uncertainty, limitations, and reproducible steps. Subject areas may overlap with LAB Public by design; literature discovery and evidence synthesis lead to LABRUN, while experiment execution, measurement and applied modelling lead to LAB Public. Do not present a literature map as proof, consensus, causality, or peer review. Label drafts and incomplete searches accurately.
 
 ## Explicit subject-domain routing coverage
 The literature-discovery registry also names these research areas so that they can be routed directly: mathematics; physics; chemistry; biology and life sciences; medicine and public health; earth, climate, environmental, space and astronomy sciences; agriculture and food science; psychology; economics and finance; education; law and public policy; political science; sociology; history, culture, arts, languages and linguistics; engineering; and computer science.
