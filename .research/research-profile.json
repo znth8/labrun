@@ -19,6 +19,13 @@
     "social_sciences_and_humanities_literature",
     "engineering_and_computing_literature"
   ],
+  "preferred_artifacts": [
+    "Evidence maps and literature-review packages",
+    "Research briefs with cited sources and search methods",
+    "Comparative technology and standards landscape reports",
+    "Research-gap and hypothesis registers",
+    "Reproducibility and methodology audits"
+  ],
   "subject_coverage": [
     "Physics, mathematics, chemistry, biology, and life sciences",
     "Earth, climate, environment, and space sciences",
@@ -26,13 +33,6 @@
     "Social sciences, economics, education, and public policy research",
     "Humanities, language, history, culture, and interdisciplinary studies",
     "AI, computing, engineering, emerging technologies, and standards"
-  ],
-  "preferred_artifacts": [
-    "Evidence maps and literature-review packages",
-    "Research briefs with cited sources and search methods",
-    "Comparative technology and standards landscape reports",
-    "Research-gap and hypothesis registers",
-    "Reproducibility and methodology audits"
   ],
   "intake_behavior": {
     "accept_all_requests_into_tracking": true,
@@ -51,6 +51,5 @@
     "never_silently_drop": true
   },
   "ecosystem_archive": "KIT",
-  "public_identity_line": "Part of the public research ecosystem. Focus: cross-disciplinary discovery, scientific and technology literature, evidence synthesis, and emerging research.",
   "status": "routing_profile_candidate_not_yet_connected_to_factory"
 }
