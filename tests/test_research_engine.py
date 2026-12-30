@@ -60,7 +60,7 @@ class LABRUNResearchTests(unittest.TestCase):
     def test_embedded_credentials_in_source_url_are_rejected(self):
         data = record()
         data["sources"][0]["url"] = "https://user:secret@example.org/paper"
-        with self.assertRaisesRegex(ResearchValidationError, "public_https"):
+        with self.assertRaisesRegex(ResearchValidationError, "must_be_https"):
             validate_record(data)
 
     def test_oversized_text_field_is_rejected(self):
