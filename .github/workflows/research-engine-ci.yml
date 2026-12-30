@@ -1,0 +1,30 @@
+name: LABRUN Research Engine CI
+on:
+  pull_request:
+    paths:
+      - "labrun_research/**"
+      - "tests/**"
+      - "examples/**"
+      - ".github/workflows/research-engine-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "labrun_research/**"
+      - "tests/**"
+      - "examples/**"
+      - ".github/workflows/research-engine-ci.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate example research record
+        run: python -m labrun_research validate examples/research-review.example.json
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
