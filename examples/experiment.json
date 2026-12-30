@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "task_id": "labrun-text-profile-demo",
+  "task_type": "experiment",
+  "inputs": {
+    "kind": "text_profile",
+    "text": "Reproducible research requires provenance. Provenance helps reproduce research."
+  }
+}

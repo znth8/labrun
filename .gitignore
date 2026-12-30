@@ -1,0 +1,5 @@
+# Local engine outputs and Python caches
+artifacts/runs/
+artifacts/packages/
+__pycache__/
+*.py[cod]
