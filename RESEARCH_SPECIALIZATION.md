@@ -40,3 +40,8 @@ Research should state the question, scope, search method, sources and dates, inc
 
 ## Explicit subject-domain routing coverage
 The literature-discovery registry also names these research areas so that they can be routed directly: mathematics; physics; chemistry; biology and life sciences; medicine and public health; earth, climate, environmental, space and astronomy sciences; agriculture and food science; psychology; economics and finance; education; law and public policy; political science; sociology; history, culture, arts, languages and linguistics; engineering; and computer science.
+
+
+## Specialist boundary — LAB Public
+
+LABRUN is the primary owner of public-source discovery, literature reviews, evidence maps, standards landscapes, and research-gap synthesis. LAB Public is the primary owner of empirical study design, statistical analysis, simulations, modelling, experiments, and prototypes. A LABRUN handoff may include a research brief and evidence set; LAB Public returns measured results and reproducible experiment artifacts. LABRUN must not claim that an experiment has been performed when it has only mapped literature, and LAB Public must not present a task-local evidence map as a systematic review or peer review.
