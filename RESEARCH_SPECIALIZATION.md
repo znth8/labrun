@@ -45,3 +45,8 @@ The literature-discovery registry also names these research areas so that they c
 ## Specialist boundary — LAB Public
 
 LABRUN is the primary owner of public-source discovery, literature reviews, evidence maps, standards landscapes, and research-gap synthesis. LAB Public is the primary owner of empirical study design, statistical analysis, simulations, modelling, experiments, and prototypes. A LABRUN handoff may include a research brief and evidence set; LAB Public returns measured results and reproducible experiment artifacts. LABRUN must not claim that an experiment has been performed when it has only mapped literature, and LAB Public must not present a task-local evidence map as a systematic review or peer review.
+
+
+## Shared artifact-production rule
+
+Artifact production, packaging, manifest generation, and integrity verification are cross-cutting delivery capabilities—not exclusive research specialties. This repository may produce complete artifacts for work it owns, and other specialist repositories may package their own results. Artifact format alone never changes primary research-domain ownership. External delivery or archival is a separate destination-owned process and is not considered operational until independently verified.
