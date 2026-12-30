@@ -114,9 +114,10 @@
       "execution of empirical experiments or surveys",
       "statistical analysis of collected study data",
       "simulation and computational modelling as a study deliverable",
-      "prototype implementation and product validation"
+      "prototype implementation and product validation",
+      "general software build/runtime reproducibility, CI pipelines, and developer-tool engineering"
     ],
-    "collaboration_rule": "LABRUN leads discovery and evidence synthesis across disciplines. LAB Public leads empirical studies, experiments, statistical analysis, simulation, modelling and prototypes. The same subject area may appear in both repos; the task method, not the academic discipline, determines the lead."
+    "collaboration_rule": "LABRUN leads research-method reproducibility: search protocols, source traceability, evidence appraisal, and study-method reporting. Runner leads reproducible software environments, builds, runtimes, CI, and software test systems. LAB Public leads empirical studies, experiments, statistical analysis, simulation, modelling and prototypes. The same subject area may appear in both research repos; the task method, not the academic discipline, determines the lead."
   },
   "shared_capabilities": [
     "artifact_creation_and_packaging",
