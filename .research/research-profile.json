@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "znth8/labrun",
+  "identity": "specialist_research_repository",
+  "primary_domains": [
+    "cross_disciplinary_research_discovery",
+    "scientific_literature_review",
+    "systematic_evidence_synthesis",
+    "frontier_technology_scanning",
+    "research_methods_and_reproducibility",
+    "standards_and_technical_landscape",
+    "research_gap_analysis",
+    "interdisciplinary_scouting"
+  ],
+  "supporting_methods": [
+    "natural_sciences_literature",
+    "life_and_health_sciences_literature",
+    "earth_and_environmental_sciences_literature",
+    "social_sciences_and_humanities_literature",
+    "engineering_and_computing_literature"
+  ],
+  "subject_coverage": [
+    "Physics, mathematics, chemistry, biology, and life sciences",
+    "Earth, climate, environment, and space sciences",
+    "Medicine and public-health literature review (not clinical decisions)",
+    "Social sciences, economics, education, and public policy research",
+    "Humanities, language, history, culture, and interdisciplinary studies",
+    "AI, computing, engineering, emerging technologies, and standards"
+  ],
+  "preferred_artifacts": [
+    "Evidence maps and literature-review packages",
+    "Research briefs with cited sources and search methods",
+    "Comparative technology and standards landscape reports",
+    "Research-gap and hypothesis registers",
+    "Reproducibility and methodology audits"
+  ],
+  "intake_behavior": {
+    "accept_all_requests_into_tracking": true,
+    "reject_for_domain_mismatch": false,
+    "out_of_scope_action": [
+      "route",
+      "split",
+      "refer_to_factory",
+      "queue_with_reason"
+    ],
+    "restricted_action": [
+      "safe_replan",
+      "owner_approval_required",
+      "hold_with_reason"
+    ],
+    "never_silently_drop": true
+  },
+  "ecosystem_archive": "KIT",
+  "public_identity_line": "Part of the public research ecosystem. Focus: cross-disciplinary discovery, scientific and technology literature, evidence synthesis, and emerging research.",
+  "status": "routing_profile_candidate_not_yet_connected_to_factory"
+}
