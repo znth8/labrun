@@ -117,5 +117,11 @@
       "prototype implementation and product validation"
     ],
     "collaboration_rule": "LABRUN leads discovery and evidence synthesis across disciplines. LAB Public leads empirical studies, experiments, statistical analysis, simulation, modelling and prototypes. The same subject area may appear in both repos; the task method, not the academic discipline, determines the lead."
-  }
+  },
+  "shared_capabilities": [
+    "artifact_creation_and_packaging",
+    "sha256_integrity_manifest_generation",
+    "source_and_method_provenance",
+    "reproducible_quality_evidence"
+  ]
 }
