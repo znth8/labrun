@@ -8,9 +8,9 @@ LABRUN is **not** a general-purpose compute service, private-repository worker, 
 
 LABRUN may build, test, and package only work that belongs to the LABRUN project and is explicitly authorized by the Owner.
 
-The intended governance path is Owner or delegated OPS/STEWARD intake → FACTORY → the correct repository owner. FACTORY is the primary operational reviewer and task-envelope owner. COVEN is consulted selectively for ambiguous policy interpretation, elevated risk, security/sensitive-data cases, cross-boundary access, or a scoped grant required by policy. Routine GREEN work within existing delegation does not need a fresh manual COVEN review. Any mandatory identity or grant remains fail-closed. A repository consumer is not an Owner and cannot directly assign work to LABRUN.
+The intended governance path is Owner or delegated OPS/STEWARD intake → FACTORY → the correct repository owner. FACTORY is the primary operational reviewer and task-envelope owner. A repository consumer is not an Owner and cannot directly assign work to LABRUN.
 
-FACTORY/COVEN integration is not connected or runtime-verified in this repository. Until the approved contracts, authenticated authorization, and negative tests exist, LABRUN must not accept remote jobs or private-repository source checkouts.
+FACTORY integration is not connected or runtime-verified in this repository. Until approved contracts, authenticated authorization, and negative tests exist, LABRUN must not accept remote jobs or private-repository source checkouts.
 
 ## Prohibited use
 
@@ -18,7 +18,7 @@ LABRUN MUST NOT:
 - Accept another repository's request to continue, repair, debug, develop, build, or test that repository's project.
 - Check out private repository source or process private datasets on LABRUN's GitHub-hosted runners.
 - Act as a free or shared compute service for other repositories.
-- Accept direct workflow_dispatch, repository_dispatch, webhook, issue, or API requests as a substitute for Owner authorization through FACTORY/COVEN.
+- Accept direct workflow_dispatch, repository_dispatch, webhook, issue, or API requests as a substitute for Owner authorization.
 - Publish private outputs, caches, logs, datasets, or source in this public repository.
 - Copy secrets, vault data, grants, credentials, signing keys, or private audit material into LABRUN.
 
@@ -55,18 +55,16 @@ Until that transfer is verified:
 - Repository visibility: public.
 - Repository content: public/synthetic/declassified only.
 - Remote private-repository job intake: prohibited and disabled.
-- COVEN network authorization: not connected or runtime-verified.
+- Private authorization service: not connected or runtime-verified.
 - FACTORY task intake: not connected or runtime-verified.
 - KIT artifact/log intake: not connected or runtime-verified.
 - Worker activation and production integration: not verified.
 
 Documentation describes the target boundary; it does not prove that a worker, integration, or release pipeline is active.
 
-
 ## Growth-first task routing
 
 See [Growth-First, Compliance-Adaptive Operating Amendment](docs/GROWTH_FIRST_COMPLIANCE_ADAPTATION.md). Every request receives intake and an adaptation attempt; routine compliant work proceeds without repeated approval prompts. Existing security, ownership, cost and Owner-reserved boundaries remain in force.
-
 
 ## Sanitized public result artifacts
 
@@ -78,4 +76,4 @@ The implementation candidate is tracked in [Draft PR #6](https://github.com/znth
 
 The workflow is restricted to pushes and pull requests in LABRUN. Direct `workflow_dispatch`, repository dispatch, webhook and external job intake are not enabled. The self-check executes only the fixed public `znth8/labrun` source at an immutable commit in a network-disabled Docker sandbox. No other repository's source or compute is accepted.
 
-The candidate remains Draft/unmerged while the LABRUN–KIT synthetic acceptance and independent security/release gates are completed. The result artifact has not been transferred to KIT or Google Drive. COVEN/FACTORY runtime integration and private-source execution remain disconnected and fail-closed.
+The candidate remains Draft/unmerged while the LABRUN–KIT synthetic acceptance and independent security/release gates are completed. The result artifact has not been transferred to KIT or Google Drive. Coordinator integration and private-source execution remain disconnected and fail-closed.
