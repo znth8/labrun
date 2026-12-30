@@ -37,3 +37,6 @@ A task outside LABRUN's methods is routed or split, not silently discarded. Fact
 
 ## Quality bar
 Research should state the question, scope, search method, sources and dates, inclusion/exclusion criteria where applicable, synthesis, uncertainty, limitations, and reproducible steps. Do not present a literature map as proof, consensus, causality, or peer review. Label drafts and incomplete searches accurately.
+
+## Explicit subject-domain routing coverage
+The literature-discovery registry also names these research areas so that they can be routed directly: mathematics; physics; chemistry; biology and life sciences; medicine and public health; earth, climate, environmental, space and astronomy sciences; agriculture and food science; psychology; economics and finance; education; law and public policy; political science; sociology; history, culture, arts, languages and linguistics; engineering; and computer science.
