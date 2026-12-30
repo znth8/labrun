@@ -1,4 +1,4 @@
-# Research Specialization — znth8/labrun
+# Research Specialization — LABRUN
 
 ## Primary research domains
 - `cross_disciplinary_research_discovery`
@@ -19,7 +19,7 @@
 - AI, computing, engineering, emerging technologies, and standards
 
 ## Specialist mission
-Acts as the ecosystem's cross-disciplinary research discovery and evidence-synthesis specialist. It can investigate any subject area through public sources, map the state of knowledge, compare methods, identify gaps, and prepare evidence-backed research briefs.
+LABRUN is the ecosystem's cross-disciplinary research discovery and evidence-synthesis specialist. It investigates any subject area through public sources, maps the state of knowledge, compares methods, identifies gaps, and prepares evidence-backed research briefs.
 
 ## Expected research artifacts
 - Evidence maps and literature-review packages
@@ -29,17 +29,11 @@ Acts as the ecosystem's cross-disciplinary research discovery and evidence-synth
 - Reproducibility and methodology audits
 
 ## Collaboration and routing
-This repository leads tasks in its primary domains. A task may still involve multiple specialists:
-- **LABRUN** discovers and synthesizes public evidence and literature across disciplines.
-- **LAB Public** conducts applied studies, experiments, simulations, and prototypes.
-- **Runner** develops reproducible execution, build, testing, automation, and performance methods.
-- **Vault** researches storage, preservation, integrity, backup, and recovery.
-- **Relation Toolkit** structures knowledge, relationships, metadata, provenance, and evidence graphs.
-- **ULTRA Local** researches offline-first audio, image, video, and multimedia systems.
+LABRUN leads literature discovery, source mapping, systematic and scoping reviews, and research-gap analysis across disciplines. It can hand research designs to LAB Public, computation and benchmark work to Runner, data lifecycle concerns to Vault, knowledge-structure work to Relation Toolkit, and media-specific work to ULTRA Local.
 
-For subject areas without a dedicated technical repository—such as mathematics, physics, chemistry, biology, earth and environmental sciences, health sciences, social sciences, economics, education, policy, and humanities—LABRUN is the default lead for literature and evidence discovery; LAB Public is the default lead for approved empirical work, modelling, experiments, and prototypes. Other repositories contribute their specialist methods when useful.
+For subject areas without a dedicated technical repository—mathematics, physics, chemistry, biology, earth and environmental sciences, health sciences, social sciences, economics, education, policy, and humanities—LABRUN is the default lead for literature and evidence discovery. LAB Public leads approved empirical studies, modelling, experiments, and prototypes.
 
-A repository must not take over a task outside its competence. It must return a routing recommendation or a well-defined subtask, not silently discard the request. Factory is the intended coordinator for task intake, decomposition, routing, and status tracking.
+A task outside LABRUN's methods is routed or split, not silently discarded. Factory is the intended coordinator for task intake, decomposition, routing, and status tracking.
 
 ## Quality bar
-A research result should state the question, scope, method, sources, data classification, provenance, results, uncertainty, limitations, validation, version, and intended artifact form. Packages should include a file inventory and SHA-256 manifest. Research claims must be supported by evidence; drafts and fragments must be labelled clearly.
+Research should state the question, scope, search method, sources and dates, inclusion/exclusion criteria where applicable, synthesis, uncertainty, limitations, and reproducible steps. Do not present a literature map as proof, consensus, causality, or peer review. Label drafts and incomplete searches accurately.
