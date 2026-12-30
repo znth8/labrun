@@ -1,0 +1,52 @@
+name: LABRUN Research Engine CI
+on:
+  pull_request:
+    paths:
+      - "labrun_research/**"
+      - "tests/**"
+      - "examples/**"
+      - ".github/workflows/research-engine-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "labrun_research/**"
+      - "tests/**"
+      - "examples/**"
+      - ".github/workflows/research-engine-ci.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate example research record
+        run: python -m labrun_research validate examples/research-review.example.json
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Build completed example research package
+        run: python -m labrun_research build examples/research-review.example.json --output dist/labrun-example-review
+      - name: Verify artifact manifest
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root = Path("dist/labrun-example-review")
+          manifest = json.loads((root / "ARTIFACT_MANIFEST.json").read_text())
+          for entry in manifest["files"]:
+              data = (root / entry["path"]).read_bytes()
+              assert len(data) == entry["bytes"], entry["path"]
+              assert hashlib.sha256(data).hexdigest() == entry["sha256"], entry["path"]
+          print("LABRUN_ARTIFACT_OK", len(manifest["files"]))
+          PY
+      - name: Upload completed research package
+        uses: actions/upload-artifact@v4
+        with:
+          name: labrun-research-${{ github.sha }}
+          path: dist/labrun-example-review/
+          if-no-files-found: error
+          retention-days: 7

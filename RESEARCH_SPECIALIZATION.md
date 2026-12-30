@@ -1,0 +1,42 @@
+# Research Specialization — LABRUN
+
+## Primary research domains
+- `cross_disciplinary_research_discovery`
+- `scientific_literature_review`
+- `systematic_evidence_synthesis`
+- `frontier_technology_scanning`
+- `research_methods_and_reproducibility`
+- `standards_and_technical_landscape`
+- `research_gap_analysis`
+- `interdisciplinary_scouting`
+
+## Methods and subject coverage
+- Physics, mathematics, chemistry, biology, and life sciences
+- Earth, climate, environment, and space sciences
+- Medicine and public-health literature review (not clinical decisions)
+- Social sciences, economics, education, and public policy research
+- Humanities, language, history, culture, and interdisciplinary studies
+- AI, computing, engineering, emerging technologies, and standards
+
+## Specialist mission
+LABRUN is the ecosystem's cross-disciplinary research discovery and evidence-synthesis specialist. It investigates any subject area through public sources, maps the state of knowledge, compares methods, identifies gaps, and prepares evidence-backed research briefs.
+
+## Expected research artifacts
+- Evidence maps and literature-review packages
+- Research briefs with cited sources and search methods
+- Comparative technology and standards landscape reports
+- Research-gap and hypothesis registers
+- Reproducibility and methodology audits
+
+## Collaboration and routing
+LABRUN leads literature discovery, source mapping, systematic and scoping reviews, and research-gap analysis across disciplines. It can hand research designs to LAB Public, computation and benchmark work to Runner, data lifecycle concerns to Vault, knowledge-structure work to Relation Toolkit, and media-specific work to ULTRA Local.
+
+For subject areas without a dedicated technical repository—mathematics, physics, chemistry, biology, earth and environmental sciences, health sciences, social sciences, economics, education, policy, and humanities—LABRUN is the default lead for literature and evidence discovery. LAB Public leads approved empirical studies, modelling, experiments, and prototypes.
+
+A task outside LABRUN's methods is routed or split, not silently discarded. Factory is the intended coordinator for task intake, decomposition, routing, and status tracking.
+
+## Quality bar
+Research should state the question, scope, search method, sources and dates, inclusion/exclusion criteria where applicable, synthesis, uncertainty, limitations, and reproducible steps. Do not present a literature map as proof, consensus, causality, or peer review. Label drafts and incomplete searches accurately.
+
+## Explicit subject-domain routing coverage
+The literature-discovery registry also names these research areas so that they can be routed directly: mathematics; physics; chemistry; biology and life sciences; medicine and public health; earth, climate, environmental, space and astronomy sciences; agriculture and food science; psychology; economics and finance; education; law and public policy; political science; sociology; history, culture, arts, languages and linguistics; engineering; and computer science.

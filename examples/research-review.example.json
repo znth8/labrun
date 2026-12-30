@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "research_id": "labrun-demo-001",
+  "title": "Reproducible Research Workflows: A Scoping Review",
+  "research_question": "Which workflow practices improve traceability and reproducibility in computational research?",
+  "domains": [
+    "research_methods_and_reproducibility",
+    "software_systems",
+    "open_science"
+  ],
+  "method": "scoping_review",
+  "method_notes": [
+    "Demonstration record only; replace with sources actually reviewed.",
+    "This sample does not claim a completed systematic review."
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "FAIR Guiding Principles for scientific data management and stewardship",
+      "url": "https://doi.org/10.1038/sdata.2016.18",
+      "type": "paper",
+      "publisher": "Scientific Data",
+      "publication_year": 2016,
+      "accessed_at": "2026-12-30",
+      "license": "see publisher record",
+      "summary": "Foundational principles for findability, accessibility, interoperability and reuse."
+    },
+    {
+      "id": "S2",
+      "title": "The Turing Way: A handbook for reproducible, ethical and collaborative data science",
+      "url": "https://book.the-turing-way.org/",
+      "type": "documentation",
+      "publisher": "The Turing Way Community",
+      "publication_year": 2022,
+      "accessed_at": "2026-12-30",
+      "license": "see book repository",
+      "summary": "Community-maintained guidance for reproducible research practices."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "statement": "Research data management and documentation practices can be organized around findability, accessibility, interoperability and reusability.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "confidence": "medium",
+      "limitations": "Illustrative synthesis; not a fresh systematic assessment."
+    }
+  ],
+  "research_gaps": [
+    "The sample does not compare workflow tools or measure reproducibility outcomes."
+  ],
+  "limitations": [
+    "Example data only. Verify source details, license and applicability before using in a real review."
+  ],
+  "status": "example"
+}
