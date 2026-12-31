@@ -69,7 +69,18 @@ export async function runPublicJob(input,{fetchImpl=globalThis.fetch}={}) {
   }
 }
 
+export function assertPublicWorkflowContext(env=process.env) {
+  if (env.GITHUB_ACTIONS !== "true" ||
+      env.GITHUB_REPOSITORY !== "znth8/labrun" ||
+      env.RUNNER_OS !== "Linux" ||
+      !["push", "pull_request"].includes(env.GITHUB_EVENT_NAME)) {
+    throw new Error("GITHUB_PUBLIC_WORKFLOW_CONTEXT_REQUIRED");
+  }
+  return true;
+}
+
 async function main() {
+  assertPublicWorkflowContext();
   const result=await runPublicJob({requestId:process.env.INPUT_REQUEST_ID??"labrun-manual-"+Date.now(),
     sourceRepository:process.env.INPUT_SOURCE_REPOSITORY,sourceCommit:process.env.INPUT_SOURCE_COMMIT,
     dataClass:"public",task:process.env.INPUT_TASK,timeoutSeconds:900,costPolicy:"zero",networkAccess:"none"});
