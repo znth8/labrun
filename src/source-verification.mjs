@@ -8,7 +8,7 @@ async function readPublicJson(url, fetchImpl) {
     headers: { accept: "application/vnd.github+json", "x-github-api-version": "2022-11-28" },
     signal: AbortSignal.timeout(API_TIMEOUT_MS)
   });
-  if (!response?.ok) return null;
+  if (!response?.ok) throw new Error("PUBLIC_METADATA_UNAVAILABLE");
   return response.json();
 }
 
