@@ -91,3 +91,42 @@ jobs:
             artifacts/packages/labrun-reproducible-workflows-0.1.0.manifest.json
           if-no-files-found: error
           retention-days: 7
+
+  worker-selfcheck:
+    name: LABRUN worker isolated self-check
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout LABRUN-owned source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Validate worker build inventory
+        run: node src/build-gate.mjs
+      - name: Build worker source
+        run: npm run build
+      - name: Run worker unit tests
+        run: npm test
+      - name: Run public worker self-check in isolated Docker sandbox
+        env:
+          INPUT_SOURCE_REPOSITORY: znth8/labrun
+          INPUT_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+          INPUT_TASK: test
+          INPUT_REQUEST_ID: ${{ github.run_id }}
+          LABRUN_OUTPUT_DIR: ${{ runner.temp }}/labrun-artifacts
+        run: node src/worker-run.mjs
+      - name: Upload sanitized worker result to this Actions run
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: labrun-worker-result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/labrun-artifacts/**
+          if-no-files-found: error
+          retention-days: 7
