@@ -90,6 +90,6 @@ Planning, bounded public-source research, deterministic offline experiments, can
 
 A separate worker candidate validates the public LABRUN repository identity and immutable source commit, then runs only the allowlisted build or test task inside a bounded Docker sandbox. The task container has no network, receives a read-only source mount, has no mounted host Docker socket or credentials, and has a size-limited temporary output area. Runtime images use explicit version tags.
 
-The candidate creates a minimal public execution result and SHA-256 manifest, then attaches them only to its own GitHub Actions run for seven-day retention. This is temporary CI evidence, not a KIT archive receipt or durable backup.
+The candidate creates a minimal public execution result and SHA-256 manifest, then attaches them only to its own GitHub Actions run for seven-day retention. This is temporary CI evidence, not a downstream archive receipt or durable backup.
 
 External task intake, private-source work, cross-repository dispatch, paid compute, Google Drive transfer, and archive delivery remain disabled. The worker is not considered operational until the rebased exact-head build, unit tests, end-to-end self-check, artifact inspection, and owner acceptance all pass.
