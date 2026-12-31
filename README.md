@@ -84,3 +84,12 @@ Each task output has a stable task ID and SHA-256 digest. Completed research can
 ## Status
 
 Planning, bounded public-source research, deterministic offline experiments, candidate package generation, and CI validation are implemented. Live public research, package manifest validation, and GitHub Actions artifact upload have passed on the tested branch. The offline evidence-review package is a separate local workflow. Authenticated archive transfer, atomic duplicate checking, archive read-back, and verified cleanup remain NOT IMPLEMENTED / NOT TESTED.
+
+
+## Repository-local worker candidate
+
+A separate worker candidate validates the public LABRUN repository identity and immutable source commit, then runs only the allowlisted build or test task inside a bounded Docker sandbox. The task container has no network, receives a read-only source mount, has no mounted host Docker socket or credentials, and has a size-limited temporary output area. Runtime images use explicit version tags.
+
+The candidate creates a minimal public execution result and SHA-256 manifest, then attaches them only to its own GitHub Actions run for seven-day retention. This is temporary CI evidence, not a KIT archive receipt or durable backup.
+
+External task intake, private-source work, cross-repository dispatch, paid compute, Google Drive transfer, and archive delivery remain disabled. The worker is not considered operational until the rebased exact-head build, unit tests, end-to-end self-check, artifact inspection, and owner acceptance all pass.
