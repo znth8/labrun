@@ -84,3 +84,7 @@ Each task output has a stable task ID and SHA-256 digest. Completed research can
 ## Status
 
 Planning, bounded public-source research, deterministic offline experiments, candidate package generation, and CI validation are implemented. Live public research, package manifest validation, and GitHub Actions artifact upload have passed on the tested branch. The offline evidence-review package is a separate local workflow. Authenticated archive transfer, atomic duplicate checking, archive read-back, and verified cleanup remain NOT IMPLEMENTED / NOT TESTED.
+
+## Repository-local validation worker
+
+See [Public Worker Isolation](docs/PUBLIC_WORKER_ISOLATION.md) for the bounded LABRUN-owned build/test self-check. It verifies only this public repository at an immutable commit, runs its selected Node build/test command inside a digest-pinned network-disabled container, and uploads a minimal result plus SHA-256 manifest to its own Actions run for seven-day retention. It is not a shared worker or external task endpoint. No credentials, private source, archive transfer, or Drive connection are used.
