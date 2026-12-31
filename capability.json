@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0",
+  "repository": "znth8/labrun",
+  "visibility": "public",
+  "mandate": "Public technology research, evidence synthesis, deterministic experiments, and integrity-checked research packaging.",
+  "service_modes": [
+    "native",
+    "universal"
+  ],
+  "universal_scope": "Public-source technology research, evidence review, bounded deterministic experiments, and reusable research packages within published constraints.",
+  "execution_scope": "repository_local",
+  "external_intake_enabled": false,
+  "capabilities": [
+    {
+      "id": "research.plan.public_topic",
+      "description": "Prepare a structured research plan and bounded query set from a public or synthetic topic.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "public_topic",
+        "public_research_questions"
+      ],
+      "outputs": [
+        "research_plan"
+      ],
+      "execution": [
+        "local_cli"
+      ],
+      "evidence": [
+        "zenith_engine/tasks.py",
+        "tests/test_research_engine.py"
+      ]
+    },
+    {
+      "id": "research.execute.public_metadata",
+      "description": "Discover and deduplicate public metadata from Crossref and English Wikipedia with size, timeout, and query limits.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "public_topic",
+        "public_questions"
+      ],
+      "outputs": [
+        "evidence_records",
+        "provenance",
+        "provider_error_summary"
+      ],
+      "execution": [
+        "local_cli"
+      ],
+      "evidence": [
+        "zenith_engine/tasks.py",
+        "tests/test_research_engine.py"
+      ]
+    },
+    {
+      "id": "research.experiment.deterministic",
+      "description": "Run deterministic offline text-profile experiments on public or synthetic input.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "public_or_synthetic_text"
+      ],
+      "outputs": [
+        "experiment_report"
+      ],
+      "execution": [
+        "local_cli"
+      ],
+      "evidence": [
+        "zenith_engine/tasks.py",
+        "tests/test_engine.py"
+      ]
+    },
+    {
+      "id": "artifact.package.research_zip",
+      "description": "Package a completed research result with a versioned manifest, provenance, and SHA-256 digests for independent review.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "completed_public_research_result"
+      ],
+      "outputs": [
+        "candidate_zip",
+        "artifact_manifest"
+      ],
+      "execution": [
+        "local_cli",
+        "github_actions"
+      ],
+      "evidence": [
+        "zenith_engine/tasks.py",
+        "docs/ARCHIVE_HANDOFF.md",
+        "tests/test_research_engine.py"
+      ]
+    },
+    {
+      "id": "research.evidence.review_package",
+      "description": "Validate researcher-supplied sources and findings and build a cited review package without inventing conclusions.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "researcher_supplied_public_sources"
+      ],
+      "outputs": [
+        "cited_report",
+        "integrity_manifest"
+      ],
+      "execution": [
+        "local_cli",
+        "github_actions"
+      ],
+      "evidence": [
+        "labrun_research/engine.py",
+        "tests/test_research.py"
+      ]
+    },
+    {
+      "id": "engine.self_check",
+      "description": "Inspect repository-local engine and workspace posture.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "local_workspace_state"
+      ],
+      "outputs": [
+        "self_check_report"
+      ],
+      "execution": [
+        "local_cli"
+      ],
+      "evidence": [
+        "zenith_engine/tasks.py",
+        "tests/test_engine.py"
+      ]
+    }
+  ],
+  "constraints": {
+    "data_classes": [
+      "public",
+      "synthetic"
+    ],
+    "network_access": "fixed_https_crossref_and_wikipedia",
+    "max_distinct_queries_per_task": 3,
+    "max_results_per_provider_query": 3,
+    "timeout_seconds": 10,
+    "max_response_bytes": 1000000,
+    "paid_fallback": false,
+    "arbitrary_url_crawling": false
+  },
+  "security": {
+    "private_source_access": false,
+    "credentials_required": false,
+    "remote_dispatch": false,
+    "cross_repository_access": false,
+    "shared_compute": false,
+    "paid_compute": false,
+    "external_ai": false,
+    "private_payloads": false
+  },
+  "limitations": [
+    "Metadata discovery is not independent verification, peer review, or proof of a claim.",
+    "Authenticated external archive transfer and archive-side read-back are not implemented or verified.",
+    "The repository does not accept arbitrary external tasks or private-source workloads."
+  ]
+}

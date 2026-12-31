@@ -1,8 +1,10 @@
 # LABRUN
 
+Part of the public research ecosystem. Focus: cross-disciplinary literature discovery, evidence synthesis, standards mapping, and research-gap analysis. Read [Research Specialization](RESEARCH_SPECIALIZATION.md) for details.
+
 **LABRUN is a technology researcher.**
 
-It studies public technology, including the approved LAB Public source, tests useful ideas, and improves its own research and build capabilities.
+It studies public technology and research across disciplines, maps the state of knowledge, compares methods, identifies gaps, and prepares evidence-backed research briefs. LABRUN may conduct bounded public-source metadata discovery; empirical studies, simulations, and prototypes belong to LAB Public.
 
 ## Capabilities
 
@@ -11,6 +13,19 @@ It studies public technology, including the approved LAB Public source, tests us
 - Deterministic offline experiments using built-in algorithms and public/synthetic inputs.
 - Local task execution, self-checks, tests, and reviewable self-improvements.
 - Reproducible JSON results and candidate ZIP packages with integrity manifests for external archive review.
+- Offline evidence-review packages from researcher-supplied sources and findings, with citation validation and a SHA-256 manifest.
+
+## Offline evidence-review package
+
+This supplementary tool validates sources and findings that a researcher has already reviewed. It does not fetch papers or invent conclusions.
+
+```bash
+python -m labrun_research validate examples/research-review.example.json
+python -m labrun_research build examples/research-review.example.json --output ./research-output/review-001
+python -m unittest discover -s tests -v
+```
+
+The package includes a normalized research record, a cited Markdown report, and an integrity manifest. The public-source discovery engine remains separately bounded and must not be presented as peer review or proof.
 
 ## Quick start
 
@@ -68,4 +83,4 @@ Each task output has a stable task ID and SHA-256 digest. Completed research can
 
 ## Status
 
-Planning, bounded public-source research, deterministic offline experiments, candidate package generation, and CI validation are implemented. Live public research, package manifest validation, and GitHub Actions artifact upload have passed on the tested branch. Authenticated archive transfer, atomic duplicate checking, archive read-back, and verified cleanup remain NOT IMPLEMENTED / NOT TESTED.
+Planning, bounded public-source research, deterministic offline experiments, candidate package generation, and CI validation are implemented. Live public research, package manifest validation, and GitHub Actions artifact upload have passed on the tested branch. The offline evidence-review package is a separate local workflow. Authenticated archive transfer, atomic duplicate checking, archive read-back, and verified cleanup remain NOT IMPLEMENTED / NOT TESTED.

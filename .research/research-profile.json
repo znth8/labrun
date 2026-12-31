@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "znth8/labrun",
+  "identity": "specialist_research_repository",
+  "primary_domains": [
+    "cross_disciplinary_research_discovery",
+    "scientific_literature_review",
+    "systematic_evidence_synthesis",
+    "frontier_technology_scanning",
+    "research_methods_and_reproducibility",
+    "standards_and_technical_landscape",
+    "research_gap_analysis",
+    "interdisciplinary_scouting"
+  ],
+  "supporting_methods": [
+    "database_search_strategy",
+    "citation_deduplication_and_provenance",
+    "evidence_quality_appraisal",
+    "search_method_reporting",
+    "research_gap_synthesis",
+    "methodological_reproducibility_audit"
+  ],
+  "preferred_artifacts": [
+    "Evidence maps and literature-review packages",
+    "Research briefs with cited sources and search methods",
+    "Comparative technology and standards landscape reports",
+    "Research-gap and hypothesis registers",
+    "Reproducibility and methodology audits"
+  ],
+  "subject_coverage": [
+    "Physics, mathematics, chemistry, biology, and life sciences",
+    "Earth, climate, environment, and space sciences",
+    "Medicine and public-health literature review (not clinical decisions)",
+    "Social sciences, economics, education, and public policy research",
+    "Humanities, language, history, culture, and interdisciplinary studies",
+    "AI, computing, engineering, emerging technologies, and standards",
+    "mathematics literature",
+    "physics literature",
+    "chemistry literature",
+    "biology literature",
+    "life sciences literature",
+    "public health literature",
+    "medicine literature review",
+    "earth sciences literature",
+    "environmental sciences literature",
+    "climate science literature",
+    "space sciences and astronomy literature",
+    "agriculture and food science literature",
+    "psychology literature",
+    "economics and finance literature",
+    "education research literature",
+    "law and policy literature",
+    "history and culture literature",
+    "language and linguistics literature",
+    "arts and humanities literature",
+    "political science literature",
+    "sociology literature",
+    "engineering literature",
+    "computer science literature"
+  ],
+  "intake_behavior": {
+    "accept_all_requests_into_tracking": true,
+    "reject_for_domain_mismatch": false,
+    "out_of_scope_action": [
+      "route",
+      "split",
+      "refer_to_factory",
+      "queue_with_reason"
+    ],
+    "restricted_action": [
+      "safe_replan",
+      "owner_approval_required",
+      "hold_with_reason"
+    ],
+    "never_silently_drop": true
+  },
+  "ecosystem_archive": "KIT",
+  "status": "routing_profile_candidate_not_yet_connected_to_factory",
+  "subject_areas": [
+    "mathematics",
+    "physics",
+    "chemistry",
+    "biology",
+    "life_sciences",
+    "public_health",
+    "medicine",
+    "earth_sciences",
+    "environmental_sciences",
+    "climate_science",
+    "space_sciences_and_astronomy",
+    "agriculture_and_food_science",
+    "psychology",
+    "economics_and_finance",
+    "education",
+    "law_and_policy",
+    "history_and_culture",
+    "language_and_linguistics",
+    "arts_and_humanities",
+    "political_science",
+    "sociology",
+    "engineering",
+    "computer_science"
+  ],
+  "ownership_contract": {
+    "owns": [
+      "public-source discovery and literature search",
+      "narrative, scoping and systematic evidence review",
+      "standards and technology landscape mapping",
+      "source provenance and evidence quality appraisal",
+      "methodology and reproducibility reviews",
+      "research-gap and hypothesis-register synthesis"
+    ],
+    "does_not_own": [
+      "execution of empirical experiments or surveys",
+      "statistical analysis of collected study data",
+      "simulation and computational modelling as a study deliverable",
+      "prototype implementation and product validation",
+      "general software build/runtime reproducibility, CI pipelines, and developer-tool engineering"
+    ],
+    "collaboration_rule": "LABRUN leads research-method reproducibility: search protocols, source traceability, evidence appraisal, and study-method reporting. Runner leads reproducible software environments, builds, runtimes, CI, and software test systems. LAB Public leads empirical studies, experiments, statistical analysis, simulation, modelling and prototypes. The same subject area may appear in both research repos; the task method, not the academic discipline, determines the lead."
+  },
+  "shared_capabilities": [
+    "artifact_creation_and_packaging",
+    "sha256_integrity_manifest_generation",
+    "source_and_method_provenance",
+    "reproducible_quality_evidence"
+  ],
+  "routing_rules": {
+    "primary_owner_selection": "research_task_method_and_deliverable_not_academic_subject_name",
+    "subject_area_overlap": "intentional_when_each_repository_owns_a_different_research_method_or_deliverable",
+    "out_of_scope_action": [
+      "recommend_primary_specialist",
+      "split_cross_disciplinary_task",
+      "retain_handoff_status_until_accepted"
+    ],
+    "execution_boundary": "each_repository_executes_only_its_own_repository_scoped_work; no_shared_compute_or_cross_repository_source_execution",
+    "artifact_production": "shared_capability_not_a_primary_research_specialty",
+    "factory_integration_status": "not_connected_or_runtime_verified",
+    "kit_integration_status": "not_connected_or_runtime_verified"
+  }
+}
