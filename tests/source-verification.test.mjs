@@ -32,6 +32,7 @@ test("verifies public repository and exact commit without an API token", async (
   assert.equal(result.commitSha, commit);
   assert.equal(calls.length, 2);
   assert.equal("authorization" in calls[0].options.headers, false);
+  assert.equal("authorization" in calls[1].options.headers, false);
 });
 
 test("rejects a private repository", async () => {
