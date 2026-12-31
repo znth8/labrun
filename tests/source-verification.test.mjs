@@ -52,3 +52,20 @@ test("rejects malformed repository and commit before network access", async () =
   await assert.rejects(verifyPublicSource({repository:"owner/repo",commitSha:"main",fetchImpl}),/SOURCE_COMMIT_INVALID/);
   assert.equal(calls,0);
 });
+
+
+test("rejects unavailable commit metadata with a distinct error", async () => {
+  let calls = 0;
+  await assert.rejects(verifyPublicSource({
+    repository: "znth8/labrun",
+    commitSha: "0123456789abcdef0123456789abcdef01234567",
+    fetchImpl: async (url) => {
+      calls += 1;
+      if (url.endsWith("/repos/znth8/labrun")) {
+        return response(true, {id:1515991158,full_name:"znth8/labrun",private:false,visibility:"public"});
+      }
+      return response(false, {});
+    }
+  }), /PUBLIC_SOURCE_COMMIT_LOOKUP_FAILED/);
+  assert.equal(calls, 2);
+});
