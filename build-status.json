@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "scope": "LABRUN repository-local public worker self-check",
+  "requirements": [
+    {
+      "id": "PUBLIC_SCOPE",
+      "description": "Public/synthetic data classes and public repository scope are enforced.",
+      "status": "DONE"
+    },
+    {
+      "id": "IMMUTABLE_SOURCE",
+      "description": "Only the fixed public LABRUN identity and an immutable commit SHA are accepted.",
+      "status": "DONE"
+    },
+    {
+      "id": "PUBLIC_METADATA_VERIFICATION",
+      "description": "Public API metadata verifies repository visibility, immutable repository ID, and exact commit.",
+      "status": "DONE"
+    },
+    {
+      "id": "CREDENTIAL_FREE_METADATA",
+      "description": "Public metadata checks use no PAT, OAuth token, or workflow credential.",
+      "status": "DONE"
+    },
+    {
+      "id": "TASK_ALLOWLIST",
+      "description": "Only declared build or test scripts can be selected; deployment and arbitrary tasks are denied.",
+      "status": "DONE"
+    },
+    {
+      "id": "SECRET_INPUT_REJECTION",
+      "description": "Job envelopes reject sensitive fields and credential-like values.",
+      "status": "DONE"
+    },
+    {
+      "id": "ZERO_PAID_FALLBACK",
+      "description": "No paid compute fallback, external AI, or billing integration is configured.",
+      "status": "DONE"
+    },
+    {
+      "id": "SANDBOX_ISOLATION",
+      "description": "Untrusted source executes in a digest-pinned Node container with no network, no capabilities, no privilege gain, read-only source, and bounded resources.",
+      "status": "DONE"
+    },
+    {
+      "id": "HOST_SECRET_ISOLATION",
+      "description": "Child processes receive a minimal environment without workflow credentials or inherited secrets.",
+      "status": "DONE"
+    },
+    {
+      "id": "EPHEMERAL_CLEANUP",
+      "description": "Temporary source checkout and worker workspace are removed after execution.",
+      "status": "DONE"
+    },
+    {
+      "id": "RESULT_MINIMIZATION",
+      "description": "The result payload contains only public repository metadata, task type, state, and duration.",
+      "status": "DONE"
+    },
+    {
+      "id": "STRICT_ARTIFACT_MANIFEST",
+      "description": "A strict v1 manifest binds artifact identity, source commit, workflow provenance, payload size, and SHA-256.",
+      "status": "DONE"
+    },
+    {
+      "id": "ARTIFACT_DIGEST_VERIFICATION",
+      "description": "Payload size and digest are verified before artifact files are accepted for upload.",
+      "status": "DONE"
+    },
+    {
+      "id": "SAME_RUN_ONLY",
+      "description": "The workflow uploads only to its own originating Actions run with seven-day retention.",
+      "status": "DONE"
+    },
+    {
+      "id": "NO_REMOTE_INTAKE",
+      "description": "No manual dispatch, repository dispatch, webhook, external request API, or cross-repository intake is enabled.",
+      "status": "DONE"
+    },
+    {
+      "id": "TEST_COVERAGE",
+      "description": "Unit tests cover job validation, allowlisting, source verification, sandbox arguments, artifact manifest, digest failures, and result minimization.",
+      "status": "DONE"
+    }
+  ],
+  "externalGates": [
+    {
+      "id": "EXACT_HEAD_CI",
+      "status": "NOT TESTED",
+      "reason": "Final candidate must pass BUILD_100, unit tests, and isolated self-check; historical runs do not count."
+    },
+    {
+      "id": "OWNER_RUNTIME_ACCEPTANCE",
+      "status": "BLOCKED",
+      "reason": "A real owner-controlled runtime acceptance run is required."
+    },
+    {
+      "id": "EXTERNAL_ARTIFACT_TRANSFER",
+      "status": "BLOCKED",
+      "reason": "No cross-repository, archive, Drive, or external transfer path is enabled."
+    },
+    {
+      "id": "PRIVATE_WORKLOADS",
+      "status": "BLOCKED",
+      "reason": "This public worker cannot process private repositories, private data, or another project's source."
+    }
+  ]
+}

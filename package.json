@@ -1,0 +1,15 @@
+{
+  "name": "labrun-worker",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "description": "Isolated repository-local public build/test worker self-check for LABRUN",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "build:gate": "node src/build-gate.mjs",
+    "test": "node --test"
+  }
+}

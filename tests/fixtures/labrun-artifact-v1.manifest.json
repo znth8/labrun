@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "artifactId": "labrun-worker-selfcheck",
+  "artifactVersion": "0.1.0",
+  "dataClassification": "synthetic",
+  "source": {
+    "repository": "znth8/labrun",
+    "repositoryId": 1515991158,
+    "visibility": "public",
+    "commitSha": "242a8f1a7d2748f0c4579602e1834ea8cb2a9d62"
+  },
+  "task": {
+    "requestId": "labrun-contract-fixture-1",
+    "type": "test",
+    "result": "succeeded"
+  },
+  "payload": {
+    "fileName": "synthetic-build-summary.json",
+    "mediaType": "application/json",
+    "sizeBytes": 111,
+    "sha256": "bd3fded765fc412d94255f72142a187d0728125c67bd5f1ee6c9d356edfee33a"
+  },
+  "provenance": {
+    "builder": "labrun",
+    "workflowRunId": 1,
+    "workflowRunAttempt": 1
+  }
+}
