@@ -3,7 +3,7 @@ const COMMIT = /^[a-f0-9]{40}$/i;
 
 /**
  * Query GitHub public repository and commit metadata endpoints.
- * An optional repository-scoped read-only token raises the API allowance.
+ * Requests are unauthenticated and limited to public repository/commit metadata.
  * This verifies metadata; it does not fetch or store repository source.
  */
 export async function verifyPublicSource({
