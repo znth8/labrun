@@ -8,9 +8,9 @@ LABRUN is **not** a general-purpose compute service, private-repository worker, 
 
 LABRUN may build, test, and package only work that belongs to the LABRUN project and is explicitly authorized by the Owner.
 
-The intended governance path is Owner or delegated OPS/STEWARD intake → FACTORY → the correct repository owner. FACTORY is the primary operational reviewer and task-envelope owner. A repository consumer is not an Owner and cannot directly assign work to LABRUN.
+LABRUN accepts only Owner-authorized work within its own public repository scope. A repository consumer is not an Owner and cannot directly assign remote work to LABRUN.
 
-FACTORY integration is not connected or runtime-verified in this repository. Until approved contracts, authenticated authorization, and negative tests exist, LABRUN must not accept remote jobs or private-repository source checkouts.
+External task intake, remote job dispatch, and private-source checkout are not implemented or enabled.
 
 ## Prohibited use
 
@@ -40,12 +40,12 @@ Another repository must run its own project build and tests in its own repositor
 
 ## Artifact and log handling
 
-KIT is the intended central archive for approved artifacts and redacted execution evidence. LABRUN must not hold Google Drive credentials or connect directly to Drive.
+External archive transfer is not implemented or enabled. LABRUN does not hold external storage credentials or connect to third-party archives.
 
-When KIT intake is implemented and verified, LABRUN may transfer approved public artifacts, manifests, SHA-256 digests, provenance, test reports, and sanitized logs through a narrow authenticated path.
+Any future transfer requires a separately reviewed, authenticated, least-privilege intake and independent read-back verification.
 
 Until that transfer is verified:
-- Do not claim KIT archival is operational.
+- Do not claim external archival is operational.
 - Do not store logs or private outputs in commits, releases, caches, or public artifacts.
 - GitHub Actions platform logs remain subject to GitHub's own retention settings.
 - Never log secrets, private data, or raw confidential payloads.
@@ -56,8 +56,8 @@ Until that transfer is verified:
 - Repository content: public/synthetic/declassified only.
 - Remote private-repository job intake: prohibited and disabled.
 - Private authorization service: not connected or runtime-verified.
-- FACTORY task intake: not connected or runtime-verified.
-- KIT artifact/log intake: not connected or runtime-verified.
+- External task intake: not connected or runtime-verified.
+- External archive/log intake: not connected or runtime-verified.
 - Worker activation and production integration: not verified.
 
 Documentation describes the target boundary; it does not prove that a worker, integration, or release pipeline is active.
@@ -66,9 +66,11 @@ Documentation describes the target boundary; it does not prove that a worker, in
 
 See [Growth-First, Compliance-Adaptive Operating Amendment](docs/GROWTH_FIRST_COMPLIANCE_ADAPTATION.md). Every request receives intake and an adaptation attempt; routine compliant work proceeds without repeated approval prompts. Existing security, ownership, cost and Owner-reserved boundaries remain in force.
 
+See [Public Worker Isolation Boundary](docs/PUBLIC_WORKER_ISOLATION.md).
+
 ## Sanitized public result artifacts
 
-After a successful public LABRUN build/test job, the worker writes a minimal public result payload and strict v1 manifest. It verifies the payload byte length and SHA-256 before upload. The workflow attaches both files to its own GitHub Actions run for 7 days. This is an execution-evidence artifact, not a cross-repository package release. KIT intake, Drive storage, and private-side promotion remain disabled until the KIT-owned verification gate and authenticated transfer are completed.
+After a successful public LABRUN build/test job, the worker writes a minimal public result payload and strict v1 manifest. It verifies the payload byte length and SHA-256 before upload. The workflow attaches both files to its own GitHub Actions run for 7 days. This is an execution-evidence artifact, not a cross-repository package release. External archive storage and cross-repository promotion remain disabled until an independently reviewed transfer contract and authenticated verification path exist.
 
 ## Public worker implementation candidate
 
@@ -76,4 +78,4 @@ The implementation candidate is tracked in [Draft PR #6](https://github.com/znth
 
 The workflow is restricted to pushes and pull requests in LABRUN. Direct `workflow_dispatch`, repository dispatch, webhook and external job intake are not enabled. The self-check executes only the fixed public `znth8/labrun` source at an immutable commit in a network-disabled Docker sandbox. No other repository's source or compute is accepted.
 
-The candidate remains Draft/unmerged while the LABRUN–KIT synthetic acceptance and independent security/release gates are completed. The result artifact has not been transferred to KIT or Google Drive. Coordinator integration and private-source execution remain disconnected and fail-closed.
+The candidate remains Draft/unmerged while independent security, release, and artifact-integrity gates are completed. The result artifact has not been transferred outside its originating Actions run. External coordinator integration and private-source execution remain disconnected and fail-closed.
