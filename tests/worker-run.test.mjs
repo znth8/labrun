@@ -34,3 +34,18 @@ test("denies unrelated source and task at the worker boundary", async () => {
     /PUBLIC_SOURCE_NOT_ALLOWLISTED/
   );
 });
+
+import { assertPublicWorkflowContext } from "../src/worker-run.mjs";
+
+test("requires the public repository GitHub Actions push/PR context", () => {
+  assert.throws(() => assertPublicWorkflowContext({}), /GITHUB_PUBLIC_WORKFLOW_CONTEXT_REQUIRED/);
+  assert.throws(() => assertPublicWorkflowContext({
+    GITHUB_ACTIONS:"true",GITHUB_REPOSITORY:"owner/other",RUNNER_OS:"Linux",GITHUB_EVENT_NAME:"push"
+  }), /GITHUB_PUBLIC_WORKFLOW_CONTEXT_REQUIRED/);
+  assert.throws(() => assertPublicWorkflowContext({
+    GITHUB_ACTIONS:"true",GITHUB_REPOSITORY:"znth8/labrun",RUNNER_OS:"Linux",GITHUB_EVENT_NAME:"workflow_dispatch"
+  }), /GITHUB_PUBLIC_WORKFLOW_CONTEXT_REQUIRED/);
+  assert.equal(assertPublicWorkflowContext({
+    GITHUB_ACTIONS:"true",GITHUB_REPOSITORY:"znth8/labrun",RUNNER_OS:"Linux",GITHUB_EVENT_NAME:"pull_request"
+  }), true);
+});
