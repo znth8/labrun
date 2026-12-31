@@ -10,4 +10,4 @@ LABRUN's initial generic job and resource contracts are adapted from the followi
 
 The copied concepts are narrowed for LABRUN. The full Runner daemon, Docker host, queue, provider adapters, credentials, and deployment package are not duplicated.
 
-No source code, files, repository history, artifacts, datasets, or vault contents from the private LAB workspace or COVEN project have been copied into this repository. The COVEN document describes only a proposed public integration contract.
+No source code, files, repository history, artifacts, datasets, or vault contents from any non-public workspace or project have been copied into this repository.
