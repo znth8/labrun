@@ -19,7 +19,6 @@ RECEIVER_REPOSITORY_ID = "znth8/labrun"
 AUTHORIZED_LOCAL_SENDER = "forge.local.acceptance"
 CAPABILITY_TASKS = {"research.execute.public_metadata": "research_execute"}
 JOB_ID_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$")
-HEX_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
 class IntakeRejected(ValueError):
@@ -39,7 +38,7 @@ def sha256(data: bytes) -> str:
 
 
 def validate_envelope(envelope: dict) -> tuple[str, str, dict]:
-    if not isinstance(envelope, dict) or envelope.get("schema_version") != SCHEMA_VERSION:
+    if not isinstance(envelope, dict) or type(envelope.get("schema_version")) is not int or envelope["schema_version"] != SCHEMA_VERSION:
         raise IntakeRejected("unsupported_schema_version")
     required = {
         "job_id", "sender_identity", "receiver_repository_id", "capability",
@@ -50,12 +49,12 @@ def validate_envelope(envelope: dict) -> tuple[str, str, dict]:
     job_id = envelope["job_id"]
     if not isinstance(job_id, str) or not JOB_ID_RE.fullmatch(job_id):
         raise IntakeRejected("invalid_job_id")
-    if envelope["sender_identity"] != AUTHORIZED_LOCAL_SENDER:
+    if not isinstance(envelope["sender_identity"], str) or envelope["sender_identity"] != AUTHORIZED_LOCAL_SENDER:
         raise IntakeRejected("sender_identity_not_authorized")
-    if envelope["receiver_repository_id"] != RECEIVER_REPOSITORY_ID:
+    if not isinstance(envelope["receiver_repository_id"], str) or envelope["receiver_repository_id"] != RECEIVER_REPOSITORY_ID:
         raise IntakeRejected("receiver_repository_mismatch")
     capability = envelope["capability"]
-    if capability not in CAPABILITY_TASKS:
+    if not isinstance(capability, str) or capability not in CAPABILITY_TASKS:
         raise IntakeRejected("capability_not_supported")
     key = envelope["idempotency_key"]
     if not isinstance(key, str) or not re.fullmatch(r"[A-Za-z0-9._:-]{16,128}", key):
@@ -63,7 +62,7 @@ def validate_envelope(envelope: dict) -> tuple[str, str, dict]:
     payload = envelope["payload"]
     if not isinstance(payload, dict) or set(payload) != {"schema_version", "task_type", "inputs"}:
         raise IntakeRejected("invalid_payload_shape")
-    if payload["schema_version"] != 1 or payload["task_type"] != CAPABILITY_TASKS[capability]:
+    if type(payload["schema_version"]) is not int or payload["schema_version"] != 1 or payload["task_type"] != CAPABILITY_TASKS[capability]:
         raise IntakeRejected("payload_capability_mismatch")
     inputs = payload["inputs"]
     if not isinstance(inputs, dict) or set(inputs) - {"topic", "scope", "questions"}:
@@ -117,7 +116,6 @@ class LocalIntakeReceiver:
         result_path = self._path(f"artifacts/intake/results/{job_id}.json")
         task_output = self._path(f"artifacts/runs/{job_id}.json")
 
-        # Reserve atomically before running anything. A duplicate never re-enters runtime.
         with self._connect() as db:
             db.execute("BEGIN IMMEDIATE")
             existing = db.execute(
