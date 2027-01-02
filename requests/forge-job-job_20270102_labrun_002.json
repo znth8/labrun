@@ -1,0 +1,35 @@
+{
+  "schema_version": "forge.open-job.v1",
+  "job_id": "job_20270102_labrun_002",
+  "correlation_id": "corr_20270102_forge_002",
+  "idempotency_key": "ff29c2bc5cdca45cae7658f4d1ce579b942ad0802785dc8752e913f3348729a3",
+  "source": {
+    "repository": "nzdig/FORGE",
+    "repository_id": 1506367773,
+    "ref": "main",
+    "commit_sha": "9844fe67eb5bbb95ff04ca4f7a1da10130558149"
+  },
+  "receiver": {
+    "repository": "znth8/labrun",
+    "repository_id": 1515991158
+  },
+  "capability": {
+    "id": "research.execute.public_metadata",
+    "contract_version": "1.0.0"
+  },
+  "payload": {
+    "task_type": "research_execute",
+    "data_classification": "PUBLIC",
+    "cost_ceiling_idr": 0,
+    "inputs": {
+      "topic": "GitHub Actions provenance, artifact integrity, and reproducible software workflows",
+      "scope": "public",
+      "questions": [
+        "What reproducible practices support build provenance and artifact integrity in GitHub Actions?",
+        "Which methods verify software artifact checksums and supply chain provenance?"
+      ]
+    }
+  },
+  "issued_at": "2027-01-02T07:50:00Z",
+  "expires_at": "2027-01-03T07:20:00Z"
+}
