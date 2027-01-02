@@ -315,7 +315,10 @@ def _verify_output(job_dir: Path, request: dict) -> dict:
     artifact_manifest = json.loads(verified["research-artifact.manifest.json"].decode("utf-8"))
     if ack.get("status") != "accepted" or handoff.get("status") != "completed" or result.get("status") != "completed":
         raise ValueError("result_status_verification_failed")
-    if handoff.get("job_id") != request["job_id"] or result.get("task_id") != handoff.get("engine_task_id"):
+    if (
+        handoff.get("job_id") != request["job_id"]
+        or result.get("task_id") != handoff.get("execution", {}).get("task_id")
+    ):
         raise ValueError("result_correlation_verification_failed")
     if artifact_manifest.get("source_sha256") != _sha256(verified["research-result.json"]):
         raise ValueError("artifact_manifest_source_checksum_mismatch")
