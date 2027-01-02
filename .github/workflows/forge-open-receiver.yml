@@ -1,0 +1,81 @@
+name: FORGE to LABRUN — bounded OPEN receiver
+
+on:
+  push:
+    branches:
+      - "open-receiver/job_*"
+    paths:
+      - "requests/forge-job-*.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: labrun-forge-open-\${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  receive-and-execute:
+    if: github.actor_id == '194587145'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout immutable receiver source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Identify one first-time request file
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_ACTOR_ID" = "194587145"
+          test "$GITHUB_ACTOR" = "znth8"
+          test "$GITHUB_EVENT_NAME" = "push"
+          test "$GITHUB_RUN_ATTEMPT" = "1"
+          mapfile -t changed < <(
+            git diff --name-only "$GITHUB_EVENT_BEFORE" "$GITHUB_SHA" -- 'requests/forge-job-*.json'
+          )
+          test "\${#changed[@]}" -eq 1
+          request_file="\${changed[0]}"
+          if git cat-file -e "$GITHUB_EVENT_BEFORE:$request_file" 2>/dev/null; then
+            echo "request_replay_rejected"
+            exit 1
+          fi
+          echo "REQUEST_FILE=$request_file" >> "$GITHUB_ENV"
+
+      - name: Validate receiver contract regression tests
+        run: python -m unittest discover -s tests -p "test_forge_open_receiver.py" -v
+
+      - name: Accept, execute through LABRUN runtime, package and read back
+        id: execute
+        run: |
+          python -m zenith_engine.forge_open_receiver \
+            --request "$REQUEST_FILE" \
+            --workspace . \
+            --output-dir artifacts/forge-open-receiver \
+            --ci-context
+
+      - name: Verify duplicate replay reuses completed result
+        run: |
+          python -m zenith_engine.forge_open_receiver \
+            --request "$REQUEST_FILE" \
+            --workspace . \
+            --output-dir artifacts/forge-open-receiver \
+            --ci-context \
+            --replay-check
+
+      - name: Upload acknowledgement, result, manifest and artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: forge-open-\${{ github.run_id }}-\${{ github.run_attempt }}
+          path: artifacts/forge-open-receiver/
+          if-no-files-found: warn
+          retention-days: 7
