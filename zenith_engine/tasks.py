@@ -8,7 +8,9 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import socket
 import time
+from urllib.error import HTTPError, URLError
 import urllib.parse
 import urllib.request
 import zipfile
@@ -20,6 +22,9 @@ MAX_QUERIES = 3
 MAX_RESULTS_PER_PROVIDER_QUERY = 3
 MAX_RESPONSE_BYTES = 1_000_000
 TIMEOUT_SECONDS = 10
+PROVIDER_MAX_ATTEMPTS = 3
+PROVIDER_RETRY_BASE_SECONDS = 0.25
+TRANSIENT_HTTP_STATUS_CODES = {429, 500, 502, 503, 504}
 USER_AGENT = "LABRUN-Public-Research/0.2 (bounded metadata discovery)"
 CROSSREF = "https://api.crossref.org/works"
 WIKIPEDIA = "https://en.wikipedia.org/w/api.php"
@@ -67,13 +72,27 @@ def _get_json(url, host):
     parsed = urllib.parse.urlparse(url)
     if parsed.scheme != "https" or parsed.hostname != host or host not in ALLOWED_HOSTS:
         raise ValueError("provider URL is outside the fixed HTTPS allowlist")
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
     opener = urllib.request.build_opener(_SameHostRedirect(host))
-    with opener.open(request, timeout=TIMEOUT_SECONDS) as response:
-        data = response.read(MAX_RESPONSE_BYTES + 1)
-    if len(data) > MAX_RESPONSE_BYTES:
-        raise ValueError("provider response exceeds size limit")
-    return json.loads(data.decode("utf-8"))
+    for attempt in range(PROVIDER_MAX_ATTEMPTS):
+        request = urllib.request.Request(
+            url,
+            headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+        )
+        try:
+            with opener.open(request, timeout=TIMEOUT_SECONDS) as response:
+                data = response.read(MAX_RESPONSE_BYTES + 1)
+            if len(data) > MAX_RESPONSE_BYTES:
+                raise ValueError("provider response exceeds size limit")
+            return json.loads(data.decode("utf-8"))
+        except HTTPError as exc:
+            if exc.code not in TRANSIENT_HTTP_STATUS_CODES or attempt + 1 >= PROVIDER_MAX_ATTEMPTS:
+                raise
+        except (URLError, TimeoutError, socket.timeout):
+            if attempt + 1 >= PROVIDER_MAX_ATTEMPTS:
+                raise
+        time.sleep(PROVIDER_RETRY_BASE_SECONDS * (2 ** attempt))
+    raise RuntimeError("provider request exhausted bounded retries")
+
 
 
 def _crossref(query):
