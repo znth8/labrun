@@ -1,0 +1,64 @@
+name: LABRUN Local Forge Intake Acceptance
+
+on:
+  pull_request:
+    paths:
+      - "zenith_engine/intake.py"
+      - "tests/test_local_intake.py"
+      - "docs/LOCAL_FORGE_INTAKE.md"
+      - ".github/workflows/local-forge-intake.yml"
+  push:
+    branches:
+      - open-forge-labrun-local-intake-20270102
+    paths:
+      - "zenith_engine/intake.py"
+      - "tests/test_local_intake.py"
+      - "docs/LOCAL_FORGE_INTAKE.md"
+      - ".github/workflows/local-forge-intake.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  local-intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run all repository tests including local intake acceptance
+        run: python -m unittest discover -s tests -v
+      - name: Record local-only boundary
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from zenith_engine.intake import RECEIVER_REPOSITORY_ID, SCHEMA_VERSION
+          evidence = {
+              "schema_version": SCHEMA_VERSION,
+              "acceptance_scope": "local-only",
+              "repository": RECEIVER_REPOSITORY_ID,
+              "external_intake_enabled": False,
+              "remote_dispatch_enabled": False,
+              "sender_identity_mode": "static local acceptance pin; not cryptographic authentication",
+              "runtime": "zenith_engine.engine.run_task",
+              "ledger": "SQLite persistent idempotency ledger",
+              "result_readback": "tested by tests/test_local_intake.py",
+          }
+          out = Path("dist/local-forge-intake")
+          out.mkdir(parents=True, exist_ok=True)
+          (out / "acceptance-boundary.json").write_text(
+              json.dumps(evidence, sort_keys=True, indent=2) + "\n", encoding="utf-8"
+          )
+          print(json.dumps(evidence, sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: labrun-local-forge-intake-acceptance
+          path: dist/local-forge-intake/acceptance-boundary.json
+          if-no-files-found: error
+          retention-days: 7

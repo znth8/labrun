@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "task_id": "open-labrun-live-research-20270102",
+  "task_type": "research_execute",
+  "inputs": {
+    "topic": "reproducible software research workflows",
+    "scope": "public",
+    "questions": [
+      "How do researchers preserve evidence provenance?",
+      "Which practices improve reproducibility?"
+    ]
+  }
+}

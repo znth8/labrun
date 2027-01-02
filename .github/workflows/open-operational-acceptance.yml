@@ -1,0 +1,173 @@
+name: OPEN LABRUN Operational Vertical Slice
+
+on:
+  push:
+    branches:
+      - open-auto-continue/labrun-live-research-vertical-20270102
+    paths:
+      - ".github/workflows/open-operational-acceptance.yml"
+      - "examples/open-operational-research.json"
+      - "zenith_engine/**"
+      - "tests/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: open-labrun-operational-vertical
+  cancel-in-progress: false
+
+jobs:
+  live-public-research:
+    name: LABRUN live public research acceptance
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout LABRUN source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run repository regression tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Execute one bounded public research task
+        run: python -m zenith_engine.engine --task examples/open-operational-research.json
+
+      - name: Verify result, provenance, evidence digest and build receipt
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from urllib.parse import urlparse
+
+          task_id = "open-labrun-live-research-20270102"
+          output = Path("artifacts/runs") / f"{task_id}.json"
+          raw = output.read_bytes()
+          envelope = json.loads(raw.decode("utf-8"))
+          assert envelope["schema_version"] == 1
+          assert envelope["task_id"] == task_id
+          assert envelope["task_type"] == "research_execute"
+          assert envelope["status"] == "completed"
+
+          result = envelope["result"]
+          assert result["network_used"] is True
+          assert result["external_ai_used"] is False
+          assert result["cost"] == 0
+          assert result["evidence_count"] == len(result["evidence"])
+          assert result["evidence_count"] > 0, "no live public evidence was returned"
+
+          canonical_evidence = json.dumps(
+              result["evidence"],
+              ensure_ascii=False,
+              sort_keys=True,
+              separators=(",", ":"),
+          ).encode("utf-8")
+          evidence_sha256 = hashlib.sha256(canonical_evidence).hexdigest()
+          assert evidence_sha256 == result["evidence_sha256"]
+
+          for item in result["evidence"]:
+              parsed = urlparse(item["url"])
+              assert parsed.scheme == "https"
+              if item["provider"] == "Crossref":
+                  assert parsed.hostname == "doi.org"
+              elif item["provider"] == "Wikipedia":
+                  assert parsed.hostname == "en.wikipedia.org"
+              else:
+                  raise AssertionError("unknown evidence provider")
+              assert item["matched_query"]
+
+          provider_total = sum(result["provider_record_counts"].values())
+          assert provider_total == result["evidence_count"]
+
+          output_sha256 = hashlib.sha256(raw).hexdigest()
+          evidence = {
+              "schema_version": 1,
+              "evidence_type": "open-labrun-operational-acceptance",
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "commit": os.environ["GITHUB_SHA"],
+              "workflow": os.environ["GITHUB_WORKFLOW"],
+              "run_id": int(os.environ["GITHUB_RUN_ID"]),
+              "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              "task_id": task_id,
+              "task_type": envelope["task_type"],
+              "execution_status": envelope["status"],
+              "network_used": result["network_used"],
+              "external_ai_used": result["external_ai_used"],
+              "cost": result["cost"],
+              "evidence_count": result["evidence_count"],
+              "provider_record_counts": result["provider_record_counts"],
+              "provider_error_count": len(result["errors"]),
+              "evidence_sha256": evidence_sha256,
+              "result_path": str(output),
+              "result_size_bytes": len(raw),
+              "result_sha256": output_sha256,
+              "dispatch_enabled": False,
+              "external_intake_enabled": False,
+              "private_data_included": False,
+          }
+          evidence_dir = Path("dist/open-operational-acceptance")
+          evidence_dir.mkdir(parents=True, exist_ok=True)
+          evidence_path = evidence_dir / "execution-evidence.json"
+          evidence_bytes = (
+              json.dumps(evidence, sort_keys=True, indent=2) + "\n"
+          ).encode("utf-8")
+          evidence_path.write_bytes(evidence_bytes)
+
+          files = []
+          for path in (output, evidence_path):
+              data = path.read_bytes()
+              files.append({
+                  "path": str(path),
+                  "size_bytes": len(data),
+                  "sha256": hashlib.sha256(data).hexdigest(),
+              })
+          manifest = {
+              "schema_version": 1,
+              "artifact_type": "open-labrun-operational-evidence",
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "commit": os.environ["GITHUB_SHA"],
+              "run_id": int(os.environ["GITHUB_RUN_ID"]),
+              "files": files,
+              "rights": "public-source metadata only; redistribution review required",
+          }
+          manifest_bytes = (
+              json.dumps(manifest, sort_keys=True, indent=2) + "\n"
+          ).encode("utf-8")
+          manifest_path = evidence_dir / "manifest.json"
+          manifest_path.write_bytes(manifest_bytes)
+
+          readback = json.loads(manifest_path.read_text(encoding="utf-8"))
+          for entry in readback["files"]:
+              data = Path(entry["path"]).read_bytes()
+              assert len(data) == entry["size_bytes"]
+              assert hashlib.sha256(data).hexdigest() == entry["sha256"]
+
+          print(json.dumps({
+              "acceptance": "PASS",
+              "task_id": task_id,
+              "evidence_count": result["evidence_count"],
+              "provider_counts": result["provider_record_counts"],
+              "provider_error_count": len(result["errors"]),
+              "evidence_sha256": evidence_sha256,
+              "result_sha256": output_sha256,
+              "manifest_readback": "PASS",
+          }, sort_keys=True))
+          PY
+
+      - name: Upload verified execution evidence to this workflow run
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: open-labrun-operational-acceptance
+          path: |
+            artifacts/runs/open-labrun-live-research-20270102.json
+            dist/open-operational-acceptance/**
+          if-no-files-found: error
+          retention-days: 7
