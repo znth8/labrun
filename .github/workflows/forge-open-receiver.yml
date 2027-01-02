@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: labrun-forge-open-\${{ github.ref }}
+  group: labrun-forge-open-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -19,6 +19,8 @@ jobs:
     if: github.actor_id == '194587145'
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    env:
+      GITHUB_EVENT_BEFORE: ${{ github.event.before }}
     steps:
       - name: Checkout immutable receiver source
         uses: actions/checkout@v4
@@ -42,8 +44,8 @@ jobs:
           mapfile -t changed < <(
             git diff --name-only "$GITHUB_EVENT_BEFORE" "$GITHUB_SHA" -- 'requests/forge-job-*.json'
           )
-          test "\${#changed[@]}" -eq 1
-          request_file="\${changed[0]}"
+          test "${#changed[@]}" -eq 1
+          request_file="${changed[0]}"
           if git cat-file -e "$GITHUB_EVENT_BEFORE:$request_file" 2>/dev/null; then
             echo "request_replay_rejected"
             exit 1
@@ -75,7 +77,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: forge-open-\${{ github.run_id }}-\${{ github.run_attempt }}
+          name: forge-open-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/forge-open-receiver/
           if-no-files-found: warn
           retention-days: 7
