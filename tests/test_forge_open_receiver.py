@@ -146,6 +146,47 @@ class ForgeOpenReceiverContractTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "request_replay_rejected"):
                     validate_ci_context(request, request_path, root)
 
+
+    def test_github_app_actor_is_accepted_only_when_owner_configures_the_exact_actor_id(self):
+        request = make_request()
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.name", "LABRUN test"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.email", "labrun-test@example.invalid"], cwd=root, check=True)
+            (root / "README.md").write_text("base\\n", encoding="utf-8")
+            subprocess.run(["git", "add", "README.md"], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "base"], cwd=root, check=True)
+            before = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+            request_path = root / "requests" / ("forge-job-" + request["job_id"] + ".json")
+            request_path.parent.mkdir()
+            request_path.write_text(json.dumps(request), encoding="utf-8")
+            subprocess.run(["git", "add", str(request_path)], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-qm", "add request"], cwd=root, check=True)
+            after = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+            environment = {
+                "GITHUB_ACTOR_ID": "999888777",
+                "GITHUB_ACTOR": "forge-open-app[bot]",
+                "GITHUB_REPOSITORY": "znth8/labrun",
+                "GITHUB_EVENT_NAME": "push",
+                "GITHUB_REF_NAME": "open-receiver/" + request["job_id"],
+                "GITHUB_RUN_ATTEMPT": "1",
+                "GITHUB_RUN_ID": "123457",
+                "GITHUB_RUN_NUMBER": "2",
+                "GITHUB_SHA": after,
+                "FORGE_OPEN_EVENT_BEFORE": before,
+                "FORGE_OPEN_APP_ACTOR_ID": "999888777",
+            }
+            with patch.dict(os.environ, environment, clear=False):
+                context = validate_ci_context(request, request_path, root)
+            self.assertEqual(context["auth_method"], "github_app_installation_token")
+            self.assertEqual(context["actor_id"], "999888777")
+
+            environment["FORGE_OPEN_APP_ACTOR_ID"] = "123"
+            with patch.dict(os.environ, environment, clear=False):
+                with self.assertRaisesRegex(ValueError, "github_actor_not_authorized"):
+                    validate_ci_context(request, request_path, root)
+
     def test_wrong_github_actor_is_rejected(self):
         request = make_request()
         with tempfile.TemporaryDirectory() as temp:
