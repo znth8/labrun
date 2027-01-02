@@ -16,11 +16,12 @@ concurrency:
 
 jobs:
   receive-and-execute:
-    if: github.actor_id == 194587145
+    if: github.actor_id == '194587145' || (vars.FORGE_OPEN_APP_ACTOR_ID != '' && github.actor_id == vars.FORGE_OPEN_APP_ACTOR_ID)
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
       FORGE_OPEN_EVENT_BEFORE: ${{ github.event.before }}
+      FORGE_OPEN_APP_ACTOR_ID: ${{ vars.FORGE_OPEN_APP_ACTOR_ID }}
     steps:
       - name: Checkout immutable receiver source
         uses: actions/checkout@v4
@@ -37,8 +38,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$GITHUB_ACTOR_ID" = "194587145"
-          test "$GITHUB_ACTOR" = "znth8"
+          if [[ "$GITHUB_ACTOR_ID" != "194587145" ]]; then
+            test -n "$FORGE_OPEN_APP_ACTOR_ID"
+            test "$GITHUB_ACTOR_ID" = "$FORGE_OPEN_APP_ACTOR_ID"
+            [[ "$GITHUB_ACTOR" == *"[bot]" ]]
+          else
+            test "$GITHUB_ACTOR" = "znth8"
+          fi
           test "$GITHUB_EVENT_NAME" = "push"
           test "$GITHUB_RUN_ATTEMPT" = "1"
           mapfile -t changed < <(
