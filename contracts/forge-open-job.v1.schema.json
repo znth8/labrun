@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/znth8/labrun/blob/main/contracts/forge-open-job.v1.schema.json",
+  "title": "FORGE to LABRUN bounded public research job v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "job_id",
+    "correlation_id",
+    "idempotency_key",
+    "source",
+    "receiver",
+    "capability",
+    "payload",
+    "issued_at",
+    "expires_at"
+  ],
+  "properties": {
+    "schema_version": { "const": "forge.open-job.v1" },
+    "job_id": {
+      "type": "string",
+      "pattern": "^job_[a-z0-9_]{8,48}$"
+    },
+    "correlation_id": {
+      "type": "string",
+      "pattern": "^corr_[a-z0-9_]{8,48}$"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "repository_id", "ref", "commit_sha"],
+      "properties": {
+        "repository": { "const": "nzdig/FORGE" },
+        "repository_id": { "const": 1506367773 },
+        "ref": { "const": "main" },
+        "commit_sha": { "type": "string", "pattern": "^[a-f0-9]{40}$" }
+      }
+    },
+    "receiver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "repository_id"],
+      "properties": {
+        "repository": { "const": "znth8/labrun" },
+        "repository_id": { "const": 1515991158 }
+      }
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "contract_version"],
+      "properties": {
+        "id": { "const": "research.execute.public_metadata" },
+        "contract_version": { "const": "1.0.0" }
+      }
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_type", "data_classification", "cost_ceiling_idr", "inputs"],
+      "properties": {
+        "task_type": { "const": "research_execute" },
+        "data_classification": { "const": "PUBLIC" },
+        "cost_ceiling_idr": { "const": 0 },
+        "inputs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["topic", "scope", "questions"],
+          "properties": {
+            "topic": { "type": "string", "minLength": 1, "maxLength": 240 },
+            "scope": { "const": "public" },
+            "questions": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 12,
+              "items": { "type": "string", "minLength": 1, "maxLength": 240 }
+            }
+          }
+        }
+      }
+    },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" }
+  }
+}
