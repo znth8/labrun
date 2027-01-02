@@ -217,7 +217,7 @@ def validate_ci_context(request: dict, request_path: Path, workspace: Path) -> d
     run_id = env.get("GITHUB_RUN_ID", "")
     run_number = env.get("GITHUB_RUN_NUMBER", "")
     run_sha = env.get("GITHUB_SHA", "")
-    before_sha = env.get("GITHUB_EVENT_BEFORE", "")
+    before_sha = env.get("FORGE_OPEN_EVENT_BEFORE", "")
     if actor_id != EXPECTED_ACTOR_ID or actor != EXPECTED_ACTOR:
         raise ValueError("github_actor_not_authorized")
     if repository != RECEIVER_REPOSITORY or event != "push":
@@ -413,6 +413,12 @@ def process_job(
         _write_json(ack_path, acknowledgement)
     else:
         acknowledgement = _read_json(ack_path)
+        if (
+            acknowledgement.get("job_id") != request["job_id"]
+            or acknowledgement.get("correlation_id") != request["correlation_id"]
+            or acknowledgement.get("idempotency_key") != request["idempotency_key"]
+        ):
+            raise ValueError("acknowledgement_identity_conflict")
 
     _write_json(state_path, {
         "job_id": request["job_id"], "idempotency_key": request["idempotency_key"],
