@@ -1,10 +1,12 @@
 import hashlib
+import io
+import json
 import tempfile
 import unittest
+import urllib.request
 from pathlib import Path
 from unittest.mock import patch
 
-from zenith_engine import tasks
 from zenith_engine.intake import (
     AUTHORIZED_LOCAL_SENDER, LocalIntakeReceiver, IntakeRejected,
     IdempotencyConflict,
@@ -27,6 +29,38 @@ def envelope(job_id="local-job-001", key="idempotency-key-0001"):
     }
 
 
+class FakeResponse(io.BytesIO):
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, traceback):
+        self.close()
+
+
+class FakeProviderOpener:
+    def __init__(self):
+        self.calls = []
+
+    def open(self, request, timeout):
+        self.calls.append(request.full_url)
+        if "api.crossref.org" in request.full_url:
+            body = {
+                "message": {"items": [{
+                    "title": ["Example"], "URL": "https://doi.org/10.1234/example",
+                    "DOI": "10.1234/example", "author": [],
+                    "published": {"date-parts": [[2024]]}, "license": [],
+                    "type": "journal-article"
+                }]}
+            }
+        else:
+            body = {"query": {"pages": [{
+                "title": "Example page",
+                "fullurl": "https://en.wikipedia.org/wiki/Example",
+                "extract": "Public metadata fixture."
+            }]}}
+        return FakeResponse(json.dumps(body).encode("utf-8"))
+
+
 class LocalIntakeAcceptance(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -34,20 +68,21 @@ class LocalIntakeAcceptance(unittest.TestCase):
         self.workspace = self.root / "workspace"
         self.ledger = self.root / "state" / "jobs.sqlite3"
         self.receiver = LocalIntakeReceiver(self.workspace, self.ledger)
-        self.crossref = [{"provider":"Crossref","title":"Example","url":"https://doi.org/10.1234/example","matched_query":"reproducibility"}]
-        self.wikipedia = [{"provider":"Wikipedia","title":"Example page","url":"https://en.wikipedia.org/wiki/Example","matched_query":"reproducibility"}]
 
     def tearDown(self):
         self.temp.cleanup()
 
     def run_job(self, item):
-        with patch.object(tasks, "_crossref", return_value=self.crossref), patch.object(tasks, "_wikipedia", return_value=self.wikipedia):
-            return self.receiver.submit(item)
+        opener = FakeProviderOpener()
+        with patch.object(urllib.request, "build_opener", return_value=opener):
+            receipt = self.receiver.submit(item)
+        return receipt, opener
 
     def test_accepts_executes_persists_and_reads_back_runtime_artifact(self):
-        receipt = self.run_job(envelope())
+        receipt, opener = self.run_job(envelope())
         self.assertTrue(receipt["accepted"])
         self.assertEqual(receipt["execution_status"], "completed")
+        self.assertEqual(len(opener.calls), 2)
         result = self.receiver.read_result(receipt["result_reference"])
         self.assertEqual(result["execution_status"], "completed")
         self.assertEqual(result["artifact_sha256"], receipt["artifact_sha256"])
@@ -73,18 +108,15 @@ class LocalIntakeAcceptance(unittest.TestCase):
             self.receiver.submit(item)
 
     def test_duplicate_after_receiver_restart_does_not_execute_twice(self):
-        from unittest.mock import Mock
-        crossref = Mock(return_value=self.crossref)
-        wikipedia = Mock(return_value=self.wikipedia)
-        with patch.object(tasks, "_crossref", crossref), patch.object(tasks, "_wikipedia", wikipedia):
+        opener = FakeProviderOpener()
+        with patch.object(urllib.request, "build_opener", return_value=opener):
             first = self.receiver.submit(envelope())
             restarted = LocalIntakeReceiver(self.workspace, self.ledger)
             second = restarted.submit(envelope())
         self.assertFalse(first["duplicate"])
         self.assertTrue(second["duplicate"])
         self.assertEqual(first["artifact_sha256"], second["artifact_sha256"])
-        crossref.assert_called_once()
-        wikipedia.assert_called_once()
+        self.assertEqual(len(opener.calls), 2, "duplicate replay must not call either provider again")
 
     def test_idempotency_key_cannot_be_rebound_to_changed_payload(self):
         self.run_job(envelope())
