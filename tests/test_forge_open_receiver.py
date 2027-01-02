@@ -133,7 +133,7 @@ class ForgeOpenReceiverContractTests(unittest.TestCase):
                 "GITHUB_RUN_ID": "123456",
                 "GITHUB_RUN_NUMBER": "1",
                 "GITHUB_SHA": after,
-                "GITHUB_EVENT_BEFORE": before,
+                "FORGE_OPEN_EVENT_BEFORE": before,
             }
             with patch.dict(os.environ, environment, clear=False):
                 context = validate_ci_context(request, request_path, root)
@@ -141,7 +141,7 @@ class ForgeOpenReceiverContractTests(unittest.TestCase):
             self.assertEqual(context["commit_sha"], after)
 
             replay_environment = dict(environment)
-            replay_environment["GITHUB_EVENT_BEFORE"] = after
+            replay_environment["FORGE_OPEN_EVENT_BEFORE"] = after
             with patch.dict(os.environ, replay_environment, clear=False):
                 with self.assertRaisesRegex(ValueError, "request_replay_rejected"):
                     validate_ci_context(request, request_path, root)
