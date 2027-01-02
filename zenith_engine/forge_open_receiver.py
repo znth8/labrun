@@ -218,8 +218,12 @@ def validate_ci_context(request: dict, request_path: Path, workspace: Path) -> d
     run_number = env.get("GITHUB_RUN_NUMBER", "")
     run_sha = env.get("GITHUB_SHA", "")
     before_sha = env.get("FORGE_OPEN_EVENT_BEFORE", "")
-    if actor_id != EXPECTED_ACTOR_ID or actor != EXPECTED_ACTOR:
+    app_actor_id = env.get("FORGE_OPEN_APP_ACTOR_ID", "").strip()
+    owner_actor = actor_id == EXPECTED_ACTOR_ID and actor == EXPECTED_ACTOR
+    app_actor = bool(app_actor_id) and actor_id == app_actor_id and actor.endswith("[bot]")
+    if not (owner_actor or app_actor):
         raise ValueError("github_actor_not_authorized")
+    auth_method = "owner_authorized_github_push" if owner_actor else "github_app_installation_token"
     if repository != RECEIVER_REPOSITORY or event != "push":
         raise ValueError("github_event_not_authorized")
     if ref_name != "open-receiver/" + request["job_id"]:
@@ -246,6 +250,7 @@ def validate_ci_context(request: dict, request_path: Path, workspace: Path) -> d
     return {
         "actor": actor,
         "actor_id": actor_id,
+        "auth_method": auth_method,
         "repository": repository,
         "event": event,
         "branch": ref_name,
@@ -404,7 +409,7 @@ def process_job(
             "status": "accepted",
             "accepted_at": _now(),
             "accepted_by": {
-                "mechanism": "github_push_actor_allowlist",
+                "mechanism": context["auth_method"],
                 "actor": context["actor"],
                 "actor_id": context["actor_id"],
             },
@@ -544,7 +549,7 @@ def process_job(
             "redistribution_status": "review_required",
         },
         "sender_authentication": {
-            "method": "owner_authorized_github_push",
+            "method": context["auth_method"],
             "actor": context["actor"],
             "actor_id": context["actor_id"],
             "note": "The FORGE source identity is declared in the envelope; the authenticated transport identity is the allowlisted LABRUN repository-owner GitHub actor, not a private FORGE service credential.",
