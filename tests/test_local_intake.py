@@ -31,7 +31,9 @@ class LocalIntakeAcceptance(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
-        self.receiver = LocalIntakeReceiver(self.root / "workspace", self.root / "state" / "jobs.sqlite3")
+        self.workspace = self.root / "workspace"
+        self.ledger = self.root / "state" / "jobs.sqlite3"
+        self.receiver = LocalIntakeReceiver(self.workspace, self.ledger)
         self.crossref = [{"provider":"Crossref","title":"Example","url":"https://doi.org/10.1234/example","matched_query":"reproducibility"}]
         self.wikipedia = [{"provider":"Wikipedia","title":"Example page","url":"https://en.wikipedia.org/wiki/Example","matched_query":"reproducibility"}]
 
@@ -49,7 +51,7 @@ class LocalIntakeAcceptance(unittest.TestCase):
         result = self.receiver.read_result(receipt["result_reference"])
         self.assertEqual(result["execution_status"], "completed")
         self.assertEqual(result["artifact_sha256"], receipt["artifact_sha256"])
-        artifact = self.root / "workspace" / result["artifact_manifest"]["files"][0]["path"]
+        artifact = self.workspace / result["artifact_manifest"]["files"][0]["path"]
         self.assertEqual(hashlib.sha256(artifact.read_bytes()).hexdigest(), result["artifact_sha256"])
 
     def test_wrong_sender_is_rejected(self):
@@ -70,12 +72,19 @@ class LocalIntakeAcceptance(unittest.TestCase):
         with self.assertRaisesRegex(IntakeRejected, "invalid_topic"):
             self.receiver.submit(item)
 
-    def test_duplicate_returns_receipt_without_second_execution(self):
-        first = self.run_job(envelope())
-        second = self.run_job(envelope())
+    def test_duplicate_after_receiver_restart_does_not_execute_twice(self):
+        from unittest.mock import Mock
+        crossref = Mock(return_value=self.crossref)
+        wikipedia = Mock(return_value=self.wikipedia)
+        with patch.object(tasks, "_crossref", crossref), patch.object(tasks, "_wikipedia", wikipedia):
+            first = self.receiver.submit(envelope())
+            restarted = LocalIntakeReceiver(self.workspace, self.ledger)
+            second = restarted.submit(envelope())
         self.assertFalse(first["duplicate"])
         self.assertTrue(second["duplicate"])
         self.assertEqual(first["artifact_sha256"], second["artifact_sha256"])
+        crossref.assert_called_once()
+        wikipedia.assert_called_once()
 
     def test_idempotency_key_cannot_be_rebound_to_changed_payload(self):
         self.run_job(envelope())
@@ -88,6 +97,12 @@ class LocalIntakeAcceptance(unittest.TestCase):
         item = envelope()
         item["capability"] = "repository.admin"
         with self.assertRaisesRegex(IntakeRejected, "capability_not_supported"):
+            self.receiver.submit(item)
+
+    def test_boolean_schema_version_is_rejected(self):
+        item = envelope()
+        item["schema_version"] = True
+        with self.assertRaisesRegex(IntakeRejected, "unsupported_schema_version"):
             self.receiver.submit(item)
 
 
